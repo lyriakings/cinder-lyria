@@ -3517,6 +3517,110 @@ function openStairsDlg(pr){
   $('dlg-ov').classList.add('open');
 }
 
+function _buildStrStock(str){
+  if(str._stock&&str._stockFl===S.fl)return str._stock;
+  const dc=disc(),fl=Math.max(1,S.fl||1);
+  const wPool=WEPS.filter(x=>x.mf<=fl+2);
+  const aPool=ARMS.filter(x=>x.mf<=fl+2);
+  const sPool=SCROLLS.filter(x=>x.mf<=fl+2);
+  const wPick=wPool[(Math.random()*wPool.length)|0]||WEPS[0];
+  const aPick=aPool[(Math.random()*aPool.length)|0]||ARMS[0];
+  const sPick=sPool[(Math.random()*sPool.length)|0]||SCROLLS[0];
+  const minR=Math.min(maxGearRar(S.mf),fl>=12?2:fl>=5?1:0);
+  const wR=rGearRar(minR),aR=rGearRar(minR),rnR=Math.min(4,Math.max(1,minR+(Math.random()<.35?1:0)));
+  const rnPool=S.prU?R_IDS:R_IDS.filter(x=>x!=='lyria');
+  const rnF=rnPool[(Math.random()*rnPool.length)|0];
+  const wCost=Math.round((wPick.cost||95)*(0.88+wR*0.24)*dc);
+  const aCost=Math.round((aPick.cost||105)*(0.88+aR*0.24)*dc);
+  const rnCost=Math.round((52+rnR*34+fl*4)*dc);
+  const shCost=Math.round((68+fl*14)*dc);
+  const scCost=Math.round((sPick.cost||220)*0.9*dc);
+  str._stockFl=S.fl;
+  str._stock=[
+    {id:'w',k:'w',it:wPick,r:wR,g:wCost,sold:0},
+    {id:'a',k:'a',it:aPick,r:aR,g:aCost,sold:0},
+    {id:'rn',k:'rn',f:rnF,r:rnR,g:rnCost,sold:0},
+    {id:'sh',k:'sh',v:2,g:shCost,sold:0},
+    {id:'sc',k:'sc',it:sPick,g:scCost,sold:0},
+  ];
+  return str._stock;
+}
+function openStrangerTrade(str,pr){
+  mode='paused';pause();if(typeof clearInputs==='function')clearInputs();
+  const stock=_buildStrStock(str);
+  const eqR=new Set(Object.values(S.sl).filter(Boolean));
+  const wSal=id=>({g:Math.round(Math.max(18,(findWep(id)?.cost||40)*.38+RAR[S.wr[id]||0].sl*.52)*sRate()),s:Math.max(1,Math.ceil(RAR[S.wr[id]||0].sh*.55))});
+  const aSal=id=>({g:Math.round(Math.max(20,(findArm(id)?.cost||45)*.38+RAR[S.ar[id]||0].sl*.52)*sRate()),s:Math.max(1,Math.ceil(RAR[S.ar[id]||0].sh*.55))});
+  const sellW=S.ow.filter(id=>id!==S.eqW&&S.ow.length>1).slice(0,5);
+  const sellA=S.oa.filter(id=>id!==S.eqA&&S.oa.length>1).slice(0,5);
+  const sellR=S.runes.filter(r=>!eqR.has(r.id)).sort((a,b)=>a.r-b.r).slice(0,6);
+  const looseCom=S.runes.filter(r=>!eqR.has(r.id)&&r.r===0);
+  $('dr').textContent=`WANDERER'S SATCHEL · ${str.role}`;
+  $('ds').textContent=str.n;
+  $('dt').textContent=`"Coin keeps the road warm, Bell-Keeper. Buy what you need, or lighten your pack."  ·  Purse: ${fmtN(S.g)}●  ${fmtN(S.sh)}◆`;
+  const w=$('dc');w.innerHTML='';
+  const addHdr=txt=>{const d=document.createElement('div');d.className='kck';d.style.margin='4px 0 1px';d.textContent=txt;w.appendChild(d)};
+  const addRow=(cls,html,fn,dis=false)=>{const b=document.createElement('button');b.className='dc '+cls;b.innerHTML=html;if(dis)b.disabled=true;else b.onclick=fn;w.appendChild(b)};
+  addHdr('Buy From Wanderer');
+  for(const s of stock){
+    const can=S.g>=s.g&&!s.sold;
+    if(s.k==='w'){
+      addRow(can?'good':'',`<div class="sp"><strong style="color:${RAR[s.r].c}">${RAR[s.r].n} ${s.it.n}</strong><span class="tag ${s.sold?'r1':'r3'} mn">${s.sold?'BOUGHT':s.g+'●'}</span></div><span class="mut">Weapon · ${s.it.era} · ATK ${Math.round(s.it.atk*RAR[s.r].m)}</span>`,()=>{
+        if(S.g<s.g)return tst('Short Gold');S.g-=s.g;s.sold=1;grantGear(1,s.it.id,s.r);sfx.ch();tst(`Bought ${RAR[s.r].n} ${s.it.n}!`);save();syncHUD();openStrangerTrade(str,pr);
+      },s.sold);
+    }else if(s.k==='a'){
+      addRow(can?'good':'',`<div class="sp"><strong style="color:${RAR[s.r].c}">${RAR[s.r].n} ${s.it.n}</strong><span class="tag ${s.sold?'r1':'r3'} mn">${s.sold?'BOUGHT':s.g+'●'}</span></div><span class="mut">Armor · +${Math.round(s.it.hp*RAR[s.r].m)} HP · +${Math.round(s.it.def*RAR[s.r].m)} DEF</span>`,()=>{
+        if(S.g<s.g)return tst('Short Gold');S.g-=s.g;s.sold=1;grantGear(0,s.it.id,s.r);sfx.ch();tst(`Bought ${RAR[s.r].n} ${s.it.n}!`);save();syncHUD();openStrangerTrade(str,pr);
+      },s.sold);
+    }else if(s.k==='rn'){
+      const rf=RUNES[s.f];
+      addRow(can?'good':'',`<div class="sp"><strong style="color:${rf.c}">${RAR[s.r].rt} ${rf.n} Rune</strong><span class="tag ${s.sold?'r1':'r3'} mn">${s.sold?'BOUGHT':s.g+'●'}</span></div><span class="mut">${rf.s2} · 4pc: ${rf.s4}</span>`,()=>{
+        if(S.g<s.g)return tst('Short Gold');S.g-=s.g;s.sold=1;S.runes.push({id:uidSeq++,f:s.f,r:s.r});sfx.ch();tst(`Bought ${RAR[s.r].rt} ${rf.n} Rune!`);save();syncHUD();openStrangerTrade(str,pr);
+      },s.sold);
+    }else if(s.k==='sh'){
+      addRow(can?'good':'',`<div class="sp"><strong style="color:#e89b72">Ember Shards (×${s.v})</strong><span class="tag ${s.sold?'r1':'r3'} mn">${s.sold?'BOUGHT':s.g+'●'}</span></div><span class="mut">Rare tempering shards for your Forge &amp; Altar</span>`,()=>{
+        if(S.g<s.g)return tst('Short Gold');S.g-=s.g;s.sold=1;S.sh+=s.v;sfx.coin();tst(`Bought +${s.v}◆ Shards!`);save();syncHUD();openStrangerTrade(str,pr);
+      },s.sold);
+    }else if(s.k==='sc'){
+      addRow(can?'good':'',`<div class="sp"><strong style="color:${s.it.c}">Scroll: ${s.it.n}</strong><span class="tag ${s.sold?'r1':'r3'} mn">${s.sold?'BOUGHT':s.g+'●'}</span></div><span class="mut">${s.it.d}</span>`,()=>{
+        if(S.g<s.g)return tst('Short Gold');S.g-=s.g;s.sold=1;grantScroll(s.it.id);sfx.pr();tst(`Learned ${s.it.n}!`);save();syncHUD();openStrangerTrade(str,pr);
+      },s.sold);
+    }
+  }
+  addHdr('Sell Spare Gear & Runes');
+  if(!sellW.length&&!sellA.length&&!sellR.length){
+    addRow('','<span class="mut">No spare unequipped items or runes to sell right now.</span>',()=>{},true);
+  }else{
+    if(looseCom.length){
+      const gs=looseCom.length*Math.round(RAR[0].sl*sRate()*1.15),shs=looseCom.length*RAR[0].sh;
+      addRow('evil',`<div class="sp"><strong>Sell All Cracked Runes (${looseCom.length})</strong><span class="tag r3 mn">+${gs}● +${shs}◆</span></div><span class="mut">Quick-clear unsocketed Common runes</span>`,()=>{
+        const ids=new Set(looseCom.map(z=>z.id));S.runes=S.runes.filter(z=>!ids.has(z.id));S.g+=gs;S.sh+=shs;sfx.coin();tst(`Sold ${looseCom.length} runes (+${gs}● +${shs}◆)`);save();syncHUD();openStrangerTrade(str,pr);
+      });
+    }
+    for(const id of sellW){
+      const it=findWep(id),r=S.wr[id]||0,sv=wSal(id);
+      addRow('',`<div class="sp"><strong style="color:${RAR[r].c}">${it.ai?'✧ ':''}${it.n} <small>${RAR[r].n[0]}</small></strong><span class="tag r1 mn">+${sv.g}● +${sv.s}◆</span></div><span class="mut">Sell spare weapon</span>`,()=>{
+        if(id===S.eqW||S.ow.length<=1)return;S.ow=S.ow.filter(z=>z!==id);delete S.wr[id];S.g+=sv.g;S.sh+=sv.s;sfx.coin();tst(`Sold ${it.n} (+${sv.g}● +${sv.s}◆)`);save();syncHUD();openStrangerTrade(str,pr);
+      });
+    }
+    for(const id of sellA){
+      const it=findArm(id),r=S.ar[id]||0,sv=aSal(id);
+      addRow('',`<div class="sp"><strong style="color:${RAR[r].c}">${it.ai?'✧ ':''}${it.n} <small>${RAR[r].n[0]}</small></strong><span class="tag r1 mn">+${sv.g}● +${sv.s}◆</span></div><span class="mut">Sell spare armor</span>`,()=>{
+        if(id===S.eqA||S.oa.length<=1)return;S.oa=S.oa.filter(z=>z!==id);delete S.ar[id];S.g+=sv.g;S.sh+=sv.s;sfx.coin();tst(`Sold ${it.n} (+${sv.g}● +${sv.s}◆)`);save();syncHUD();openStrangerTrade(str,pr);
+      });
+    }
+    for(const rn of sellR){
+      const rf=RUNES[rn.f],gs=Math.round(RAR[rn.r].sl*sRate()*1.15),shs=RAR[rn.r].sh;
+      addRow('',`<div class="sp"><strong style="color:${rf.c}">${RAR[rn.r].rt} ${rf.n} Rune</strong><span class="tag r1 mn">+${gs}● +${shs}◆</span></div><span class="mut">Sell unsocketed rune</span>`,()=>{
+        S.runes=S.runes.filter(z=>z.id!==rn.id);S.g+=gs;S.sh+=shs;sfx.coin();tst(`Sold ${rf.n} Rune (+${gs}● +${shs}◆)`);save();syncHUD();openStrangerTrade(str,pr);
+      });
+    }
+  }
+  addRow('good','<strong>← Back to Oath</strong><span class="mut">Speak about the Wanderer\'s oath</span>',()=>openStranger(str,pr));
+  addRow('','<strong>Close &amp; Continue</strong><span class="mut">Step back onto the floor</span>',()=>{$('dlg-ov').classList.remove('open');mode='play';runLoop()});
+  $('dlg-ov').classList.add('open');
+}
+
 function openStranger(str,pr){
   if(!str)return;
   if(!S.flgs.m_stranger_art){S.flgs.m_stranger_art=1;save();const sc=STORY_SCENES.find(x=>x.id==='stranger_oath');if(sc){openStoryScene(sc,null,()=>openStranger(str,pr));return}}
@@ -3535,18 +3639,22 @@ function openStranger(str,pr){
     ?`<strong>Oath Already Active</strong><span class="mut">${str.q.t} — complete it to earn ${rel?rel.n:'your reward'}.</span>`
     :`<strong>Swear Oath: ${str.q.t}</strong><span class="mut">${rTxt}${str.a?` · Alignment ${str.a>0?'+'+str.a:str.a}`:''}</span>`;
   b1.onclick=()=>{
-    if(pr)pr.o=1;
     if(!has&&!done){
       S.qs.push({id:str.q.id,t:str.q.t,kind:str.q.kind,goal:str.q.goal,cur:0,rw:{...str.q.rw}});
       if(str.a)S.al=Math.max(-100,Math.min(100,S.al+str.a));
       sfx.pr();tst(`Oath Sworn: ${str.q.t}`);save();syncHUD();
+      openStranger(str,pr);
+    }else{
+      openStrangerTrade(str,pr);
     }
-    $('dlg-ov').classList.remove('open');mode='play';runLoop();
   };
+  const bt=document.createElement('button');bt.className='dc good';
+  bt.innerHTML=`<strong>Trade Satchel (Buy &amp; Sell)</strong><span class="mut">Browse traveling wares or sell spare gear &amp; runes (${fmtN(S.g)}● · ${fmtN(S.sh)}◆)</span>`;
+  bt.onclick=()=>openStrangerTrade(str,pr);
   const b2=document.createElement('button');b2.className='dc';
-  b2.innerHTML=`<strong>Walk past</strong><span class="mut">Stick to the Main Storyline for now.</span>`;
+  b2.innerHTML=`<strong>Walk past</strong><span class="mut">Leave the Wanderer for now.</span>`;
   b2.onclick=()=>{if(pr)pr.o=1;$('dlg-ov').classList.remove('open');mode='play';runLoop()};
-  w.appendChild(b1);w.appendChild(b2);
+  w.appendChild(b1);w.appendChild(bt);w.appendChild(b2);
   $('dlg-ov').classList.add('open');
 }
 
@@ -3814,7 +3922,7 @@ function spawnProps(){
     const pick=avail[(Math.random()*avail.length)|0];
     S.lastStrFl=S.fl;hasStr=1;
     const sn=pick.n.replace(/^The\s+/i,'').split(' ')[0].toUpperCase();
-    props.push({t:'stranger',str:pick,x:-96,z:-34,o:0,l:`OATH · ${sn}`});
+    props.push({t:'stranger',str:pick,x:-96,z:-34,o:0,l:`WANDERER · ${sn}`});
   }
   const hasRight=hasSpec||Math.random()<.35;
   if(S.fl===3&&!S.prU)props.push({t:'bless',x:218,z:-66,o:0,l:'ANSWER LYRIA'});
