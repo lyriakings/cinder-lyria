@@ -472,30 +472,55 @@ body.front #hud,body.front #ctrl{display:none!important}
     </div>
   </div>
 
-  <!-- MULTIPLAYER & GOOGLE -->
+  <!-- MULTIPLAYER & ACCOUNT -->
   <div id="mp-ov" class="ov">
-    <div class="oh"><h2 class="ot sf">Multiplayer &amp; Account</h2><button class="btn sm" id="mp-x">Close</button></div>
+    <div class="oh"><h2 class="ot sf">Play With Friends</h2><button class="btn sm" id="mp-x">Close</button></div>
     <div class="ob">
-      <div class="card">
-        <div class="sp"><h3>Google Account</h3><span id="ac-st" class="pill">Guest · Local</span></div>
-        <p id="ac-sm">Local device save active. Paste a Google OAuth Client ID when hosted on HTTPS for Google Sign-In.</p>
-        <div class="sp"><span class="mut">Friend Code</span><span id="fcode" class="tag r3 mn">CL-0000</span></div>
-        <input id="in-gc" class="inp" placeholder="123456-abc.apps.googleusercontent.com" />
-        <div class="row"><button class="btn sm p" id="g-go">Connect Google</button><button class="btn sm e" id="g-out" style="display:none">Unlink</button><button class="btn sm" id="sv-ex">Export</button><button class="btn sm" id="sv-im">Import</button></div>
-        <div id="g-slot"></div>
-      </div>
-      <div class="card">
-        <div class="sp"><h3>Co-op AI Ally</h3><span id="al-st" class="pill">OFF</span></div>
-        <p>Fights alongside you in 3D depth with a chosen 4pc Rune Set.</p>
-        <div class="row" id="al-bs"></div>
-      </div>
-      <div class="card">
-        <div class="sp"><h3>Live 3D Room <span class="mut">(15 Hz)</span></h3><span id="nt-st" class="pill">Offline</span></div>
-        <p>Open 2 tabs on the same Room Code for instant <code>BroadcastChannel</code> 3D co-op, or add a <code>wss://</code> relay for cross-phone play.</p>
-        <div class="row"><input id="in-rm" class="inp code" maxlength="6" placeholder="LYRIA1" /><button class="btn sm p" id="rm-go">Host / Join</button><button class="btn sm" id="rm-x" disabled>Leave</button></div>
-        <input id="in-ws" class="inp" placeholder="wss://your-relay.example.com/ws" />
+      <div class="card" style="border-color:var(--gold)">
+        <div class="sp"><h3>Co-op Room <span class="mut">(Up to 4 Phones)</span></h3><span id="nt-st" class="pill">Offline</span></div>
+        <p id="mp-hint" style="font-size:11.5px;line-height:1.4">Tap <strong>Create &amp; Invite</strong> to get a 1-tap link you can text to friends—no server setup needed!</p>
+        <div id="rm-live" style="display:none;background:#140f0e;border:1px solid #6b5230;border-radius:10px;padding:10px;text-align:center">
+          <div class="mut" style="font-size:9px;letter-spacing:.1em;text-transform:uppercase">Room Code</div>
+          <div id="rm-code-big" class="mn" style="font-size:26px;font-weight:900;color:#ffe38c;letter-spacing:.22em;margin:2px 0 8px">----</div>
+          <div class="row" style="justify-content:center">
+            <button class="btn p" id="rm-share" style="flex:1">Share Invite Link</button>
+            <button class="btn sm" id="rm-copy">Copy Link</button>
+          </div>
+        </div>
+        <button class="btn p fw" id="rm-host">✦ Create Room &amp; Invite Friend</button>
+        <div class="row" style="align-items:center">
+          <input id="in-rm" class="inp code" maxlength="6" placeholder="CODE" style="text-transform:uppercase;letter-spacing:.14em;font-weight:800;text-align:center" />
+          <button class="btn sm p" id="rm-go" style="padding:8px 14px">Join</button>
+          <button class="btn sm" id="rm-x" disabled>Leave</button>
+        </div>
         <div class="row"><button class="btn sm" data-pg="Rally!">Rally</button><button class="btn sm" data-pg="Guard!">Guard</button><button class="btn sm" data-pg="Blessing!">Bless</button><button class="btn sm" data-pg="Chest!">Chest</button></div>
         <div id="peers" style="display:flex;flex-direction:column;gap:4px"></div>
+        <details style="margin-top:4px">
+          <summary class="mut" style="font-size:10px;cursor:pointer">Advanced: Custom Relay Server (optional)</summary>
+          <input id="in-ws" class="inp" style="margin-top:6px" placeholder="wss://your-relay.example.com/ws" />
+        </details>
+      </div>
+      <div class="card">
+        <div class="sp"><h3>Player Profile</h3><span id="ac-st" class="pill on">Ready</span></div>
+        <p id="ac-sm" style="font-size:11px">Progress saves automatically on this device. Use <strong>Export / Import</strong> to move saves to another phone.</p>
+        <div class="row" style="align-items:center">
+          <input id="in-nm" class="inp" maxlength="16" placeholder="Your hero name" style="flex:1" />
+          <button class="btn sm p" id="nm-go">Save Name</button>
+        </div>
+        <div class="sp"><span class="mut">Friend Code</span><div class="row"><span id="fcode" class="tag r3 mn">CL-0000</span><button class="btn sm" id="fc-cp">Copy</button></div></div>
+        <div class="row"><button class="btn sm" id="sv-ex">Export Save</button><button class="btn sm" id="sv-im">Import Save</button><button class="btn sm e" id="g-out" style="display:none">Unlink Google</button></div>
+        <details style="margin-top:6px">
+          <summary class="mut" style="font-size:10px;cursor:pointer">Optional: Google Sign-In (requires developer OAuth ID)</summary>
+          <p class="mut" style="font-size:9.5px;margin:5px 0;line-height:1.35">Regular players do <strong>not</strong> need this. Only paste a Google Cloud OAuth Client ID ending in <code>.apps.googleusercontent.com</code> if you set up your own app project.</p>
+          <input id="in-gc" class="inp" placeholder="123456-abc.apps.googleusercontent.com" />
+          <div class="row" style="margin-top:5px"><button class="btn sm p" id="g-go">Connect Google</button></div>
+          <div id="g-slot"></div>
+        </details>
+      </div>
+      <div class="card">
+        <div class="sp"><h3>Solo Rune Ally</h3><span id="al-st" class="pill">OFF</span></div>
+        <p>Optional AI spirit that fights beside you with a chosen 4pc Rune Set.</p>
+        <div class="row" id="al-bs"></div>
       </div>
     </div>
   </div>
@@ -3806,13 +3831,65 @@ function stepCoop(dt){
     const dx=(P.x+46)-ALLY.x,dz=(P.z+6)-ALLY.z,d=Math.hypot(dx,dz);
     if(d>14){ALLY.x+=dx/d*135*dt;ALLY.z+=dz/d*135*dt;ALLY.yaw=Math.atan2(dx,dz);ALLY.ph+=dt*6}
   }
-  if(bc||(ws&&ws.readyState===1)){
+  if(bc||(ws&&ws.readyState===1)||p2pReady()){
     nT+=dt;if(nT>=.066){nT=0;const st=stats(),mf=inH?0:S.fl,sg=`${P.x|0}|${P.z|0}|${(P.yaw*10)|0}|${mf}|${S.eqW}|${S.eqA}|${P.castT>0?1:0}`;
       if(sg!==lSig){lSig=sg;sendNet({t:'s',id:PID,rm,n:S.ac.gu?S.ac.gu.name:S.ac.name,cd:S.ac.code,x:P.x|0,z:P.z|0,y:+(P.yaw.toFixed(2)),fl:mf,hp:Math.round(P.hp/Math.max(1,st.maxHp)*100),cls:S.cls,pal:S.pal,hm:S.helm,ew:S.eqW,ea:S.eqA,wr:st.wRar,ar:st.aRar,pr:P.prOn?1:0,ct:P.castT>0?1:0})}}
   }
-  const now=Date.now();for(const[k,v]of peers){if(v.ct>0)v.ct-=dt;if(v.emT>0)v.emT-=dt;if(now-v.ls>6000)peers.delete(k)}
+  const now=Date.now();for(const[k,v]of peers){if(v.ct>0)v.ct-=dt;if(v.emT>0)v.emT-=dt;if(now-v.ls>8000)peers.delete(k)}
 }
-const sendNet=m=>{try{if(bc)bc.postMessage(m)}catch(e){}try{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))}catch(e){}};
+// Free WebRTC Cross-Phone Co-op via lazy-loaded PeerJS (works directly on GitHub Pages HTTPS!)
+let _peer=null,_pConns=[],_pHost=false,_pState='off',_pLoadProm=null;
+const p2pReady=()=>_pState==='ok'&&_pConns.some(c=>c&&c.open);
+const _pHostId=c=>'lyriakings-cl3d-'+c;
+const _mkRmCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=a[(Math.random()*a.length)|0];return s};
+const _inviteUrl=c=>{
+  if(!c)return location.href.split('?')[0];
+  const base=/^https?:/i.test(location.protocol)?(location.origin+location.pathname):'https://lyriakings.github.io/cinder-lyria/';
+  return base+'?join='+encodeURIComponent(c);
+};
+function _loadPeerJS(){
+  if(typeof window.Peer==='function')return Promise.resolve(true);
+  if(_pLoadProm)return _pLoadProm;
+  _pLoadProm=new Promise(res=>{
+    if(!/^https?:/i.test(location.protocol)){res(false);return}
+    const s=document.createElement('script');
+    s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+    s.async=true;
+    s.onload=()=>res(typeof window.Peer==='function');
+    s.onerror=()=>{_pLoadProm=null;res(false)};
+    document.head.appendChild(s);
+  });
+  return _pLoadProm;
+}
+function _wireConn(conn,asHost){
+  if(!conn)return;
+  if(!_pConns.includes(conn))_pConns.push(conn);
+  conn.on('open',()=>{
+    _pState='ok';lSig='';
+    try{conn.send({t:'p',id:PID,rm,n:S.ac.gu?S.ac.gu.name:S.ac.name,tx:'joined!'})}catch(e){}
+    tst(asHost?'Friend connected!':'Connected to friend!');
+    syncMp();
+  });
+  conn.on('data',d=>{
+    if(!d||typeof d!=='object')return;
+    onNet(d);
+    if(asHost&&_pConns.length>1){
+      for(const o of _pConns)if(o!==conn&&o&&o.open){try{o.send(d)}catch(e){}}
+    }
+  });
+  const drop=()=>{
+    _pConns=_pConns.filter(x=>x!==conn);
+    if(!asHost&&!_pConns.length&&_pState==='ok')_pState='wait';
+    syncMp();
+  };
+  conn.on('close',drop);
+  conn.on('error',drop);
+}
+const sendNet=(m)=>{
+  try{if(bc)bc.postMessage(m)}catch(e){}
+  try{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))}catch(e){}
+  for(const c of _pConns)if(c&&c.open){try{c.send(m)}catch(e){}}
+};
 function onNet(m){
   if(!m||m.id===PID||(m.rm&&m.rm!==rm))return;
   if(m.t==='s'){const pr=peers.get(m.id);if(!pr&&peers.size>=MAX_HALL_PLAYERS-1)return;peers.set(m.id,{...m,ph:pr?pr.ph+.35:0,em:pr?pr.em:'',emT:pr?pr.emT:0,ls:Date.now()});if(!pr&&mode==='hub')syncHUD();rPeers()}
@@ -3820,21 +3897,65 @@ function onNet(m){
   else if(m.t==='p'){tst(`${m.n}: ${m.tx}`);ban(`${m.n}: ${m.tx}`,1.8)}
   else if(m.t==='l'){peers.delete(m.id);if(mode==='hub')syncHUD();rPeers()}
 }
-function leaveRm(){if(rm)sendNet({t:'l',id:PID,rm});if(bc){try{bc.close()}catch(e){}bc=null}if(ws){try{ws.close()}catch(e){}ws=null}rm='';peers.clear();lSig='';syncMp()}
-function joinRm(cr,wu){
-  const c=(cr||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c.length<3)return tst('3–6 char code');
-  leaveRm();rm=c;S.ac.rm=c;S.ac.ws=(wu||'').trim();save();
-  if(typeof BroadcastChannel!=='undefined'){bc=new BroadcastChannel('cl3d_'+c);bc.onmessage=e=>onNet(e.data)}
-  if(S.ac.ws&&/^wss?:\/\//i.test(S.ac.ws)){try{ws=new WebSocket(S.ac.ws);ws.onopen=()=>{tst('Online relay up');syncMp()};ws.onmessage=e=>{try{onNet(JSON.parse(e.data))}catch(x){}};ws.onerror=()=>tst('Relay offline — using local tabs');ws.onclose=syncMp}catch(e){}}
-  sendNet({t:'p',id:PID,rm,n:S.ac.gu?S.ac.gu.name:S.ac.name,tx:'joined!'});tst(`Room ${c} (15 Hz · up to ${MAX_HALL_PLAYERS} heroes)`);syncMp();
+function leaveRm(){
+  if(rm)sendNet({t:'l',id:PID,rm});
+  if(bc){try{bc.close()}catch(e){}bc=null}
+  if(ws){try{ws.close()}catch(e){}ws=null}
+  for(const c of _pConns){try{c.close()}catch(e){}}_pConns=[];
+  if(_peer){try{_peer.destroy()}catch(e){}_peer=null}
+  _pHost=false;_pState='off';rm='';peers.clear();lSig='';syncMp();
 }
+async function joinRm(cr,wu,asHost=false){
+  const c=(cr||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c.length<3)return tst('Enter a 3–6 letter code');
+  leaveRm();rm=c;S.ac.rm=c;S.ac.ws=(wu||'').trim();_pHost=!!asHost;_pState='wait';save();
+  if(typeof BroadcastChannel!=='undefined'){bc=new BroadcastChannel('cl3d_'+c);bc.onmessage=e=>onNet(e.data)}
+  if(S.ac.ws&&/^wss?:\/\//i.test(S.ac.ws)){try{ws=new WebSocket(S.ac.ws);ws.onopen=()=>{tst('Relay connected!');syncMp()};ws.onmessage=e=>{try{onNet(JSON.parse(e.data))}catch(x){}};ws.onerror=()=>tst('Relay offline');ws.onclose=syncMp}catch(e){}}
+  syncMp();
+  // Lazy-load PeerJS for free real-time cross-phone WebRTC co-op
+  const ok=await _loadPeerJS();
+  if(rm!==c)return;
+  if(!ok){_pState='off';tst(`Room ${c} ready (local tabs / relay)`);syncMp();return}
+  try{
+    const myId=asHost?_pHostId(c):undefined;
+    const peer=new window.Peer(myId,{debug:0});
+    _peer=peer;
+    peer.on('open',()=>{
+      if(rm!==c){try{peer.destroy()}catch(e){}return}
+      if(asHost){
+        _pState='ok';
+        tst(`Room ${c} live — share invite link!`);
+        syncMp();
+      }else{
+        const conn=peer.connect(_pHostId(c),{reliable:false});
+        _wireConn(conn,false);
+        tst(`Joining friend's room ${c}…`);
+        syncMp();
+      }
+    });
+    peer.on('connection',conn=>{
+      if(_pConns.length>=MAX_HALL_PLAYERS-1){try{conn.close()}catch(e){}return}
+      _wireConn(conn,true);
+    });
+    peer.on('error',err=>{
+      if(rm!==c)return;
+      if(asHost&&err&&err.type==='unavailable-id'){
+        // Code collided: auto-regenerate once cleanly!
+        joinRm(_mkRmCode(),'',true);return;
+      }
+      _pState='err';
+      if(!asHost)tst(`Couldn't find room ${c} yet — ask host to create it`);
+      syncMp();
+    });
+  }catch(e){_pState='off';syncMp()}
+}
+function hostNewRm(){joinRm(_mkRmCode(),'',true)}
 function rPeers(){
   const e=$('peers');if(!rm){e.innerHTML='';return}
   const cnt=1+peers.size;
   const rs=[`<div class="sp" style="margin-bottom:4px;font-size:10px"><span class="mut">Hall of Heroes Capacity</span><span class="tag ${cnt>=MAX_HALL_PLAYERS?'r3':'r1'} mn">${cnt}/${MAX_HALL_PLAYERS} Heroes</span></div>`];
-  rs.push(`<div class="pr"><strong>${escH(S.ac.gu?S.ac.gu.name:S.ac.name)} (You)</strong><span class="tag">${escH(S.ac.code)} · ${mode==='hub'?'HALL':'FL '+S.fl}</span></div>`);
+  rs.push(`<div class="pr"><strong>${escH(S.ac.gu?S.ac.gu.name:S.ac.name)} (You${_pHost?' · Host':''})</strong><span class="tag">${escH(S.ac.code)} · ${mode==='hub'?'HALL':'FL '+S.fl}</span></div>`);
   for(const p of peers.values())rs.push(`<div class="pr"><strong>${escH(p.n)}</strong><span class="tag">${escH(p.cd)} · ${p.fl===0?'HALL':'FL '+p.fl} · ${p.hp}%</span></div>`);
-  if(!peers.size)rs.push('<span class="mut">Room open for up to 3 more heroes on this code…</span>');
+  if(!peers.size)rs.push('<span class="mut" style="font-size:10px">Waiting for friends to tap your invite link…</span>');
   e.innerHTML=rs.join('');
 }
 
@@ -7032,31 +7153,72 @@ $('cp-rest').onclick=()=>{
 $('cp-next').onclick=()=>resumePlay(S.fl+1);
 $('cp-stay').onclick=()=>resumePlay(null);
 
-// MP + Google GSI
+// MP + Player Profile + Optional Developer Google OAuth
 function syncMp(){
-  $('fcode').textContent=S.ac.code;$('in-gc').value=S.ac.gc||'';$('in-rm').value=rm||S.ac.rm||'LYRIA1';$('in-ws').value=S.ac.ws||'';
+  $('fcode').textContent=S.ac.code;$('in-gc').value=S.ac.gc||'';$('in-rm').value=rm||'';$('in-ws').value=S.ac.ws||'';
+  if($('in-nm'))$('in-nm').value=S.ac.gu?S.ac.gu.name:(S.ac.name||'Keeper');
   const as=$('ac-st'),sm=$('ac-sm'),lo=$('g-out');
-  if(S.ac.gu){as.textContent='Google Linked';as.className='pill on';sm.textContent=`Signed in as ${S.ac.gu.name}. Verify ID token server-side for cloud saves.`;lo.style.display='inline-block'}
-  else{as.textContent='Guest · Local';as.className='pill';sm.textContent='Local save active. Add a Google OAuth Client ID when hosted on HTTPS.';lo.style.display='none'}
+  if(S.ac.gu){as.textContent='Google Linked';as.className='pill on';sm.textContent=`Signed in as ${S.ac.gu.name}.`;lo.style.display='inline-block'}
+  else{as.textContent='Saved Locally';as.className='pill on';sm.innerHTML='Saves automatically on this device. No account needed! Use <strong>Export Save</strong> to move devices.';lo.style.display='none'}
   const al=RUNES[S.ac.ally]?S.ac.ally:'off';$('al-st').textContent=al==='off'?'OFF':RUNES[al].n+' 4pc';$('al-st').className='pill '+(al==='off'?'':'on');
   $('al-bs').innerHTML=['off','crimson','frost','volt','gloom','iron','ember'].map(id=>`<button class="btn sm ${al===id?'p':''}" data-ay="${id}">${id==='off'?'OFF':RUNES[id].n}</button>`).join('');
   $('al-bs').querySelectorAll('button').forEach(x=>x.onclick=()=>{S.ac.ally=x.dataset.ay;ALLY.x=P.x+42;ALLY.z=P.z;save();syncMp()});
-  const ns=$('nt-st'),up=ws&&ws.readyState===1;ns.textContent=rm?(up?`Online · ${rm}`:`Tabs · ${rm}`):'Offline';ns.className='pill '+(rm?(up?'on':'w'):'');
+  const ns=$('nt-st'),up=(ws&&ws.readyState===1)||_pState==='ok';
+  const rl=$('rm-live'),rh=$('rm-host'),rc=$('rm-code-big'),mh=$('mp-hint');
+  if(rm){
+    ns.textContent=up?(peers.size?`Live · ${1+peers.size}/4`:`Ready · ${rm}`):(_pState==='wait'?`Connecting…`:_pState==='err'?`Offline · ${rm}`:`Tabs · ${rm}`);
+    ns.className='pill '+(up?'on':'w');
+    if(rl)rl.style.display='block';
+    if(rc)rc.textContent=rm;
+    if(rh)rh.style.display='none';
+    if(mh)mh.innerHTML=_pHost?'Text the invite link below—friends auto-join with <strong>1 tap</strong>!':`Joined room <strong>${escH(rm)}</strong>. You can invite others with the link below too!`;
+  }else{
+    ns.textContent='Offline';ns.className='pill';
+    if(rl)rl.style.display='none';
+    if(rh)rh.style.display='block';
+    if(mh)mh.innerHTML='Tap <strong>Create &amp; Invite</strong> to get a 1-tap link you can text to friends—no server setup needed!';
+  }
   $('rm-x').disabled=!rm;rPeers();
 }
 $('b-mp').onclick=()=>{if(mode==='play'||mode==='hub'){clearInputs();baseRet=mode;mode='paused';pause()}syncMp();$('mp-ov').classList.add('open')};
 $('mp-x').onclick=()=>{$('mp-ov').classList.remove('open');if(mode==='paused')closeBack()};
-$('rm-go').onclick=()=>joinRm($('in-rm').value,$('in-ws').value);
+$('rm-host')?.addEventListener('click',hostNewRm);
+$('rm-go').onclick=()=>joinRm($('in-rm').value,$('in-ws').value,false);
 $('rm-x').onclick=()=>{leaveRm();tst('Left room')};
+$('rm-share')?.addEventListener('click',async()=>{
+  if(!rm)return;
+  const u=_inviteUrl(rm),tx=`Join me in Cinder & Lyria! Room ${rm}:`;
+  if(navigator.share){try{await navigator.share({title:'Cinder & Lyria Co-op',text:tx,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.clipboard){navigator.clipboard.writeText(`${tx} ${u}`).then(()=>tst('Invite link copied — paste in Messages!')).catch(()=>tst(u))}
+  else tst(`Share code: ${rm}`);
+});
+$('rm-copy')?.addEventListener('click',()=>{
+  if(!rm)return;
+  const u=_inviteUrl(rm);
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>tst('Invite link copied!')).catch(()=>tst(u))}
+  else tst(`Code: ${rm}`);
+});
+$('nm-go')?.addEventListener('click',()=>{
+  const nv=($('in-nm').value||'').trim().slice(0,16)||'Keeper';
+  S.ac.name=nv;if(S.ac.gu)S.ac.gu.name=nv;save();syncHUD();syncMp();tst(`Name saved: ${nv}`);
+});
+$('fc-cp')?.addEventListener('click',()=>{
+  if(navigator.clipboard){navigator.clipboard.writeText(S.ac.code).then(()=>tst(`Friend Code ${S.ac.code} copied!`)).catch(()=>tst(S.ac.code))}
+  else tst(S.ac.code);
+});
 $('g-out').onclick=()=>{S.ac.gu=null;save();syncMp();$('g-slot').innerHTML=''};
-document.querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{if(!rm)return tst('Join a room first');sendNet({t:'p',id:PID,rm,n:S.ac.gu?S.ac.gu.name:S.ac.name,tx:x.dataset.pg});tst(`Sent: ${x.dataset.pg}`)});
+document.querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{if(!rm)return tst('Create or join a room first');sendNet({t:'p',id:PID,rm,n:S.ac.gu?S.ac.gu.name:S.ac.name,tx:x.dataset.pg});tst(`Sent: ${x.dataset.pg}`)});
 $('g-go').onclick=()=>{
-  const cid=($('in-gc').value||'').trim();if(!cid.includes('.apps.googleusercontent.com'))return tst('Invalid Client ID');
+  const cid=($('in-gc').value||'').trim();
+  if(!cid||!cid.includes('.apps.googleusercontent.com')){
+    $('g-slot').innerHTML='<p class="mut" style="color:var(--warn);font-size:10px;margin-top:4px;line-height:1.35">No account needed to play! Just use <strong>Save Name</strong> above. Google Sign-In only works with a developer OAuth ID (ends in <code>.apps.googleusercontent.com</code>).</p>';
+    return tst('No Google login needed — use Save Name!');
+  }
   S.ac.gc=cid;save();const sl=$('g-slot');
-  if(location.protocol==='file:'||location.protocol==='about:'){sl.innerHTML='<p class="mut" style="color:var(--warn)">Google Sign-In needs HTTPS/localhost. Client ID saved.</p>';return}
+  if(location.protocol==='file:'||location.protocol==='about:'){sl.innerHTML='<p class="mut" style="color:var(--warn)">Google Sign-In needs HTTPS. Client ID saved.</p>';return}
   const init=()=>{try{window.google.accounts.id.initialize({client_id:cid,callback:r=>{const pt=r.credential.split('.')[1],p=JSON.parse(decodeURIComponent(atob(pt.replace(/-/g,'+').replace(/_/g,'/')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')));S.ac.gu={sub:p.sub,name:p.name||p.email||'Player'};S.ac.name=S.ac.gu.name;save();syncMp()}});sl.innerHTML='';window.google.accounts.id.renderButton(sl,{theme:'filled_black',size:'medium'})}catch(e){sl.innerHTML='<p class="mut" style="color:var(--warn)">Authorize this domain in Google Cloud Console.</p>'}};
   if(window.google?.accounts?.id)return init();
-  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=1;s.onload=init;s.onerror=()=>sl.innerHTML='<p class="mut" style="color:var(--warn)">Sandbox/offline blocked accounts.google.com. Client ID saved.</p>';document.head.appendChild(s);
+  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=1;s.onload=init;s.onerror=()=>sl.innerHTML='<p class="mut" style="color:var(--warn)">Could not reach accounts.google.com.</p>';document.head.appendChild(s);
 };
 $('sv-ex').onclick=exportSaveCode;
 $('sv-im').onclick=()=>importSaveCode(syncMp);
@@ -7154,6 +7316,14 @@ if('serviceWorker' in navigator&&/^https?:/i.test(location.protocol)){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
 }
 resize();syncHUD();showCut(0);
+// Auto-join friend's Co-op room if opened from an invite link (?join=CODE)!
+try{
+  const jp=new URLSearchParams(location.search||'').get('join');
+  if(jp&&/^[A-Za-z0-9]{3,6}$/.test(jp.trim())){
+    const jc=jp.trim().toUpperCase();
+    setTimeout(()=>{joinRm(jc,'',false);tst(`Joining friend's room ${jc}…`)},450);
+  }
+}catch(e){}
 })();
 </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE = 'cinder-lyria-v1';
+const CACHE = 'cinder-lyria-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -10,11 +10,22 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  // Network-first for HTML so updates reach phones immediately, with offline cache fallback
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname.endsWith('/')) {
+    e.respondWith(fetch(e.request).then(res => {
+      if (res && res.status === 200) {
+        const cp = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, cp));
+      }
+      return res;
+    }).catch(() => caches.match(e.request).then(h => h || caches.match('./index.html'))));
+    return;
+  }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
     if (res && res.status === 200) {
       const cp = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, cp));
     }
     return res;
-  }).catch(() => caches.match('./index.html'))));
+  })));
 });
