@@ -1239,7 +1239,7 @@ const BIOMES=[
 ];
 const ETYPES=[
   {id:'imp',   n:'Brindle',         hp:52, atk:9,  spd:76, rng:58,  cd:1.4, r:16,h:46,c:'#6e523d',role:'melee',    g:11, elType:'briar', weak:'ember', res:'briar', moves:'Ash-Lunge (leaping claw dash)', lore:'A bark-ribbed gate scavenger stitched from wet thorn-roots. Its hollow sockets glow whenever a lantern passes close.'},
-  {id:'wraith',n:'Vespera',         hp:46, atk:11, spd:58, rng:185, cd:2.1, r:15,h:56,c:'#cfc8c2',role:'ranged',   g:14, elType:'frost', weak:'ember', res:'frost', moves:'Glass Fan (3-shard volley + sidestep)', lore:'Weeping porcelain choir-ghost with hairline cracks bleeding pale frost. Drifts backward while flinging razor shards.'},
+  {id:'wraith',n:'Mireya',          hp:46, atk:11, spd:58, rng:185, cd:2.1, r:15,h:56,c:'#cfc8c2',role:'ranged',   g:14, elType:'frost', weak:'ember', res:'frost', moves:'Glass Fan (3-shard volley + sidestep)', lore:'Weeping porcelain choir-ghost once loyal to Lyra’s sisterhood. Hairline cracks bleed pale frost as she flings razor shards.'},
   {id:'brute', n:'Grimlock',        hp:96, atk:15, spd:48, rng:68,  cd:1.9, r:24,h:68,c:'#6b635e',role:'heavy',    g:19, elType:'phys',  weak:'volt',  res:'phys',  moves:'Quake Slam (heavy ground shockwave)', lore:'Forged iron bell-ringer whose furnace chest still ticks centuries after its own heart cooled.'},
   {id:'jester',n:'Kip Cinder',      hp:62, atk:13, spd:92, rng:62,  cd:1.25,r:16,h:52,c:'#a13e42',role:'melee',    g:16, elType:'ember', weak:'frost', res:'ember', moves:'Ash-Step Blink (teleports behind + spin volley)', lore:'Unhinged court fool with a soot-cracked smile who flickers through embers straight behind careless keepers.'},
   {id:'weaver',n:'Deacon Mael',     hp:58, atk:10, spd:54, rng:165, cd:2.2, r:16,h:60,c:'#4f465e',role:'support',  g:18, elType:'holy',  weak:'void',  res:'holy',  moves:'Haste Bell (heals & speeds nearby allies)', lore:'Stitched-eye deacon dragging a swinging skull-bell that wakes dead husks into frantic marches.'},
@@ -1247,7 +1247,7 @@ const ETYPES=[
   {id:'knight',n:'Ser Glace',       hp:112,atk:14, spd:56, rng:74,  cd:1.85,r:22,h:72,c:'#5a7891',role:'heavy',    g:23, elType:'frost', weak:'volt',  res:'frost', moves:'Crystal Barrier + Shield Bash', lore:'Vow-frozen cathedral guard whose hollow visor bleeds icy mist behind a faceted prism shield.'},
   {id:'spider',n:'Skela',           hp:66, atk:11, spd:88, rng:145, cd:1.65,r:19,h:38,c:'#384d3f',role:'skirmish', g:20, elType:'briar', weak:'ember', res:'briar', moves:'Venom Web (slowing 3-bolt spread)', lore:'Pale-backed thorn widow that drops soundlessly from the rafters to numb leather boots with cold sap.'},
   {id:'lancer',n:'Aurelia',         hp:74, atk:16, spd:78, rng:195, cd:2.25,r:17,h:66,c:'#381b28',role:'flanker',  g:25, elType:'volt',  weak:'briar', res:'volt',  moves:'Arc Lance (crimson-gold sky lance + strafe)', lore:'An Angel of Death wearing a cracked marble mask. Beneath her gilded seraphim feathers molt obsidian demon wings and hell-forged horns.'},
-  {id:'moth',  n:'Sera Pale',       hp:64, atk:12, spd:66, rng:178, cd:2.35,r:16,h:62,c:'#452f59',role:'support',  g:22, elType:'holy',  weak:'gloom', res:'holy',  moves:'Guiding Notes (homing shadow-fae bolts)', lore:'A twilight dark elf drifting on smoked-violet gossamer wings, silver hair streaming as twin moon-blades orbit her palm.'},
+  {id:'moth',  n:'Nyssara',         hp:64, atk:12, spd:66, rng:178, cd:2.35,r:16,h:62,c:'#452f59',role:'support',  g:22, elType:'holy',  weak:'gloom', res:'holy',  moves:'Guiding Notes (homing shadow-fae bolts)', lore:'A twilight dark elf drifting on smoked-violet gossamer wings, silver hair streaming as twin moon-blades orbit her palm.'},
   {id:'hound', n:'Sootfang',        hp:58, atk:14, spd:104,rng:56,  cd:1.18,r:17,h:34,c:'#4a3630',role:'melee',    g:18, elType:'ember', weak:'frost', res:'ember', moves:'Pack Snap (rapid pursuit bite)', lore:'Starved kennel hound whose cracked chest ribs glow like banked coals whenever it smells blood.'},
   {id:'reaper',n:'Toll-Keeper',     hp:88, atk:18, spd:68, rng:82,  cd:1.80,r:19,h:72,c:'#2f2c3c',role:'flanker',  g:28, elType:'gloom', weak:'holy',  res:'gloom', moves:'Scythe Rend (sweeping cleave)', lore:'Nameless former Bell-Keeper whose gaunt jaw hangs loose beneath a tattered shroud, ringing a blade-scythe.'},
   {id:'golem', n:'Bramble-Oakh',    hp:136,atk:18, spd:44, rng:76,  cd:2.10,r:26,h:76,c:'#485746',role:'heavy',    g:32, elType:'briar', weak:'ember', res:'phys',  moves:'Root Crush (armor-shaking slam)', lore:'A tomb-pillar pulled upright by hungry chapel roots; amber sap still weeps from its splintered heart.'},
@@ -1392,33 +1392,43 @@ function starSvg(st,lit){
   return`<svg class="gal-svg" viewBox="0 0 100 66" preserveAspectRatio="xMidYMid meet">${lines}${dots}</svg>`;
 }
 const GODS=[
-  {id:'solis',n:'Solis',t:'Dawn',   h:'Sorin',  c:'#f0d78c',hx:-195,hz:-20, u:[{id:'s_g',n:'Sunward Guard',d:'-6% dmg/rk',m:3,b:2},{id:'s_h',n:"Mercy's Pulse",d:'+12% HP/rk',m:3,b:2},{id:'s_e',n:'Radiant Echo',d:'+12% Heal & Lyria/rk',m:3,b:3}],ch:[{id:'sol1',mf:1,t:'Ch.1 Broken Lantern'},{id:'sol2',mf:3,t:'Ch.2 Choir of Glass'},{id:'sol3',mf:6,t:'Ch.3 Unburned Crown'}]},
-  {id:'vael', n:'Vael', t:'Eclipse',h:'Brekkan',c:'#df5c66',hx:195, hz:-20, u:[{id:'v_a',n:'Blood Edge',d:'+8% Atk/rk',m:3,b:2},{id:'v_c',n:'Cruel Aim',d:'+5pp Crit/rk',m:3,b:2},{id:'v_x',n:'Abyssal Hunger',d:'+15% Boss/Exec/rk',m:3,b:3}],ch:[{id:'vae1',mf:1,t:'Ch.1 Hungry Blade'},{id:'vae2',mf:4,t:'Ch.2 Tithe of Bone'},{id:'vae3',mf:7,t:'Ch.3 Sovereign Oath'}]},
-  {id:'lyria',n:'Lyria',t:'Balance',h:'Balance',c:'#9de0f0',hx:0,   hz:-72, u:[{id:'l_s',n:'Swift Thread',d:'+7% Spd/rk',m:3,b:2},{id:'l_l',n:'Woven Fortune',d:'+12% RNG & Gold/rk',m:3,b:2},{id:'l_m',n:'Eternal Loom',d:'×0.90 Blessing drain/rk',m:3,b:3}],ch:[{id:'lyr1',mf:2,t:'Ch.1 Thread of Ash'},{id:'lyr2',mf:5,t:'Ch.2 Two-Faced Bell'},{id:'lyr3',mf:8,t:'Ch.3 Loom of Descent'}]},
-  {id:'orun', n:'Orun', t:'Forge',  h:'Balance',c:'#ffaa66',hx:-120,hz:78,  u:[{id:'o_w',n:'Hammer Temper',d:'+6% Skill DMG/rk',m:3,b:2},{id:'o_d',n:'Anvil Ward',d:'+12% DEF/rk',m:3,b:2}],ch:[{id:'oru1',mf:5,t:'Ch.1 Cold Hearth'},{id:'oru2',mf:12,t:'Ch.2 Brass Choir'}]},
-  {id:'nyx',  n:'Nyx',  t:'Astral', h:'Eclipse',c:'#c89cff',hx:120, hz:78,  u:[{id:'n_x',n:'Starlight Mind',d:'+10% XP gain/rk',m:3,b:2},{id:'n_f',n:'Fate Thread',d:'+8% Luck/rk',m:3,b:2}],ch:[{id:'nyx1',mf:10,t:'Ch.1 Pale Constellation'},{id:'nyx2',mf:20,t:'Ch.2 Spiral Crown'}]},
+  {id:'solis',n:'Solis',t:'Dawn · First Half',   h:'Oath of Sorin',   c:'#f0d78c',hx:-195,hz:-20, u:[{id:'s_g',n:'Sunward Guard',d:'-6% dmg/rk',m:3,b:2},{id:'s_h',n:"Mercy's Pulse",d:'+12% HP/rk',m:3,b:2},{id:'s_e',n:'Radiant Echo',d:'+12% Heal & Lyria/rk',m:3,b:3}],ch:[{id:'sol1',mf:1,t:'Ch.1 Broken Lantern'},{id:'sol2',mf:3,t:'Ch.2 Choir of Glass'},{id:'sol3',mf:6,t:'Ch.3 Unburned Crown'}]},
+  {id:'vael', n:'Vael', t:'Eclipse · First Half',h:'Oath of Brekkan', c:'#df5c66',hx:195, hz:-20, u:[{id:'v_a',n:'Blood Edge',d:'+8% Atk/rk',m:3,b:2},{id:'v_c',n:'Cruel Aim',d:'+5pp Crit/rk',m:3,b:2},{id:'v_x',n:'Abyssal Hunger',d:'+15% Boss/Exec/rk',m:3,b:3}],ch:[{id:'vae1',mf:1,t:'Ch.1 Hungry Blade'},{id:'vae2',mf:4,t:'Ch.2 Tithe of Bone'},{id:'vae3',mf:7,t:'Ch.3 Sovereign Oath'}]},
+  {id:'lyria',n:'Lyria',t:'Weaver of the Loom',  h:'Oath of Balance', c:'#9de0f0',hx:0,   hz:-72, u:[{id:'l_s',n:'Swift Thread',d:'+7% Spd/rk',m:3,b:2},{id:'l_l',n:'Woven Fortune',d:'+12% RNG & Gold/rk',m:3,b:2},{id:'l_m',n:'Eternal Loom',d:'×0.90 Blessing drain/rk',m:3,b:3}],ch:[{id:'lyr1',mf:2,t:'Ch.1 Thread of Ash'},{id:'lyr2',mf:5,t:'Ch.2 Two-Faced Bell'},{id:'lyr3',mf:8,t:'Ch.3 Loom of Descent'}]},
+  {id:'orun', n:'Orun', t:'Maker of the Bells',  h:'Hidden Mercy',    c:'#ffaa66',hx:-120,hz:78,  u:[{id:'o_w',n:'Hammer Temper',d:'+6% Skill DMG/rk',m:3,b:2},{id:'o_d',n:'Anvil Ward',d:'+12% DEF/rk',m:3,b:2}],ch:[{id:'oru1',mf:5,t:'Ch.1 Cold Hearth'},{id:'oru2',mf:12,t:'Ch.2 Brass Choir'}]},
+  {id:'nyx',  n:'Nyx',  t:'Keeper of 18 Charts', h:'Astral Witness',  c:'#c89cff',hx:120, hz:78,  u:[{id:'n_x',n:'Starlight Mind',d:'+10% XP gain/rk',m:3,b:2},{id:'n_f',n:'Fate Thread',d:'+8% Luck/rk',m:3,b:2}],ch:[{id:'nyx1',mf:10,t:'Ch.1 Pale Constellation'},{id:'nyx2',mf:20,t:'Ch.2 Spiral Crown'}]},
 ];
 // Up to 3 human companions fight beside you when playing solo (yields slots automatically to real Co-Op friends!)
 const HUMAN_COMPS=[
-  {id:'rowan',  n:'Ser Rowan',   role:'Vanguard',   mf:1, g:0,   sh:0, cls:'warden', pal:1, helm:'plume',  wepId:'broad',    armId:'iron',    col:'#9ec0de', mood:'resolve', hx:-278,hz:114, bio:'Sworn knight guarding the cracked stairs. Staggers & shields the front line.'},
-  {id:'vespera',n:'Vespera',     role:'Pyromancer', mf:2, g:95,  sh:2, cls:'pyro',   pal:2, helm:'cowl',   wepId:'grimoire', armId:'cinder',  col:'#ff9468', mood:'wrath',   hx:-266,hz:176, bio:'Exiled glass-forge mage whose cinder bolts scorch clusters of foes.'},
-  {id:'lyra',   n:'Lyra',        role:'Healer',     mf:3, g:140, sh:3, cls:'frost',  pal:3, helm:'laurel', wepId:'tstaff',   armId:'choir',   col:'#9de6ff', mood:'joy',     hx:-398,hz:188, bio:'Last choir bell-singer. Mends your wounds and chills encroaching shadows.'},
-  {id:'kaelen', n:'Kaelen',      role:'Duelist',    mf:5, g:220, sh:5, cls:'hex',    pal:5, helm:'mask',   wepId:'katana',   armId:'glass_b', col:'#c59eff', mood:'grief',   hx:-278,hz:114, bio:'Silent bell-keeper hunter who dashes in for bleeding critical strikes.'},
-  {id:'isolde', n:'Dame Isolde', role:'Paladin',    mf:8, g:340, sh:8, cls:'warden', pal:4, helm:'crown',  wepId:'halberd',  armId:'valk',    col:'#9ef0b8', mood:'awe',     hx:-266,hz:176, bio:'Crowned oath-bearer of the Briar Gate. Cleaves heavy foes & rallies spirits.'},
+  {id:'rowan',  n:'Ser Rowan',   role:'Vanguard',   mf:1, g:0,   sh:0, cls:'warden', pal:1, helm:'plume',  wepId:'broad',    armId:'iron',    col:'#9ec0de', mood:'resolve', hx:-278,hz:114, bio:'Last knight of Sorin’s lower watch. His brother marched into the Seventh Bell and never sent back his sword—only a warm, blank sigil.'},
+  {id:'vespera',n:'Vespera',     role:'Pyromancer', mf:2, g:95,  sh:2, cls:'pyro',   pal:2, helm:'cowl',   wepId:'grimoire', armId:'cinder',  col:'#ff9468', mood:'wrath',   hx:-266,hz:176, bio:'Exiled apprentice of Orun’s glass-forge. She watched her master secretly file a silver clapper thin on the night heaven cracked.'},
+  {id:'lyra',   n:'Lyra',        role:'Healer',     mf:3, g:140, sh:3, cls:'frost',  pal:3, helm:'laurel', wepId:'tstaff',   armId:'choir',   col:'#9de6ff', mood:'joy',     hx:-398,hz:188, bio:'Sole survivor of the Drowned Choir—named after the goddess Lyria’s quietest note. Her lullaby still holds the cracks between rings together.'},
+  {id:'kaelen', n:'Kaelen',      role:'Duelist',    mf:5, g:220, sh:5, cls:'hex',    pal:5, helm:'mask',   wepId:'katana',   armId:'glass_b', col:'#c59eff', mood:'grief',   hx:-278,hz:114, bio:'A former executioner who swore to Brekkan, then broke his own mask when he recognized the Prior Keeper’s handwriting on a dying boy’s blade.'},
+  {id:'isolde', n:'Dame Isolde', role:'Paladin',    mf:8, g:340, sh:8, cls:'warden', pal:4, helm:'crown',  wepId:'halberd',  armId:'valk',    col:'#9ef0b8', mood:'awe',     hx:-266,hz:176, bio:'Oath-bearer who once sealed the Briar Gate from the inside. She wears a crown of tarnished bronze waiting to see whether dawn is worth returning.'},
 ];
 const FOLLOWER_ALCOVE_SLOTS=[[-274,110],[-264,178],[-396,192]];
 const followerSlotPos=(hc,actIds)=>{const i=actIds.indexOf(hc.id);return i>=0&&FOLLOWER_ALCOVE_SLOTS[i]?FOLLOWER_ALCOVE_SLOTS[i]:[hc.hx,hc.hz]};
 const STORY_ACTS=[
-  {id:'sa1',mf:1,t:'Ring the Cracked Shard',s:'Shattered Bell Reliquary',tx:'A warm silver shard hums inside the brass basin. The Hall remembers the night the First Bell fell.',mood:'grief',
-    c:[{l:'[Sorin +15] Offer a prayer for the fallen',a:15,g:60,sh:2,sg:0,m:'joy',r:'Dawn light washes through the Hall.'},{l:'[Brekkan -15] Temper the shard in ash',a:-15,g:95,sh:2,sg:0,m:'wrath',r:'The shard burns crimson in your palm.'}]},
-  {id:'sa2',mf:3,t:'Mend the Glass Choir',s:'Echo of the Second Bell',tx:'Broken blue panes sing softly in the breeze. Your human companions pause to listen, tears reflecting the stained glass.',mood:'awe',
-    c:[{l:'[Sorin +20] Seal the panes in gold',a:20,g:90,sh:3,sg:1,m:'love',r:'The Hall grows warmer; your party smiles.'},{l:'[Brekkan -20] Harvest the humming glass',a:-20,g:135,sh:4,sg:1,m:'resolve',r:'Sharp sapphire resonance empowers your blades.'}]},
-  {id:'sa3',mf:5,t:'Keep the Wayfarer Vigil',s:'Oath of the Campfire',tx:'Smoke curls toward the vaulted stone ceiling. Ser Rowan shares bread by the fire and asks what awaits at Floor 100.',mood:'love',
-    c:[{l:'[Sorin +20] Promise to bring everyone home',a:20,g:120,sh:4,sg:1,m:'joy',r:'Your companions swear renewed loyalty.'},{l:'[Brekkan -20] Promise nothing will stand alive',a:-20,g:180,sh:5,sg:1,m:'wrath',r:'Steel rings sharp in the firelight.'}]},
-  {id:'sa4',mf:8,t:'Answer the Brass Toll',s:'Confession of the Citadel',tx:'A distant deep chime shakes the chandeliers. Beyond the stairs, the older gods argue over who owns your ember.',mood:'fear',
-    c:[{l:'[Sorin +25] Reject the toll & stand as mortal',a:25,g:165,sh:5,sg:2,m:'resolve',r:'Gold light crowns your shoulders.'},{l:'[Brekkan -25] Claim the chime for yourself',a:-25,g:230,sh:6,sg:2,m:'wrath',r:'Crimson embers swirl around your feet.'}]},
-  {id:'sa5',mf:12,t:'Weave the Unbroken Thread',s:'Memory of Lyria',tx:'A luminous thread binds your party around the Hearth. Whatever darkness sleeps below, you no longer walk alone.',mood:'awe',
-    c:[{l:'[Balance +0] Tie every hero to the thread',a:0,g:220,sh:7,sg:2,m:'love',r:'Warm silver harmony fills the Grand Hall.'},{l:'[Sorin +25] Dedicate the thread to dawn',a:25,g:190,sh:8,sg:2,m:'joy',r:'Solis blesses the entire fellowship.'}]},
+  {id:'sa1',mf:1,t:'Ring the Cracked Shard',s:'Act I · Shattered Bell Reliquary',tx:'A warm silver shard hums inside the brass basin. Long ago, Sorin swore to mend the broken sky for Solis; Brekkan swore to burn it for Vael. You wake beneath the Inverted Belfry with only ash on your boots—and the shard recognizes your heartbeat.',mood:'grief',
+    c:[{l:'[Sorin +15] Whisper a prayer for the fallen',a:15,g:60,sh:2,sg:0,m:'joy',r:'Dawn light softens the cold marble of the Hall.'},{l:'[Brekkan -15] Temper the shard in hot ash',a:-15,g:95,sh:2,sg:0,m:'wrath',r:'The shard bites crimson heat into your palm.'}]},
+  {id:'sa2',mf:3,t:'Mend the Glass Choir',s:'Act I · Echo of the Second Bell',tx:'Blue stained-glass panes hum softly with a lullaby Lyra still recognizes. Between the cracks hangs a faint outline of two crowns welded together—evidence that Solis and Vael were once a single monarch.',mood:'awe',
+    c:[{l:'[Sorin +20] Seal the panes in gold leaf',a:20,g:90,sh:3,sg:1,m:'love',r:'The Hall warms; Lyra dries her eyes and smiles.'},{l:'[Brekkan -20] Harvest the singing glass',a:-20,g:135,sh:4,sg:1,m:'resolve',r:'Cold sapphire resonance sharpens every blade.'}]},
+  {id:'sa3',mf:5,t:'Keep the Wayfarer Vigil',s:'Act II · Oath of the Hearth',tx:'Smoke curls up toward the vaulted stone. Ser Rowan splits dry bread and admits his brother’s sword returned from the Seventh Bell without a body. Vespera stares into the coals, afraid to tell what she saw Orun doing.',mood:'love',
+    c:[{l:'[Sorin +20] Swear to bring everyone home',a:20,g:120,sh:4,sg:1,m:'joy',r:'Your fellowship clasps forearms across the fire.'},{l:'[Brekkan -20] Swear nothing up there stays standing',a:-20,g:180,sh:5,sg:1,m:'wrath',r:'Steel rings sharp; even the embers recoil.'}]},
+  {id:'sa4',mf:8,t:'Answer the Brass Toll',s:'Act II · Confession of the Belfry',tx:'A deep brass tremor knocks dust from the rafters. Sable lays out torn choir pages showing two old signatures beneath the First Bell: Sorin’s gentle hand, and Brekkan’s furious slash—written side by side before their war.',mood:'fear',
+    c:[{l:'[Sorin +25] Reject the feud & stand as mortal',a:25,g:165,sh:5,sg:2,m:'resolve',r:'Quiet gold light steadies the shaking chandeliers.'},{l:'[Brekkan -25] Claim the cracked toll for yourself',a:-25,g:230,sh:6,sg:2,m:'wrath',r:'Dark embers orbit your boots like obedient sparks.'}]},
+  {id:'sa5',mf:12,t:'Weave the Unbroken Thread',s:'Act II · Memory of Lyria',tx:'Lyria drops a single silver spool beside the Hearth. "Before the Crown split, I wove Keepers together so grief could never break one soul alone," her voice echoes. Your companions tie its thread around their wrists.',mood:'awe',
+    c:[{l:'[Balance 0] Bind every hero equally',a:0,g:220,sh:7,sg:2,m:'love',r:'Warm silver harmony stills the entire Hall.'},{l:'[Sorin +25] Dedicate the thread to dawn',a:25,g:190,sh:8,sg:2,m:'joy',r:'Solis pours quiet golden grace over the fellowship.'}]},
+  {id:'sa6',mf:20,t:'The Inverted Step',s:'Act III · Seventh Bell Threshold',tx:'Past the Seventh Bell, the stairs twist upside-down until stars pool like water beneath your heels. Up and down trade places. You are no longer climbing toward heaven—you are descending through the buried reflection of Floor 100.',mood:'awe',
+    c:[{l:'[Balance 0] Step calmly into the reflection',a:0,g:340,sh:10,sg:2,m:'resolve',r:'Gravity settles around you like an old cloak.'},{l:'[Brekkan -20] Break the mirror threshold',a:-20,g:420,sh:11,sg:2,m:'wrath',r:'Shards of inverted sky spin into your aura.'}]},
+  {id:'sa7',mf:30,t:'Names on the Blades',s:'Act III · The Deep Ash',tx:'Kaelen pulls a rusted longsword upright from the ash heap and goes completely pale. Along the steel fuller, etched in your exact slant of handwriting, sits a warning: "DO NOT WAKE ME AT FLOOR 100."',mood:'fear',
+    c:[{l:'[Sorin +20] Bury the blade with honor',a:20,g:480,sh:12,sg:3,m:'grief',r:'The ash cools softly around your boots.'},{l:'[Brekkan -20] Keep it—warnings are for cowards',a:-20,g:560,sh:14,sg:3,m:'resolve',r:'The blade hums angrily against your hip.'}]},
+  {id:'sa8',mf:50,t:'Orun’s Confession',s:'Act IV · Halfway Through the Dark',tx:'At Floor 50, the outer seal of the Spires of Hell cracks open—and Vespera finally forces the truth from the Hearth embers. Orun did NOT fail to forge the Seventh Bell. He filed its clapper thin on purpose so the Sovereign God’s scream would stop shattering mortal minds.',mood:'grief',
+    c:[{l:'[Sorin +25] Forgive Orun’s silent mercy',a:25,g:720,sh:16,sg:3,m:'love',r:'Warm forge-light gleams across every shield in the Hall.'},{l:'[Balance 0] Demand the truth from Nyx’s stars',a:0,g:680,sh:18,sg:3,m:'awe',r:'The eighteenth star-chart flickers awake overhead.'}]},
+  {id:'sa9',mf:75,t:'The Tattered Half',s:'Act V · Shadow of the Sovereign',tx:'Dame Isolde brings back a scrap of bloodied wool caught on the Obsidian Well’s gate. When you hold it beside your own cloak, the torn weave matches thread for thread. The Bell-Sovereign waiting on Floor 100 is not a demon—it is the Keeper before you.',mood:'grief',
+    c:[{l:'[Sorin +25] Vow to free them gently',a:25,g:1050,sh:20,sg:4,m:'resolve',r:'Your lantern burns clear white through the dread.'},{l:'[Brekkan -25] Vow to shatter the loop for good',a:-25,g:1220,sh:22,sg:4,m:'wrath',r:'Crimson sparks race up the Grand Staircase.'}]},
+  {id:'sa10',mf:100,t:'The Hundredth Toll',s:'Act V · Finale',tx:'Silence fills the Grand Hall. All five gods—Solis, Vael, Lyria, Orun, and Nyx—lean over the cracked marble rim of the sky. Whatever waits beyond the twin doors on Floor 100, your companions smile without fear. "We climbed together," Ser Rowan says. "Finish the song."',mood:'love',
+    c:[{l:'[Sorin +30] Ring for mercy & free the Prior Keeper',a:30,g:1800,sh:28,sg:5,m:'joy',r:'Gold dawn breaks across every window of the Hall.'},{l:'[Brekkan -30] Crown the ash & end the gods’ game',a:-30,g:2200,sh:30,sg:5,m:'wrath',r:'The throne itself kneels to your ember.'},{l:'[Lyria 0] Hold the sky open for everyone',a:0,g:2000,sh:28,sg:6,m:'awe',r:'Silver-gold light stretches unbroken into eternity.'}]},
 ];
 // Side Quests leading to 4 distinct playable Side Areas (accessible from the World Map!)
 const SIDE_AREAS=[
@@ -1540,19 +1550,19 @@ const DLG={
     {l:'[Brekkan -14] Take the cut',s:'+85● · +3◆ (once)',k:'evil',a:-14,fx:{on:'vexG',g:85,sh:3}},
   ]},
   // Milestone Story Beats (clear arc toward the Seventh Bell!)
-  ring2:{r:'RING II · FLOOR 5',s:'Voice of the Second Bell',t:'"The Briar Gate yields. Ahead lie the Ashen Glassworks—where shattered souls are blown into weapons. Rest at the Wayfarer’s Camp, Keeper. Five rings remain before the Seventh Bell."',c:[
+  ring2:{r:'THRESHOLD II · FLOOR 5',s:'Voice of the Second Bell',t:'"The Briar Gate yields, and the first Wayfarer fire greets you. Ahead shimmer the Ashen Glassworks—where shattered prayers are blown into blades. Five bells remain before the sky flips."',c:[
     {l:'[Sorin +8] "I will mend each bell I reach."',s:'+2 Solis Favor · +25●',k:'good',a:8,fx:{on:'b_r2',g:25,fv:{solis:2}}},
     {l:'[Brekkan -8] "Let them burn. I take their power."',s:'+2 Vael Favor · +2◆',k:'evil',a:-8,fx:{on:'b_r2',sh:2,fv:{vael:2}}},
   ]},
-  ring3:{r:'RING III · FLOOR 8',s:'Echo of the Drowned Choir',t:'"The Third Bell hums beneath black water. Ancient iron gives way to blackpowder relics—and the gods whisper that Vael and Solis once shared one crown."',c:[
+  ring3:{r:'THRESHOLD III · FLOOR 8',s:'Echo of the Drowned Choir',t:'"The Third Bell hums beneath black water. Ancient iron gives way to blackpowder relics—and drowned ledgers show Sorin and Brekkan once signed the same truce before Vael and Solis tore apart."',c:[
     {l:'[Balance 0] Record the truth',s:'+2 Lyria Favor · +1✦',k:'',a:0,fx:{on:'b_r3',sg:1,fv:{lyria:2}}},
     {l:'[Sorin +10] Free the drowned hymn',s:'+2 Solis Favor · +40●',k:'good',a:10,fx:{on:'b_r3',g:40,fv:{solis:2}}},
   ]},
-  ring4:{r:'RING IV · FLOOR 10',s:'Cinder Cathedral',t:'"Halfway to the Seventh Bell. The Brass Confessor guards the Fourth. From here, modern relics stir inside the ash—and your Oath weighs heavily on the doors ahead."',c:[
+  ring4:{r:'THRESHOLD IV · FLOOR 10',s:'Cinder Cathedral',t:'"Halfway to the Seventh Bell, time bends around the Brass Hearth. Future relics leak through the mortar—and whispers say Orun himself filed the Seventh clapper thin out of pity."',c:[
     {l:'[Sorin +10] Keep your Oath unbroken',s:'+2 Solis · +1✦',k:'good',a:10,fx:{on:'b_r4',sg:1,fv:{solis:2}}},
     {l:'[Brekkan -10] Crack the confessional seal',s:'+2 Vael · +60● · +3◆',k:'evil',a:-10,fx:{on:'b_r4',g:60,sh:3,fv:{vael:2}}},
   ]},
-  ring6:{r:'RING VI · FLOOR 15',s:'Sovereign’s Vault',t:'"Five bells chime below you. Only the Hollow Throne separates you from the Seventh Bell—where you decide whether the Citadel sees dawn, eclipse, or quiet twilight."',c:[
+  ring6:{r:'THRESHOLD VI · FLOOR 15',s:'Sovereign’s Vault',t:'"Five bells resonate behind you. Beyond the Vault waits the Seventh Bell—where the belfry turns upside-down and the true descent to Floor 100 begins."',c:[
     {l:'[Sorin +12] Raise the lantern high',s:'+3 Solis · +1✦',k:'good',a:12,fx:{on:'b_r6',sg:1,fv:{solis:3}}},
     {l:'[Brekkan -12] Claim the empty throne',s:'+3 Vael · +1✦ · +80●',k:'evil',a:-12,fx:{on:'b_r6',sg:1,g:80,fv:{vael:3}}},
   ]},
@@ -1598,17 +1608,27 @@ const RINGS=[
   {n:'Ring X',   bell:'Citadel Apex (FL 81–100)',min:81,max:100,desc:'Conquer Egregious FL 100 to unlock the Endless Abyss.'},
 ];
 const CHRONICLE=[
-  {fl:1,  t:'I. The Unlit Gate',     d:'Before the bells cracked, Keepers climbed upward toward the dawn. You wake on the bottom step with only ash and a silent name.'},
-  {fl:3,  t:'II. Seed of Lyria',     d:'When the Thorncrown fell, a splinter of golden breath lodged in your ribs. Sorin calls it mercy; Vael calls it fuel.'},
-  {fl:5,  t:'III. The Quiet Fires',  d:'Between rings, campfires burn without wood. Strangers who refuse to die wait beside them, trading old oaths for relics.'},
-  {fl:8,  t:'IV. The Split Crown',   d:'Drowned archives reveal a heresy: Solis and Vael were once one monarch who broke their own bell in grief.'},
-  {fl:10, t:'V. Halfway Brass',      d:'From the fourth bell onward, relics from forgotten futures leak into the stone—flintlock pikes, rail lances, and kinetic coils.'},
-  {fl:20, t:'VI. Seventh Toll',      d:'Even after the Seven Bells answer your hand, a deeper staircase yawns beneath the throne. Someone is still ringing below.'},
-  {fl:25, t:'VII. Fallen Keepers',   d:'Dozens of swords are driven upright into the Deep Ash. Every one bears your own handwriting along the fuller.'},
-  {fl:50, t:'VIII. Twin Voices',     d:'In the Obsidian Well, Dawn and Eclipse stop arguing. Both ask the same question: will you free the Sovereign, or take their chair?'},
-  {fl:75, t:'IX. The Prior Keeper',  d:'The Bell-Sovereign wears the tattered half of your own cloak. It fought all the way up—and chose to hold the last door shut.'},
-  {fl:100,t:'X. The Hundredth Bell', d:'Silencing Floor 100 cracks the sky wide open. On Egregious, it unlocks a spiral staircase that never reaches a ceiling.'},
-  {fl:101,t:'∞. The Endless Spire',  d:'Past Floor 100, biomes and bosses cycle through Abyssal Tiers forever. Only your record marks how far you climbed.'},
+  {fl:1,  t:'I. The Unlit Gate',     d:'You wake on the bottom step of the Inverted Belfry with ash in your lungs and a cracked silver sigil warm against your chest. Sorin’s disciples pray for dawn; Brekkan’s sworn want the crown.'},
+  {fl:3,  t:'II. Seed of Lyria',     d:'When the Thorncrown guardian falls, a sliver of golden breath lodges between your ribs. Solis calls it mercy; Vael calls it fuel—and Lyria weaves it into your Blessing.'},
+  {fl:5,  t:'III. The Quiet Fires',  d:'Every fifth floor burns a woodless Wayfarer fire. Strangers who refuse to die wait beside the flames, trading family relics for oaths kept across the dark.'},
+  {fl:8,  t:'IV. The Split Crown',   d:'Drowned archive pages confirm the heresy Sable whispered: Solis and Vael were once one Sovereign who cracked their own bell in grief—and Sorin & Brekkan signed the pact beneath it.'},
+  {fl:10, t:'V. Orun’s Fracture',    d:'Time thins beneath the Fourth Bell. Relics from unbuilt futures leak through the cracks—and Vespera remembers watching Orun quietly file the Seventh clapper thin.'},
+  {fl:20, t:'VI. The Inverted Step', d:'At the Seventh Bell, gravity turns gently upside-down. You stop climbing up into the belfry and begin descending through its buried reflection inside the Deep Ash.'},
+  {fl:25, t:'VII. Fallen Keepers',   d:'Dozens of swords stand upright in the ash. Every fuller carries a frantic warning scratched in your own slant of handwriting.'},
+  {fl:50, t:'VIII. Twin Voices',     d:'The Spires of Hell unseal inside the God Realm. For the first time in centuries, Solis and Vael stop arguing and ask the same quiet question: will you free the Prior Keeper—or take their post?'},
+  {fl:75, t:'IX. The Prior Keeper',  d:'The Bell-Sovereign wears the torn missing half of your own cloak. It climbed all the way to Floor 100—and stayed behind to hold the final door shut.'},
+  {fl:100,t:'X. The Hundredth Bell', d:'Silencing Floor 100 shatters the glass ceiling into open starlight. On Egregious, Nyx’s hidden stars unfold an endless spiral tower with no ceiling at all.'},
+  {fl:101,t:'∞. The Endless Spire',  d:'Past Floor 100, biomes and Sovereigns cycle through Abyssal Tiers forever. You no longer fight to escape—you fight to leave the sky open.'},
+];
+const LORE_DOSSIERS=[
+  {id:'solis_vael', mf:1,  n:'Solis & Vael · The Split Sovereign', c:'#f0d78c', d:'Before the First Night, Dawn and Eclipse beat inside one chest. Grief tore that god in two: Solis kept the mercy; Vael kept the blade. Neither remembers how to forgive without the other.'},
+  {id:'sorin_brek', mf:1,  n:'Sorin & Brekkan · First Two Keepers',c:'#df9878', d:'Mortal founders who stood beside the split gods. Sorin the Lantern-Saint swore the Mercy Oath under Solis; Brekkan the Cinder-King swore the Ambition Oath under Vael. Their signatures still sit side-by-side inside the Belfry archive.'},
+  {id:'lyria',      mf:3,  n:'Lyria · The Quiet Thread',          c:'#9de0f0', d:'When the Sovereign broke, Lyria caught the falling souls on a loom of silver thread. She gives every Keeper their Blessing at Floor 3—pure healing for mercy, or dark siphoning for wrath.'},
+  {id:'inv_belfry', mf:5,  n:'The Inverted Belfry',               c:'#a8c8ff', d:'Floors 1–20 climb up toward the Seventh Bell. At Floor 20, the cracked sky flips gravity upside-down—sending Floors 21–100 descending through a buried reflection toward the Hundredth Door.'},
+  {id:'orun',       mf:12, n:'Orun · The Filed Clapper',          c:'#ffaa66', d:'Maker of the Seven Bells. On the night heaven cracked, Orun secretly filed the Seventh clapper thin so its scream would break instead of shattering every mortal mind beneath it. Vespera saw him do it.'},
+  {id:'nyx',        mf:20, n:'Nyx · The Eighteenth Chart',        c:'#c89cff', d:'Guardian of the Galaxy constellations. She hid the eighteenth formation (Lyra, the Harp) behind Selene & Astrael’s Firmament so no angry god could erase the Prior Keeper’s name from the stars.'},
+  {id:'god_realm',  mf:25, n:'Outer Court & Spires of Hell',      c:'#ff98a8', d:'The marble outer court of the God Realm hears every Keeper whose ember wakes. Its six giant guardians test your courage at any level—yet the blood-iron Spires of Hell only unseal at Level 50 / Floor 50.'},
+  {id:'prior_k',    mf:75, n:'The Prior Keeper (Bell-Sovereign)', c:'#ffe48a', d:'Your predecessor. Every sword buried in the Deep Ash bears their handwriting—identical to your own. They fought all the way to Floor 100 and chose to hold the last door shut so the world above could sleep.'},
 ];
 const ABYSS_AFFIX=['Volcanic','Tempest','Gloom-Touched','Ironbound','Sovereign'];
 const getRing=fl=>{
@@ -5734,9 +5754,18 @@ function openHumanDlg(hc){
   const b2=document.createElement('button');b2.className='dc';
   b2.innerHTML=`<strong>Share a Story Moment</strong><span class="mut">Warm the Hall &amp; lift spirits</span>`;
   b2.onclick=()=>{
-    const lines={rowan:'"I swore to keep the stairs unbroken."',vespera:'"Keep moving—cold stone forgets warm hearts."',lyra:'"Listen. Even cracked glass can still sing."',kaelen:'"My blade knows the weight of every bell."',isolde:'"Dawn does not ask permission to rise."'};
-    const pa=PARTY_AI.find(x=>x.id===hc.id);if(pa){pa.mood='love';pa.moodT=4;pa.say=lines[hc.id]||'"With you."';pa.sayT=3.2}
-    setHeroMood('love',3.6);sTxt(hc.hx,102,hc.hz,lines[hc.id]||'"With you."','#ffe8a8',10.5);
+    const stories={
+      rowan:['"My brother left his shield at the Seventh Bell. I swore I’d find it."','"Sorin said mercy keeps a blade sharp. I’m still trying to believe him."','"Whatever is waiting at Floor 100—stand behind me when it swings."'],
+      vespera:['"I saw Orun file the Seventh clapper thin. His hands were shaking."','"Cold stone forgets warm hearts. Stay close to the hearth tonight."','"If the gods want ash, I’ll happily burn their ledger first."'],
+      lyra:['"Listen—even cracked glass remembers the note it was blown for."','"My mother sang in the Drowned Choir. She left me this shawl."','"I’m scared of the inverted sky… so thank you for walking ahead."'],
+      kaelen:['"I broke my mask when I recognized the Prior Keeper’s writing."','"Brekkan called doubt weakness. Maybe he just feared looking back."','"Your blade-hand moves like someone I lost a long time ago."'],
+      isolde:['"I sealed the Briar Gate from the inside so nobody else would fall."','"You’re the first Keeper who looked at all five gods without flinching."','"When dawn returns, I’d like to see a quiet valley again."'],
+    };
+    const arr=stories[hc.id]||['"With you."'];
+    const idxKey='_hs_'+hc.id;window[idxKey]=((window[idxKey]||0)+1)%arr.length;
+    const line=arr[window[idxKey]];
+    const pa=PARTY_AI.find(x=>x.id===hc.id);if(pa){pa.mood='love';pa.moodT=4.5;pa.say=line;pa.sayT=3.8}
+    setHeroMood('love',3.8);sTxt(hc.hx,102,hc.hz,line,'#ffe8a8',10.5);tst(`${hc.n}: ${line}`);
     $('dlg-ov').classList.remove('open');mode='hub';runLoop();
   };
   w.appendChild(b2);
@@ -8984,13 +9013,13 @@ function drawMoodIcon(x,y,z,mood,now,scMul=1){
 }
 
 const STORY_SCENES=[
-  {id:'bell_fall',  mf:1,  k:'PROLOGUE · FIRST NIGHT',      t:'Fall of the First Bell',      mood:'grief',   tx:'When the cathedral bell cracked, heaven bled gold across the valley. Solis vowed to mend the sky; Vael swore to claim the ringing ash. You descend with only a flicker of Lyria.'},
-  {id:'blessing',   mf:3,  k:'ACT I · FLOOR 3 AWAKENING',   t:'The Split-Heaven Blessing',   mood:'awe',     tx:'Between gilded seraph wings and obsidian eclipse thorns, the gods offer you a Blessing. Pure mercy mends your fellowship; ruthless wrath drinks straight from fallen foes.'},
-  {id:'glass_choir',mf:5,  k:'ACT II · SAPPHIRE GLASSHOUSE',t:'Choir of the Broken Glass',   mood:'awe',     tx:'Inside vaulted leaded domes, echoes of forgotten singers still shimmer. Your companions pause beneath sapphire panes—remembering the world before the descent.'},
-  {id:'camp_vigil', mf:5,  k:'ACT III · WAYFARER VIGIL',    t:'Firelight Among Heroes',      mood:'love',    tx:'By the hearth of the Grand Hall, steel rests against cracked stone. Ser Rowan breaks bread, Vespera banks the embers, and Lyra hums softly so dread does not win the night.'},
-  {id:'brass_toll',   mf:8,  k:'ACT IV · THE CITADEL CHIME',  t:'Confession of the Brass Toll',mood:'fear',    tx:'A colossal bell swings behind crimson lightning. Every floor above and below shudders—warning that the deeper rings judge who holds your ember.'},
-  {id:'ring_ascent',  mf:10, k:'ACT V · THE SEVEN BELLS',     t:'Ascending the Seven Bells',   mood:'resolve', tx:'Seven hanging bells rise above golden stairs. Each ring you clear unlocks stronger gear rarities, deeper oaths, and the truth behind the shattered citadel.'},
-  {id:'sovereign',    mf:12, k:'ACT VI · MEMORY OF LYRIA',    t:'The Unbroken Thread',         mood:'resolve', tx:'Under an eclipse moon, a silver-gold thread binds you to every human companion at your side. No matter how many floors rise ahead, you never walk into the dark alone.'},
+  {id:'bell_fall',  mf:1,  k:'PROLOGUE · THE FIRST CRACK',  t:'Fall of the First Bell',      mood:'grief',   tx:'When the Sovereign God tore apart into Solis and Vael, heaven bled gold across the valley. Two mortal Keepers—Sorin and Brekkan—chose opposite oaths beneath the fractured spire. You wake on the bottom step of the Inverted Belfry with only a flicker of Lyria in your ribs.'},
+  {id:'blessing',   mf:3,  k:'ACT I · FLOOR 3 AWAKENING',   t:'The Split-Heaven Blessing',   mood:'awe',     tx:'Between gilded dawn feathers and obsidian eclipse thorns, Lyria offers you a Blessing. Pure mercy mends your fellowship; ruthless wrath drinks straight from fallen foes.'},
+  {id:'glass_choir',mf:5,  k:'ACT II · SAPPHIRE GLASSHOUSE',t:'Choir of the Broken Glass',   mood:'awe',     tx:'Beneath vaulted leaded panes, echoes of Lyra’s drowned choir still shimmer. Torn pages reveal that Sorin and Brekkan signed their names side by side before the feud turned bloody.'},
+  {id:'camp_vigil', mf:5,  k:'ACT II · WAYFARER VIGIL',     t:'Firelight Among Heroes',      mood:'love',    tx:'By the hearth of the Grand Hall, steel rests against warm stone. Ser Rowan speaks of his missing brother, Vespera hides what she saw Orun forge, and Lyra hums so dread does not claim the night.'},
+  {id:'brass_toll',   mf:8,  k:'ACT III · THE FILED CLAPPER', t:'Confession of the Brass Toll',mood:'fear',    tx:'A colossal brass bell swings through crimson lightning. On the night heaven split, Orun quietly filed the Seventh clapper thin—trading a god’s vengeance for a mercy no scripture dared record.'},
+  {id:'ring_ascent',  mf:10, k:'ACT III · THE INVERTED STEP', t:'Crossing the Seven Bells',    mood:'resolve', tx:'Seven hanging bells rise above golden stairs—until Floor 20 flips the sky beneath your boots. From there, you descend through the buried reflection toward the hundredth door.'},
+  {id:'sovereign',    mf:100,k:'ACT V · FLOOR 100 CLIMAX',    t:'The Prior Keeper’s Vigil',    mood:'resolve', tx:'The Bell-Sovereign wears the missing torn half of your own cloak. It fought all the way to Floor 100—and stayed to hold the last door shut. Now the five gods watch in silence as your hand reaches for the bell.'},
   {id:'boss_gate',    mf:3,  k:'TRIAL · GUARDIAN THRESHOLD',  t:'The Sealed Boss Arch',        mood:'wrath',   tx:'Every third floor seals behind iron doors until its guardian falls. Break their shield, dodge crimson telegraphs, and claim the Sovereign Fae chests waiting beyond.'},
   {id:'stranger_oath',mf:2,  k:'ENCOUNTER · RARE OATHS',      t:'The Hooded Oath',             mood:'awe',     tx:'Rare wanderers appear in the mist after cleared floors. Swear their oath to earn permanent relics and God Favor that shape your entire ascent.'},
   {id:'abyss_crown',  mf:101,k:'EPILOGUE · ENDLESS ABYSS',    t:'Beyond the Hundredth Floor',  mood:'awe',     tx:'When the Bell-Sovereign yields, the stairs do not stop. A shattered crown hangs above an infinite sea of stars—where Hard, Egregious, and Endless floors test legends.'},
@@ -9302,7 +9331,7 @@ function openStoryScene(spec,actObj=null,onDone=null){
   _scRaf=requestAnimationFrame(tick);
 }
 function openNextStoryAct(){
-  const actMap={sa1:'bell_fall',sa2:'glass_choir',sa3:'camp_vigil',sa4:'brass_toll',sa5:'sovereign'};
+  const actMap={sa1:'bell_fall',sa2:'glass_choir',sa3:'camp_vigil',sa4:'brass_toll',sa5:'ring_ascent',sa6:'ring_ascent',sa7:'stranger_oath',sa8:'blessing',sa9:'boss_gate',sa10:'sovereign'};
   const next=STORY_ACTS.find(a=>!S.storyActs.includes(a.id)&&S.mf>=a.mf);
   if(next){openStoryScene({id:actMap[next.id]||'bell_fall',k:next.s,t:next.t,tx:next.tx,mood:next.mood},next);return true}
   // If all unlocked acts are finished, replay the latest unlocked story scene!
@@ -10123,8 +10152,11 @@ function rBase(t){
     const canF=S.st.forge<5&&S.g>=sc.g&&S.sh>=sc.s;
     const canW=S.g>=wc.g&&S.sh>=wc.s,canA=S.g>=ac.g&&S.sh>=ac.s;
     const eqWSc=st.w.atk*RAR[st.wRar].m,eqASc=(st.a.hp+st.a.def*3+st.a.mp)*RAR[st.aRar].m;
-    const wNextAtk=Math.round(st.atk*((1+(S.wl+1)*.075)/(1+S.wl*.075)));
-    const aDefNext=Math.round(st.a.def*(1+(S.alvl+1)*.075)*(1+(RAR[st.aRar].m-1)*0.62));
+    const wNextAtk=Math.max(st.atk+1,Math.round(st.atk*((1+(S.wl+1)*.075)/(1+S.wl*.075))));
+    const _amCur=(1+S.alvl*.075)*(1+(RAR[st.aRar].m-1)*0.62),_amNxt=(1+(S.alvl+1)*.075)*(1+(RAR[st.aRar].m-1)*0.62);
+    const _baseDefNow=Math.max(.001,st.a.def*_amCur+((S.lv||1)-1)*1.4);
+    const _defMult=st.def/_baseDefNow;
+    const aDefNext=Math.max(st.def+1,Math.round((st.a.def*_amNxt+((S.lv||1)-1)*1.4)*_defMult));
     const prevRarFl=mrG===0?1:nextGearRarFl(mrG-1);
     const rarPct=nxtF?Math.max(8,Math.min(100,Math.round((S.mf-prevRarFl)/Math.max(1,nxtF-prevRarFl)*100))):100;
     const wChip=id=>{const w=findWep(id),r=S.wr[id]||0,d=w.atk*RAR[r].m-eqWSc;const mk=id===S.eqW?'':(d>.01?'<span class="d-up">▲</span>':d<-.01?'<span class="d-dn">▼</span>':'');return`<button class="m-chip ${id===S.eqW?'on':''}" data-ew="${id}"><i style="background:${RAR[r].c}"></i>${w.ai?'✧':''}${w.n}${mk}</button>`};
@@ -10412,10 +10444,19 @@ function rBase(t){
         <div class="mut" style="font-size:9px;margin-top:2px;font-style:italic">${e.lore||''}</div>
       </div>`;
     };
-    b.innerHTML=`<div class="kck">Bosses (${BOSS_DEFS.length} Unique Guardians)</div>
+    const ulDos=LORE_DOSSIERS.filter(d=>S.mf>=d.mf);
+    const ulCh=CHRONICLE.filter(c=>S.mf>=c.fl);
+    b.innerHTML=`<div class="kck">Story Journal · Dossiers (${ulDos.length}/${LORE_DOSSIERS.length})</div>
+      <div class="card">${LORE_DOSSIERS.map(d=>{const ok=S.mf>=d.mf;return`<div style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div class="sp"><strong style="font-size:10.5px;color:${ok?d.c:'var(--mut)'}">${ok?'✦ '+d.n:'🔒 Sealed Dossier'}</strong><span class="tag mn">${ok?'FL '+d.mf:'Unlock FL '+d.mf}</span></div><div class="mut" style="font-size:9px;margin-top:2px;line-height:1.4">${ok?d.d:'Descend deeper into the Inverted Belfry to recover this fragment.'}</div></div>`}).join('')}</div>
+      <div class="kck">Chronicle Timeline (${ulCh.length}/${CHRONICLE.length} Chapters)</div>
+      <div class="card">${CHRONICLE.map(c=>{const ok=S.mf>=c.fl;return`<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div class="sp"><strong style="font-size:10px;color:${ok?'#ffe48a':'var(--mut)'}">${ok?c.t:'○ Sealed Entry'}</strong><span class="mn mut" style="font-size:8.5px">FL ${c.fl}</span></div><div class="mut" style="font-size:9px;line-height:1.38">${ok?c.d:'Reach Floor '+c.fl+' to unveil this chapter.'}</div></div>`}).join('')}</div>
+      <div class="kck">Replay Story Cutscenes</div>
+      <div class="row" style="gap:4px;margin-bottom:4px">${STORY_SCENES.filter(sc=>S.mf>=sc.mf).map(sc=>`<button class="btn sm" data-rpsc="${sc.id}" style="font-size:9px">▶ ${sc.t}</button>`).join('')}</div>
+      <div class="kck">Bosses (${BOSS_DEFS.length} Unique Guardians)</div>
       ${BOSS_DEFS.map(bd=>eCard(bd)).join('')}
       <div class="kck">Enemies (${ETYPES.length} Archetypes · ${seen.size} Encountered)</div>
       ${ETYPES.map(et=>eCard(et)).join('')}`;
+    b.querySelectorAll('[data-rpsc]').forEach(x=>x.onclick=()=>{const sc=STORY_SCENES.find(z=>z.id===x.dataset.rpsc);if(sc){$('base-ov').classList.remove('open');openStoryScene(sc,null)}});
   }else if(t==='runes'){
     const alLv=S.st.altar||1,alc=stCost(alLv),canAl=alLv<5&&S.g>=alc.g&&S.sh>=alc.s;
     const eq=new Set(Object.values(S.sl).filter(Boolean)),rg=Math.round(55*dc);
