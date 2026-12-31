@@ -1728,7 +1728,7 @@ function defSave(){return{
   spireBest:0,spireOn:0,spireR:0,spireBless:[],
   grimoire:0,galaxyU:0,stardust:0,godBossDone:[],godBossTier:{},godDiff:'norm',godBossActive:'',stars:{},
   qs:[],qDone:[],lastStrFl:0,
-  pf:{fps:60,dpr:1.5,sfx:1,bgm:1,trk:0,bmode:'auto',mp3v:2,vol:0.75,hap:1,zoom:'norm',plat:'auto',ctrl:defCtrl()},
+  pf:{fps:60,dpr:1.5,sfx:1,bgm:1,trk:0,bmode:'auto',mp3v:2,vol:0.75,hap:1,zoom:'norm',plat:'auto',invOnlyUp:1,ctrl:defCtrl()},
   ac:{name:'Keeper',code:fc(),gc:'',ws:'',rm:'LYRIA1',ally:'off',gu:null},
   chat:{room:1,friends:[],muted:[],reports:[],strikes:0,muteUntil:0},
   evProg:{chatJoin:0,chatMsg:0,friendAdd:0,coopJoin:0,hallVisit:0,runeFuse:0,aiForge:0},
@@ -1744,7 +1744,7 @@ let _tamperWarn='';
 function normSave(d){
   if(!d||typeof d!=='object')return defSave();
   const b=defSave(),dg=d.gods||{},dp=d.pets||{},dc=d.chat||{},dep=d.evProg||{};
-  const m={...b,...d,st:{...b.st,...d.st},meta:{...b.meta,...d.meta},sl:{...b.sl,...d.sl},flgs:{...d.flgs},pf:{...b.pf,...d.pf,zoom:(d.pf&&(d.pf.zoom==='close'||d.pf.zoom==='wide'))?d.pf.zoom:'norm',plat:(d.pf&&(d.pf.plat==='mobile'||d.pf.plat==='pc'||d.pf.plat==='console'))?d.pf.plat:'auto',ctrl:normCtrl(d.pf&&d.pf.ctrl)},ac:{...b.ac,...d.ac},
+  const m={...b,...d,st:{...b.st,...d.st},meta:{...b.meta,...d.meta},sl:{...b.sl,...d.sl},flgs:{...d.flgs},pf:{...b.pf,...d.pf,zoom:(d.pf&&(d.pf.zoom==='close'||d.pf.zoom==='wide'))?d.pf.zoom:'norm',plat:(d.pf&&(d.pf.plat==='mobile'||d.pf.plat==='pc'||d.pf.plat==='console'))?d.pf.plat:'auto',invOnlyUp:(d.pf&&d.pf.invOnlyUp===0)?0:1,ctrl:normCtrl(d.pf&&d.pf.ctrl)},ac:{...b.ac,...d.ac},
     chat:{
       room:Math.max(1,Math.min(5000,(dc.room|0)||1)),
       friends:Array.isArray(dc.friends)?dc.friends.filter(f=>f&&typeof f.code==='string'&&f.code.length>=3).slice(0,40):[],
@@ -4210,6 +4210,10 @@ function openStrangerTrade(str,pr){
     }
   }
   addHdr('Sell Spare Gear & Runes');
+  const _uStr=getUnneeded();
+  if(_uStr.n){
+    addRow('evil',`<div class="sp"><strong>♻ Sell All Unneeded (${_uStr.n})</strong><span class="tag r3 mn">+${fmtN(_uStr.g)}● +${_uStr.sh}◆</span></div><span class="mut">Clears lower gear &amp; spare runes · keeps equipped, upgrades &amp; fuse triples safe</span>`,()=>{sellAllUnneeded(()=>openStrangerTrade(str,pr))});
+  }
   if(!sellW.length&&!sellA.length&&!sellR.length){
     addRow('','<span class="mut">No spare unequipped items or runes to sell right now.</span>',()=>{},true);
   }else{
@@ -9778,6 +9782,64 @@ function autoEquipBest(goal=autoGoal){
   return ns;
 }
 let invState={flt:'all',sort:'rar',w:'',a:'',mode:'hero',focus:'w',yaw:0.45};
+const isInvOnlyUp=()=>!(S&&S.pf&&S.pf.invOnlyUp===0);
+const toggleInvOnlyUp=()=>{if(!S.pf)S.pf={};S.pf.invOnlyUp=isInvOnlyUp()?0:1;save();return isInvOnlyUp()};
+const invUpBtn=(id='iv-only')=>{const on=isInvOnlyUp();return`<button class="m-chip ${on?'on':''}" id="${id}" style="flex-shrink:0;${on?'border-color:var(--gold);color:#ffe8a8':''}">${on?'▲ Better Only':'All Items'}</button>`};
+const runePow=r=>r?(r.r*100+((r.v||0)*10)):0;
+const runeCanFuse=(r,eqSet)=>!eqSet.has(r.id)&&r.r<4&&S.runes.filter(x=>x.f===r.f&&x.r===r.r&&!eqSet.has(x.id)).length>=2;
+const runeIsUp=(r,eqSet,cmpR)=>{
+  if(eqSet.has(r.id))return false;
+  if(runeCanFuse(r,eqSet))return true;
+  if(!cmpR)return true;
+  return r.r>cmpR.r||(r.r===cmpR.r&&(r.v||0)>(cmpR.v||0));
+};
+const _minSockRune=()=>{
+  const filled=SLOTS.map(s=>S.runes.find(x=>x.id===S.sl[s.k])).filter(Boolean);
+  if(filled.length<SLOTS.length)return null;
+  return filled.reduce((m,x)=>runePow(x)<runePow(m)?x:m,filled[0]);
+};
+const _emptyUpHtml=(hiddenN,what)=>`<div class="m-panel" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px"><span class="mut" style="font-size:10px">No stronger ${what} right now${hiddenN>0?` (${hiddenN} lower/owned hidden)`:''}.</span>${hiddenN>0?`<button class="btn sm" data-showall="1">Show All (${hiddenN})</button>`:''}</div>`;
+const _wSalVal=id=>({g:Math.round(Math.max(18,(findWep(id)?.cost||40)*.32+RAR[S.wr[id]||0].sl*.45)*sRate()),s:Math.max(1,Math.ceil(RAR[S.wr[id]||0].sh*.5))});
+const _aSalVal=id=>({g:Math.round(Math.max(20,(findArm(id)?.cost||45)*.32+RAR[S.ar[id]||0].sl*.45)*sRate()),s:Math.max(1,Math.ceil(RAR[S.ar[id]||0].sh*.5))});
+function getUnneeded(){
+  const eqR=new Set(Object.values(S.sl).filter(Boolean));
+  const eqWSc=wepScore(S.eqW),eqASc=armScore(S.eqA),minSR=_minSockRune();
+  const ws=S.ow.length>1?S.ow.filter(id=>id!==S.eqW&&wepScore(id)<=eqWSc+.01):[];
+  const as=S.oa.length>1?S.oa.filter(id=>id!==S.eqA&&armScore(id)<=eqASc+.01):[];
+  // Never sell runes if any socket is empty, never sell upgrades, never sell fuse-ready triples!
+  const rs=minSR?S.runes.filter(r=>!eqR.has(r.id)&&!runeIsUp(r,eqR,minSR)):[];
+  let g=0,sh=0,hi=0;
+  for(const id of ws){const v=_wSalVal(id);g+=v.g;sh+=v.s;if((S.wr[id]||0)>=2)hi++}
+  for(const id of as){const v=_aSalVal(id);g+=v.g;sh+=v.s;if((S.ar[id]||0)>=2)hi++}
+  for(const r of rs){g+=Math.round(RAR[r.r].sl*sRate());sh+=RAR[r.r].sh;if(r.r>=2)hi++}
+  return{ws,as,rs,n:ws.length+as.length+rs.length,g,sh,hi};
+}
+function sellAllUnneeded(afterFn){
+  const u=getUnneeded();
+  if(!u.n){tst('Nothing unneeded to sell!');return 0}
+  if(u.hi>0&&typeof confirm==='function'){
+    const ok=confirm(`Sell ${u.n} unneeded item${u.n===1?'':'s'} (includes ${u.hi} Rare+) for +${fmtN(u.g)} Gold & +${u.sh} Shards?\n\nEquipped gear, upgrades & fuse-ready runes are kept safe.`);
+    if(!ok)return 0;
+  }
+  const wSet=new Set(u.ws),aSet=new Set(u.as),rSet=new Set(u.rs.map(r=>r.id));
+  S.ow=S.ow.filter(id=>!wSet.has(id));for(const id of u.ws){delete S.wr[id];if(invState.w===id)invState.w=S.eqW}
+  S.oa=S.oa.filter(id=>!aSet.has(id));for(const id of u.as){delete S.ar[id];if(invState.a===id)invState.a=S.eqA}
+  S.runes=S.runes.filter(r=>!rSet.has(r.id));
+  // Safety guarantee: never leave empty gear array
+  if(!S.ow.length&&S.eqW)S.ow=[S.eqW];
+  if(!S.oa.length&&S.eqA)S.oa=[S.eqA];
+  S.g+=u.g;S.sh+=u.sh;
+  if(typeof sfx!=='undefined'&&sfx.coin)sfx.coin();
+  tst(`Sold ${u.n} unneeded (+${fmtN(u.g)}● +${u.sh}◆)`);
+  save();if(typeof syncHUD==='function')syncHUD();
+  if(afterFn)afterFn();
+  return u.n;
+}
+function sellAllBtnHtml(id='iv-sellall',compact=false){
+  const u=getUnneeded();
+  if(!u.n)return compact?'':`<button class="btn sm" id="${id}" disabled style="border-radius:8px;opacity:.55">No Unneeded Gear</button>`;
+  return`<button class="btn sm e" id="${id}" style="border-radius:8px" title="Keeps equipped items, upgrades &amp; fuse-ready runes safe">♻ Sell All Unneeded (${u.n})${compact?'':` · +${fmtN(u.g)}● +${u.sh}◆`}</button>`;
+}
 function drawItemPreview(cid='pv-cv',wOverride='',aOverride='',yawOverride=null,modeOverride=null){
   const c=document.getElementById(cid);if(!c)return;
   const pctx=c.getContext('2d');if(!pctx)return;
@@ -9913,20 +9975,28 @@ function rBase(t){
         <div class="sp" style="font-size:10px"><span>Drop Rarity Cap: <strong style="color:${RAR[mrG].c}">${RAR[mrG].n}</strong></span><span class="mut">${nxtF?`${RAR[mrG+1].n} unlocks FL ${nxtF}`:'Max tier unlocked'}</span></div>
         <div class="pbar"><div class="pbar-f" style="width:${rarPct}%;background:${RAR[mrG].c}"></div></div>
       </div>
-      <div class="m-panel">
-        <div class="sp"><span class="kck" style="margin:0">Quick-Swap Arsenal</span><span class="mut" style="font-size:9px">Tap to equip &amp; update 3D look</span></div>
-        <div class="mut" style="font-size:9.5px;font-weight:700">Weapons (${S.ow.length})</div>
-        <div class="row" style="gap:4px">${S.ow.map(wChip).join('')}</div>
-        <div class="sep"></div>
-        <div class="mut" style="font-size:9.5px;font-weight:700">Armor (${S.oa.length})</div>
-        <div class="row" style="gap:4px">${S.oa.map(aChip).join('')}</div>
-      </div>`;
+      ${(()=>{
+        const ou=isInvOnlyUp();
+        const fw=ou?S.ow.filter(id=>id===S.eqW||((findWep(id)?.atk||0)*RAR[S.wr[id]||0].m)>eqWSc+.01):S.ow;
+        const fa=ou?S.oa.filter(id=>id===S.eqA||(((findArm(id)?.hp||0)+(findArm(id)?.def||0)*3+(findArm(id)?.mp||0))*RAR[S.ar[id]||0].m)>eqASc+.01):S.oa;
+        const hw=S.ow.length-fw.length,ha=S.oa.length-fa.length;
+        return `<div class="m-panel">
+          <div class="sp"><span class="kck" style="margin:0">Quick-Swap Arsenal</span>${invUpBtn('fg-only')}</div>
+          <div class="mut" style="font-size:9.5px;font-weight:700">Weapons (${ou&&hw?`${fw.length}/${S.ow.length}`:fw.length})</div>
+          <div class="row" style="gap:4px">${fw.map(wChip).join('')}${ou&&hw?`<button class="btn sm" data-showall="1" style="font-size:9px;padding:3px 6px">+${hw} lower</button>`:''}</div>
+          <div class="sep"></div>
+          <div class="mut" style="font-size:9.5px;font-weight:700">Armor (${ou&&ha?`${fa.length}/${S.oa.length}`:fa.length})</div>
+          <div class="row" style="gap:4px">${fa.map(aChip).join('')}${ou&&ha?`<button class="btn sm" data-showall="1" style="font-size:9px;padding:3px 6px">+${ha} lower</button>`:''}</div>
+        </div>`;
+      })()}`;
     b.querySelector('#u-f')?.addEventListener('click',()=>{if(S.g<sc.g||S.sh<sc.s)return tst('Short currency');S.g-=sc.g;S.sh-=sc.s;S.st.forge++;sfx.pr();tst(`Smithing Table Lv ${S.st.forge}!`);save();rBase(t)});
     b.querySelector('#ai-forge')?.addEventListener('click',()=>{if(S.g<90||S.sh<2)return tst('Need 90● 2◆');S.g-=90;S.sh-=2;const fg=aiForgeItem(Math.random()<.55,0,true);evTrack('aiForge',1);sfx.ch();tst(`✧ Anvil-Born: ${RAR[fg.rar].n} ${fg.it.n}!`);save();rBase(t)});
     b.querySelectorAll('[data-mst]').forEach(x=>x.onclick=()=>{if((S.sp||0)<=0)return;const k=x.dataset.mst;S.sp--;S.mst[k]=(S.mst[k]||0)+1;sfx.ch();save();rBase(t)});
     b.querySelector('#t-w').onclick=()=>{if(S.g<wc.g||S.sh<wc.s)return tst('Short currency');S.g-=wc.g;S.sh-=wc.s;S.wl++;sfx.ch();tst(`Focus tempered → +${S.wl}`);save();rBase(t)};
     b.querySelector('#t-a').onclick=()=>{if(S.g<ac.g||S.sh<ac.s)return tst('Short currency');S.g-=ac.g;S.sh-=ac.s;S.alvl++;sfx.ch();tst(`Armor tempered → +${S.alvl}`);save();rBase(t)};
     b.querySelectorAll('[data-ew]').forEach(x=>x.onclick=()=>{S.eqW=x.dataset.ew;save();rBase(t)});
+    b.querySelector('#fg-only')?.addEventListener('click',()=>{toggleInvOnlyUp();rBase(t)});
+    b.querySelectorAll('[data-showall]').forEach(x=>x.onclick=()=>{S.pf.invOnlyUp=0;save();rBase(t)});
     b.querySelectorAll('[data-ea]').forEach(x=>x.onclick=()=>{S.eqA=x.dataset.ea;save();rBase(t)});
   }else if(t==='inv'){
     const eqR=new Set(Object.values(S.sl).filter(Boolean));
@@ -9941,9 +10011,14 @@ function rBase(t){
       if(invState.sort==='name')return a.n.localeCompare(b.n);
       return b.r-a.r||(k==='w'?wepScore(b)-wepScore(a):armScore(b)-armScore(a));
     };
-    const wItems=S.ow.map(id=>{const o=findWep(id);return o?{...o,k:'w',r:S.wr[id]||0,sc:wepScore(id)}:null}).filter(Boolean).sort(sortFn('w'));
-    const aItems=S.oa.map(id=>{const o=findArm(id);return o?{...o,k:'a',r:S.ar[id]||0,sc:armScore(id)}:null}).filter(Boolean).sort(sortFn('a'));
-    const rItems=[...S.runes].sort((a,b)=>(invState.sort==='name'?RUNES[a.f].n.localeCompare(RUNES[b.f].n):b.r-a.r||((eqR.has(b.id)?1:0)-(eqR.has(a.id)?1:0))));
+    const ou=isInvOnlyUp(),minSR=_minSockRune();
+    const wAll=S.ow.map(id=>{const o=findWep(id);return o?{...o,k:'w',r:S.wr[id]||0,sc:wepScore(id)}:null}).filter(Boolean).sort(sortFn('w'));
+    const aAll=S.oa.map(id=>{const o=findArm(id);return o?{...o,k:'a',r:S.ar[id]||0,sc:armScore(id)}:null}).filter(Boolean).sort(sortFn('a'));
+    const rAll=[...S.runes].sort((a,b)=>(invState.sort==='name'?RUNES[a.f].n.localeCompare(RUNES[b.f].n):b.r-a.r||((eqR.has(b.id)?1:0)-(eqR.has(a.id)?1:0))));
+    const wItems=ou?wAll.filter(w=>w.sc>eqWSc+.01):wAll;
+    const aItems=ou?aAll.filter(a=>a.sc>eqASc+.01):aAll;
+    const rItems=ou?rAll.filter(r=>runeIsUp(r,eqR,minSR)):rAll;
+    const wHid=wAll.length-wItems.length,aHid=aAll.length-aItems.length,rHid=rAll.length-rItems.length;
     const relItems=S.gods.rel.map(id=>({id,...RELICS[id]})).filter(x=>x.n);
     const wSal=id=>({g:Math.round(Math.max(18,(findWep(id)?.cost||40)*.32+RAR[S.wr[id]||0].sl*.45)*sRate()),s:Math.max(1,Math.ceil(RAR[S.wr[id]||0].sh*.5))});
     const aSal=id=>({g:Math.round(Math.max(20,(findArm(id)?.cost||45)*.32+RAR[S.ar[id]||0].sl*.45)*sRate()),s:Math.max(1,Math.ceil(RAR[S.ar[id]||0].sh*.5))});
@@ -9956,7 +10031,7 @@ function rBase(t){
     const showA=invState.flt==='all'||invState.flt==='a';
     const showR=invState.flt==='all'||invState.flt==='r';
     const showRel=invState.flt==='all'||invState.flt==='rel';
-    const wCards=showW?`<div class="m-item-grid">${wItems.map(w=>{
+    const wCards=showW?(wItems.length?`<div class="m-item-grid">${wItems.map(w=>{
       const eq=w.id===S.eqW,vw=w.id===vwId,d=w.sc-eqWSc,sv=wSal(w.id),canSv=!eq&&S.ow.length>1;
       return `<div class="m-item ${vw?'sel':''} ${eq?'eq':''}" style="--rc:${RAR[w.r].c}">
         <div>
@@ -9971,8 +10046,8 @@ function rBase(t){
           ${canSv?`<button class="btn sm e" data-isvw="${w.id}" title="Salvage +${sv.g}● +${sv.s}◆">♻</button>`:''}
         </div>
       </div>`;
-    }).join('')}</div>`:'';
-    const aCards=showA?`<div class="m-item-grid">${aItems.map(a=>{
+    }).join('')}</div>`:_emptyUpHtml(wHid,'weapons')):'';
+    const aCards=showA?(aItems.length?`<div class="m-item-grid">${aItems.map(a=>{
       const eq=a.id===S.eqA,vw=a.id===vaId,d=a.sc-eqASc,sv=aSal(a.id),canSv=!eq&&S.oa.length>1;
       return `<div class="m-item ${vw?'sel':''} ${eq?'eq':''}" style="--rc:${RAR[a.r].c}">
         <div>
@@ -9987,8 +10062,8 @@ function rBase(t){
           ${canSv?`<button class="btn sm e" data-isva="${a.id}" title="Salvage +${sv.g}● +${sv.s}◆">♻</button>`:''}
         </div>
       </div>`;
-    }).join('')}</div>`:'';
-    const rCards=showR?`<div class="rune-vault">${rItems.map(r=>{
+    }).join('')}</div>`:_emptyUpHtml(aHid,'armor')):'';
+    const rCards=showR?(rItems.length?`<div class="rune-vault">${rItems.map(r=>{
       const f=RUNES[r.f],ie=eqR.has(r.id);
       return `<div class="rune-card" style="--rc:${f.c}">
         <div class="rune-top">
@@ -10008,7 +10083,7 @@ function rBase(t){
           ${!ie?`<button class="btn sm e" data-isvr="${r.id}">Shatter +${RAR[r.r].sh}◆</button>`:'<span class="mut" style="font-size:9.5px;text-align:center;flex:1">Bound to vessel</span>'}
         </div>
       </div>`;
-    }).join('')}</div>`:'';
+    }).join('')}</div>`:_emptyUpHtml(rHid,'runes')):'';
     const relCards=showRel?(relItems.map(rl=>`<div class="m-row-item" style="--rc:#d6ae5a"><div><strong style="color:#ffe38c;font-size:11.5px">★ ${rl.n}</strong><div class="mut" style="font-size:9.5px">${rl.d}</div></div><span class="tag r3">BOUND</span></div>`).join('')||'<div class="m-panel"><span class="mut">Complete god chapters or rare stranger oaths to collect permanent relics.</span></div>'):'';
     b.innerHTML=`
       <div class="m-stage">
@@ -10031,6 +10106,7 @@ function rBase(t){
         <div class="m-seg">${goalBtn('bal','Balanced')}${goalBtn('dps','Blast / DPS')}${goalBtn('surv','Survival')}</div>
         <button class="btn sm p fw" id="iv-auto" style="border-radius:9px;padding:7px">Equip Strongest Gear &amp; Fusion Set</button>
         ${synHtml||`<div class="mut" style="font-size:9px">Combine <strong>Frost + Ember</strong> → Thermal Blast · <strong>Ember + Volt</strong> → Overload · <strong>Frost + Volt</strong> → Superconduct</div>`}
+        ${sellAllBtnHtml('iv-sellall',false)}
       </div>
       <div class="sp" style="flex-shrink:0;gap:5px;flex-wrap:nowrap">
         <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1">
@@ -10040,11 +10116,13 @@ function rBase(t){
           ${fltBtn('r','Runes',rItems.length)}
           ${fltBtn('rel','Relics',relItems.length)}
         </div>
+        ${invUpBtn('iv-only')}
         <button class="m-chip" id="iv-sort" style="flex-shrink:0">⇅ ${invState.sort==='rar'?'Rarity':invState.sort==='pow'?'Power':'Name'}</button>
       </div>
-      ${showW?`<div class="kck">Weapons (${wItems.length})</div>${wCards}`:''}
-      ${showA?`<div class="kck">Armor Sets (${aItems.length})</div>${aCards}`:''}
-      ${showR?`<div class="kck">Runes (${rItems.length})</div>${rCards}`:''}
+      ${ou&&(wHid+aHid+rHid)>0?`<div class="mut" style="font-size:9px;margin:-4px 2px -2px">Showing upgrades only · ${wHid+aHid+rHid} lower/worn item${wHid+aHid+rHid===1?'':'s'} hidden</div>`:''}
+      ${showW?`<div class="kck">Weapons (${ou&&wHid?`${wItems.length}/${wAll.length}`:wItems.length})</div>${wCards}`:''}
+      ${showA?`<div class="kck">Armor Sets (${ou&&aHid?`${aItems.length}/${aAll.length}`:aItems.length})</div>${aCards}`:''}
+      ${showR?`<div class="kck">Runes (${ou&&rHid?`${rItems.length}/${rAll.length}`:rItems.length})</div>${rCards}`:''}
       ${showRel?`<div class="kck">Permanent Relics (${relItems.length})</div>${relCards}`:''}`;
     drawItemPreview('inv-cv');
     const icv=b.querySelector('#inv-cv');
@@ -10063,6 +10141,9 @@ function rBase(t){
     b.querySelectorAll('[data-ag]').forEach(x=>x.onclick=()=>{autoGoal=x.dataset.ag;rBase(t)});
     b.querySelector('#iv-auto').onclick=()=>{autoEquipBest(autoGoal);rBase(t)};
     b.querySelectorAll('[data-fl]').forEach(x=>x.onclick=()=>{invState.flt=x.dataset.fl;rBase(t)});
+    b.querySelector('#iv-sellall')?.addEventListener('click',()=>sellAllUnneeded(()=>rBase(t)));
+    b.querySelector('#iv-only')?.addEventListener('click',()=>{toggleInvOnlyUp();rBase(t)});
+    b.querySelectorAll('[data-showall]').forEach(x=>x.onclick=()=>{S.pf.invOnlyUp=0;save();rBase(t)});
     b.querySelector('#iv-sort').onclick=()=>{invState.sort=invState.sort==='rar'?'pow':invState.sort==='pow'?'name':'rar';rBase(t)};
     b.querySelectorAll('[data-ivw]').forEach(x=>x.onclick=()=>{invState.w=x.dataset.ivw;invState.focus='w';rBase(t)});
     b.querySelectorAll('[data-iva]').forEach(x=>x.onclick=()=>{invState.a=x.dataset.iva;invState.focus='a';rBase(t)});
@@ -10129,7 +10210,10 @@ function rBase(t){
     const eq=new Set(Object.values(S.sl).filter(Boolean)),rg=Math.round(55*dc);
     const junk=S.runes.filter(x=>!eq.has(x.id)&&x.r===0);
     const junkU=S.runes.filter(x=>!eq.has(x.id)&&x.r<=1);
-    const sorted=[...S.runes].sort((a,b)=>(eq.has(b.id)?1:0)-(eq.has(a.id)?1:0)||b.r-a.r||a.f.localeCompare(b.f));
+    const ouR=isInvOnlyUp(),curSelRn=S.runes.find(x=>x.id===S.sl[selSlot])||null;
+    const sortedAll=[...S.runes].sort((a,b)=>(eq.has(b.id)?1:0)-(eq.has(a.id)?1:0)||b.r-a.r||a.f.localeCompare(b.f));
+    const sorted=ouR?sortedAll.filter(r=>runeIsUp(r,eq,curSelRn)):sortedAll;
+    const rnHid=sortedAll.length-sorted.length;
     const selObj=SLOTS.find(x=>x.k===selSlot)||SLOTS[0];
     const famProg=Object.entries(st.cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{
       const f=RUNES[k];if(!f)return'';
@@ -10167,6 +10251,7 @@ function rBase(t){
             ${junk.length?`<button class="btn sm e" id="sv-com" style="flex:1;padding:6.5px 7px;border-radius:8px">Shatter ${junk.length}C</button>`:''}
             ${junkU.length>junk.length?`<button class="btn sm e" id="sv-cu" style="flex:1;padding:6.5px 7px;border-radius:8px">Shatter ${junkU.length} C+U</button>`:''}
           </div>
+          ${getUnneeded().n?`<div class="row">${sellAllBtnHtml('rn-sellall',false)}</div>`:''}
         </div>
         <div class="altar-grid">
           <div class="altar-col">${slotBox('a0')}${slotBox('a2')}</div>
@@ -10185,9 +10270,9 @@ function rBase(t){
       </div>
       <div class="kck">Elemental Fusion Recipes <span style="font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0">(pair any 2pc + 2pc)</span></div>
       <div class="m-panel" style="padding:9px"><div class="fuse-grid">${SYN_COMBOS.slice(0,8).map(sy=>`<div class="fuse-item" style="border-color:${st.synMap[sy.id]?sy.c:'rgba(255,235,195,.09)'}"><strong style="color:${sy.c};font-size:10px">${st.synMap[sy.id]?'✦ ':''}${sy.n}</strong><span class="mut" style="font-size:9px">${RUNES[sy.a].n} + ${RUNES[sy.b].n}</span></div>`).join('')}</div></div>
-      <div class="kck" style="margin-top:2px">Etched Rune Vault (${S.runes.length})</div>
+      <div class="sp" style="margin-top:2px"><div class="kck" style="margin:0">Etched Rune Vault (${ouR&&rnHid?`${sorted.length}/${sortedAll.length}`:sorted.length})</div>${invUpBtn('rn-only')}</div>
       <div class="rune-vault">
-      ${sorted.map(r=>{const f=RUNES[r.f],ie=eq.has(r.id),dups=S.runes.filter(x=>x.f===r.f&&x.r===r.r&&!eq.has(x.id)).length;return`<div class="rune-card" style="--rc:${f.c}">
+      ${sorted.length?sorted.map(r=>{const f=RUNES[r.f],ie=eq.has(r.id),dups=S.runes.filter(x=>x.f===r.f&&x.r===r.r&&!eq.has(x.id)).length;return`<div class="rune-card" style="--rc:${f.c}">
         <div class="rune-top">
           <span class="rune-med" style="border-color:${f.c}">${runeSvg(r.f,16)}</span>
           <div class="rune-meta">
@@ -10205,9 +10290,12 @@ function rBase(t){
           ${!ie&&r.r<4&&dups>=2?`<button class="btn sm g" data-fu="${r.id}">Fuse 3→1</button>`:''}
           ${!ie?`<button class="btn sm e" data-sv="${r.id}">Shatter +${RAR[r.r].sh}◆</button>`:'<span class="mut" style="font-size:9.5px;text-align:center;flex:1">Bound to vessel</span>'}
         </div>
-      </div>`}).join('')}
+      </div>`}).join(''):_emptyUpHtml(rnHid,'runes for '+selObj.l)}
       </div>`;
     lastSockSlot='';
+    b.querySelector('#rn-sellall')?.addEventListener('click',()=>sellAllUnneeded(()=>rBase(t)));
+    b.querySelector('#rn-only')?.addEventListener('click',()=>{toggleInvOnlyUp();rBase(t)});
+    b.querySelectorAll('[data-showall]').forEach(x=>x.onclick=()=>{S.pf.invOnlyUp=0;save();rBase(t)});
     b.querySelector('#u-al')?.addEventListener('click',()=>{if(S.g<alc.g||S.sh<alc.s)return tst('Short currency');S.g-=alc.g;S.sh-=alc.s;S.st.altar=alLv+1;sfx.pr();tst(`Rune Altar Lv ${S.st.altar}${S.st.altar===3?' · Uncommon+ unlocked!':''}`);save();rBase(t)});
     b.querySelectorAll('[data-rag]').forEach(x=>x.onclick=()=>{autoGoal=x.dataset.rag;autoEquipRunes(autoGoal);rBase(t)});
     b.querySelector('#auto-rn').onclick=()=>{autoEquipBest(autoGoal);rBase(t)};
@@ -10321,8 +10409,12 @@ function rBase(t){
     b.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>{const g=+x.dataset.g,s=+x.dataset.s;if(S.g<g||S.sh<s)return tst('Short currency');S.g-=g;S.sh-=s;S.pets.lv[x.dataset.up]++;save();rBase(t)});
   }else if(t==='mkt'){
     const mc=stCost(S.st.mkt),canM=S.st.mkt<5&&S.g>=mc.g&&S.sh>=mc.s,bg=Math.round(78*dc),sg=Math.round(38*(S.al<=-25?1.15:1)),mrG=maxGearRar(S.mf),nxtF=nextGearRarFl(mrG);
-    const wList=WEPS.filter(w=>!S.ow.includes(w.id)&&w.mf<=S.mf+1).slice(0,5);
-    const aList=ARMS.filter(a=>!S.oa.includes(a.id)&&a.mf<=S.mf+1).slice(0,4);
+    const ouM=isInvOnlyUp();
+    const wListAll=WEPS.filter(w=>!S.ow.includes(w.id)&&w.mf<=S.mf+1);
+    const aListAll=ARMS.filter(a=>!S.oa.includes(a.id)&&a.mf<=S.mf+1);
+    const wList=(ouM?wListAll.filter(w=>w.atk>st.w.atk):wListAll).slice(0,5);
+    const aList=(ouM?aListAll.filter(a=>(a.hp-st.a.hp)+(a.def-st.a.def)*3>0):aListAll).slice(0,4);
+    const mwHid=wListAll.length-wList.length,maHid=aListAll.length-aList.length;
     if(!pvItem.id){pvItem.k='w';pvItem.id=wList[0]?wList[0].id:S.eqW}
     const pvObj=pvItem.k==='w'?findWep(pvItem.id):findArm(pvItem.id);
     const pvDesc=pvItem.k==='w'?`${pvObj.era} · Base ATK ${pvObj.atk} · ${pvObj.tag}: ${pvObj.pd}`:`Tier ${pvObj.t} · +${pvObj.hp} HP · +${pvObj.def} DEF · +${pvObj.mp} MP`;
@@ -10345,12 +10437,12 @@ function rBase(t){
           <div class="st-tile"><span class="sl">Sell Rate</span><span class="sv" style="color:#ebc059">${Math.round(sRate()*100)}%</span><span class="ss">Brekkan boosts</span></div>
           <div class="st-tile"><span class="sl">Rarity Cap</span><span class="sv" style="color:${RAR[mrG].c};font-size:11px">${RAR[mrG].n}</span><span class="ss">${nxtF?`Next FL ${nxtF}`:'Max tier'}</span></div>
         </div>
-        <div class="row"><button class="btn sm ${S.g>=bg?'p':''}" id="bsh">Buy 2◆ (${bg}●)</button><button class="btn sm ${S.sh>=2?'p':''}" id="ssh">Sell 2◆ (+${sg}●)</button></div>
+        <div class="row" style="flex-wrap:wrap"><button class="btn sm ${S.g>=bg?'p':''}" id="bsh">Buy 2◆ (${bg}●)</button><button class="btn sm ${S.sh>=2?'p':''}" id="ssh">Sell 2◆ (+${sg}●)</button>${sellAllBtnHtml('mk-sellall',false)}</div>
       </div>
-      <div class="kck">Weapons &amp; Focuses</div>
-      <div class="card">${wList.map(w=>{const p=Math.round(w.cost*dc),df=w.atk-st.w.atk,mk=df>0?`<span class="delta d-up">+${df} ATK ▲</span>`:df<0?`<span class="delta d-dn">${df} ▼</span>`:'',ok=S.g>=p;return`<div class="sp" style="padding:3px 0;border-bottom:1px solid var(--ln2)"><div><strong style="font-size:12px">${w.n}</strong> <span class="tag">${w.era}</span><div class="row" style="margin-top:2px"><span class="mut">Base ATK ${w.atk}</span>${mk}</div></div><div class="row"><button class="btn sm" data-pvw="${w.id}">Look</button><button class="btn sm ${ok?'p':''}" data-bw="${w.id}" data-p="${p}">${p}●</button></div></div>`}).join('')||'<span class="mut">Clear deeper floors to unlock new weapon eras.</span>'}</div>
+      <div class="sp"><div class="kck" style="margin:0">Weapons &amp; Focuses</div>${invUpBtn('mk-only')}</div>
+      <div class="card">${wList.map(w=>{const p=Math.round(w.cost*dc),df=w.atk-st.w.atk,mk=df>0?`<span class="delta d-up">+${df} ATK ▲</span>`:df<0?`<span class="delta d-dn">${df} ▼</span>`:'',ok=S.g>=p;return`<div class="sp" style="padding:3px 0;border-bottom:1px solid var(--ln2)"><div><strong style="font-size:12px">${w.n}</strong> <span class="tag">${w.era}</span><div class="row" style="margin-top:2px"><span class="mut">Base ATK ${w.atk}</span>${mk}</div></div><div class="row"><button class="btn sm" data-pvw="${w.id}">Look</button><button class="btn sm ${ok?'p':''}" data-bw="${w.id}" data-p="${p}">${p}●</button></div></div>`}).join('')||(ouM&&mwHid?`<div class="sp"><span class="mut">No stronger weapons in stock (${mwHid} lower hidden).</span><button class="btn sm" data-showall="1">Show All</button></div>`:'<span class="mut">Clear deeper floors to unlock new weapon eras.</span>')}</div>
       <div class="kck">Armor Sets</div>
-      <div class="card">${aList.map(a=>{const p=Math.round(a.cost*dc),sc=(a.hp-st.a.hp)+(a.def-st.a.def)*3,mk=sc>0?`<span class="delta d-up">Upgrade ▲</span>`:sc<0?`<span class="delta d-dn">Lower ▼</span>`:'',ok=S.g>=p;return`<div class="sp" style="padding:3px 0;border-bottom:1px solid var(--ln2)"><div><strong style="font-size:12px">${a.n}</strong><div class="row" style="margin-top:2px"><span class="mut">+${a.hp} HP · +${a.def} DEF · +${a.mp} MP</span>${mk}</div></div><div class="row"><button class="btn sm" data-pva="${a.id}">Look</button><button class="btn sm ${ok?'p':''}" data-ba="${a.id}" data-p="${p}">${p}●</button></div></div>`}).join('')||'<span class="mut">All unlocked armor owned.</span>'}</div>
+      <div class="card">${aList.map(a=>{const p=Math.round(a.cost*dc),sc=(a.hp-st.a.hp)+(a.def-st.a.def)*3,mk=sc>0?`<span class="delta d-up">Upgrade ▲</span>`:sc<0?`<span class="delta d-dn">Lower ▼</span>`:'',ok=S.g>=p;return`<div class="sp" style="padding:3px 0;border-bottom:1px solid var(--ln2)"><div><strong style="font-size:12px">${a.n}</strong><div class="row" style="margin-top:2px"><span class="mut">+${a.hp} HP · +${a.def} DEF · +${a.mp} MP</span>${mk}</div></div><div class="row"><button class="btn sm" data-pva="${a.id}">Look</button><button class="btn sm ${ok?'p':''}" data-ba="${a.id}" data-p="${p}">${p}●</button></div></div>`}).join('')||(ouM&&maHid?`<div class="sp"><span class="mut">No stronger armor in stock (${maHid} lower hidden).</span><button class="btn sm" data-showall="1">Show All</button></div>`:'<span class="mut">All unlocked armor owned.</span>')}</div>
       <div class="kck">Elemental Skill Scrolls <span style="font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0">(replaces SIG &amp; fuels 3rd-hit Sub-Attack!)</span></div>
       <div class="card">${SCROLLS.filter(sc=>sc.mf<=S.mf+2||S.scrolls.includes(sc.id)).map(sc=>{
         const ow=S.scrolls.includes(sc.id),lv=S.scLv[sc.id]||1,eq=S.eqSc===sc.id;
@@ -10369,6 +10461,9 @@ function rBase(t){
         ${S.eqSc?`<button class="btn sm fw" id="sc-clr" style="margin-top:4px">Use Default Class SIG Skill</button>`:''}
       </div>`;
     drawItemPreview();
+    b.querySelector('#mk-sellall')?.addEventListener('click',()=>sellAllUnneeded(()=>rBase(t)));
+    b.querySelector('#mk-only')?.addEventListener('click',()=>{toggleInvOnlyUp();rBase(t)});
+    b.querySelectorAll('[data-showall]').forEach(x=>x.onclick=()=>{S.pf.invOnlyUp=0;save();rBase(t)});
     b.querySelector('#pv-hm').onclick=()=>{pvItem.mode='hero';rBase(t)};
     b.querySelector('#pv-im').onclick=()=>{pvItem.mode='item';rBase(t)};
     b.querySelectorAll('[data-pvw]').forEach(x=>x.onclick=()=>{pvItem={k:'w',id:x.dataset.pvw,mode:pvItem.mode};rBase(t)});
@@ -11123,8 +11218,11 @@ function rEdit(){
   const st=stats(),al=alInfo(),wri=RAR[st.wRar],ari=RAR[st.aRar],rg=getRing(S.fl);
   const drPct=Math.round((1-st.dr)*100),eq=new Set(Object.values(S.sl).filter(Boolean));
   const eqWSc=st.w.atk*RAR[st.wRar].m,eqASc=(st.a.hp+st.a.def*3+st.a.mp)*RAR[st.aRar].m;
-  const sRunes=[...S.runes].sort((a,b)=>(eq.has(b.id)?1:0)-(eq.has(a.id)?1:0)||b.r-a.r||a.f.localeCompare(b.f));
-  const selObj=SLOTS.find(x=>x.k===selSlot)||SLOTS[0];
+  const ouE=isInvOnlyUp(),selObj=SLOTS.find(x=>x.k===selSlot)||SLOTS[0],curSelER=S.runes.find(x=>x.id===S.sl[selSlot])||null;
+  const sRunesAll=[...S.runes].sort((a,b)=>(eq.has(b.id)?1:0)-(eq.has(a.id)?1:0)||b.r-a.r||a.f.localeCompare(b.f));
+  const sRunes=ouE?sRunesAll.filter(r=>eq.has(r.id)||runeIsUp(r,eq,curSelER)):sRunesAll;
+  const eOw=ouE?S.ow.filter(id=>id===S.eqW||((findWep(id)?.atk||0)*RAR[S.wr[id]||0].m)>eqWSc+.01):S.ow;
+  const eOa=ouE?S.oa.filter(id=>id===S.eqA||(((findArm(id)?.hp||0)+(findArm(id)?.def||0)*3+(findArm(id)?.mp||0))*RAR[S.ar[id]||0].m)>eqASc+.01):S.oa;
   const hpPct=Math.max(0,Math.min(100,Math.round(P.hp/Math.max(1,st.maxHp)*100)));
   const mpPct=Math.max(0,Math.min(100,Math.round(P.mp/Math.max(1,st.maxMp)*100)));
   const scCell=(l,v,c='var(--ink)',s='')=>`<div class="st-tile"><span class="sl">${l}</span><span class="sv" style="color:${c}">${v}</span>${s?`<span class="ss">${s}</span>`:''}</div>`;
@@ -11168,17 +11266,17 @@ function rEdit(){
       ${st.d4?`<div class="mut" style="font-size:10px"><strong style="color:${RUNES[st.d4].c}">4pc ${RUNES[st.d4].n}:</strong> ${RUNES[st.d4].s4}</div>`:''}
       ${st.syns.map(sy=>`<div class="mut" style="font-size:10px"><strong style="color:${sy.c}">✦ ${sy.n} (${RUNES[sy.a].n}+${RUNES[sy.b].n}):</strong> ${sy.d}</div>`).join('')}
     </div>
-    <div class="kck">Equipped Gear <span style="font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0">(updates your 3D hero immediately)</span></div>
+    <div class="sp" style="gap:4px"><div class="kck" style="margin:0">Equipped Gear <span style="font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0">(live 3D hero)</span></div><div class="row" style="gap:4px">${sellAllBtnHtml('ed-sellall',true)}${invUpBtn('ed-only')}</div></div>
     <div class="g2">
       <div class="card acc" style="padding:8px;border-left-color:${wri.c}">
         <div class="sp"><span class="mut" style="font-size:9px;text-transform:uppercase">Weapon</span><span class="tag r${wri.id}">${wri.n}</span></div>
         <strong style="font-size:11.5px;color:${wri.c}">${st.w.n} <span class="mn">+${S.wl}</span></strong>
-        <div class="row" style="margin-top:2px">${S.ow.map(id=>{const w=findWep(id),r=S.wr[id]||0,d=w.atk*RAR[r].m-eqWSc,mk=id===S.eqW?'':(d>.01?' <span class="d-up">▲</span>':d<-.01?' <span class="d-dn">▼</span>':'');return`<button class="btn sm eq-chip ${id===S.eqW?'p':''}" data-eew="${id}" style="border-color:${RAR[r].c};font-size:9.5px;padding:3.5px 6px">${w.ai?'✧ ':''}${w.n}${mk}</button>`}).join('')}</div>
+        <div class="row" style="margin-top:2px">${eOw.map(id=>{const w=findWep(id),r=S.wr[id]||0,d=w.atk*RAR[r].m-eqWSc,mk=id===S.eqW?'':(d>.01?' <span class="d-up">▲</span>':d<-.01?' <span class="d-dn">▼</span>':'');return`<button class="btn sm eq-chip ${id===S.eqW?'p':''}" data-eew="${id}" style="border-color:${RAR[r].c};font-size:9.5px;padding:3.5px 6px">${w.ai?'✧ ':''}${w.n}${mk}</button>`}).join('')}${ouE&&S.ow.length>eOw.length?`<button class="btn sm" data-eshowall="1" style="font-size:9px;padding:3px 6px">+${S.ow.length-eOw.length}</button>`:''}</div>
       </div>
       <div class="card acc" style="padding:8px;border-left-color:${ari.c}">
         <div class="sp"><span class="mut" style="font-size:9px;text-transform:uppercase">Armor</span><span class="tag r${ari.id}">${ari.n}</span></div>
         <strong style="font-size:11.5px;color:${ari.c}">${st.a.ai?'✧ ':''}${st.a.n} <span class="mn">+${S.alvl}</span></strong>
-        <div class="row" style="margin-top:2px">${S.oa.map(id=>{const a=findArm(id),r=S.ar[id]||0,d=(a.hp+a.def*3+a.mp)*RAR[r].m-eqASc,mk=id===S.eqA?'':(d>.01?' <span class="d-up">▲</span>':d<-.01?' <span class="d-dn">▼</span>':'');return`<button class="btn sm eq-chip ${id===S.eqA?'p':''}" data-eea="${id}" style="border-color:${RAR[r].c};font-size:9.5px;padding:3.5px 6px">${a.ai?'✧ ':''}${a.n}${mk}</button>`}).join('')}</div>
+        <div class="row" style="margin-top:2px">${eOa.map(id=>{const a=findArm(id),r=S.ar[id]||0,d=(a.hp+a.def*3+a.mp)*RAR[r].m-eqASc,mk=id===S.eqA?'':(d>.01?' <span class="d-up">▲</span>':d<-.01?' <span class="d-dn">▼</span>':'');return`<button class="btn sm eq-chip ${id===S.eqA?'p':''}" data-eea="${id}" style="border-color:${RAR[r].c};font-size:9.5px;padding:3.5px 6px">${a.ai?'✧ ':''}${a.n}${mk}</button>`}).join('')}${ouE&&S.oa.length>eOa.length?`<button class="btn sm" data-eshowall="1" style="font-size:9px;padding:3px 6px">+${S.oa.length-eOa.length}</button>`:''}</div>
       </div>
     </div>
     ${(()=>{const sc=S.eqSc?SCROLLS.find(x=>x.id===S.eqSc):null;return`<div class="kck">Active Move List ${sc?`· <span style="color:${sc.c}">${sc.n}</span>`:`· ${st.cl.name}`}</div><div class="card" style="padding:7px 9px;font-size:9.5px"><div class="sp"><span><strong>Cast:</strong> ${sc&&sc.cast?sc.cast:st.cl.cast}</span><span><strong>S1:</strong> ${sc?sc.n:st.cl.s1}</span><span><strong>S2:</strong> ${sc&&sc.s2?sc.s2:st.cl.s2}</span></div><div class="mut" style="margin-top:3px">${sc?sc.d:st.cl.desc}</div></div>`})()}
@@ -11187,7 +11285,7 @@ function rEdit(){
       <div class="sp" style="flex-wrap:wrap;gap:4px"><span class="mut" style="font-size:10px">Selected slot: <strong style="color:var(--gold)">${selObj.l}</strong></span><button class="btn sm g" id="e-autorn">⚡ Auto-Best Gear + Runes</button></div>
       <div class="row">${famProg}</div>
       <div class="sg">${SLOTS.map(s=>{const r=S.runes.find(x=>x.id===S.sl[s.k]),f=r?RUNES[r.f]:null,pop=lastSockSlot===s.k?' pop':'';return`<div class="sb${selSlot===s.k?' sel':''}${r?' has-r':''}${pop}" data-es="${s.k}" style="${f?`border-color:${f.c}`:''}">${r?`<span class="sx" data-eun="${s.k}">✕</span>`:''}<span class="l">${s.l}</span>${f?`<span class="rune-med" style="width:24px;height:24px;border-color:${f.c}">${runeSvg(r.f,13)}</span><span class="v" style="color:${f.c}">${f.n}</span><span class="s">${RAR[r.r].rt}</span>`:`<span class="s" style="margin-top:4px">Empty</span>`}</div>`}).join('')}</div>
-      <div class="row" style="margin-top:3px">${sRunes.map(r=>{const f=RUNES[r.f],ie=eq.has(r.id);return`<button class="btn sm eq-chip ${ie?'':'p'}" data-er="${r.id}" style="border-color:${f.c};color:${f.c}">${runeSvg(r.f,11)} ${f.n} <small>${RAR[r.r].rt[0]}</small></button>`}).join('')}</div>
+      <div class="row" style="margin-top:3px">${sRunes.map(r=>{const f=RUNES[r.f],ie=eq.has(r.id);return`<button class="btn sm eq-chip ${ie?'':'p'}" data-er="${r.id}" style="border-color:${f.c};color:${f.c}">${runeSvg(r.f,11)} ${f.n} <small>${RAR[r.r].rt[0]}</small></button>`}).join('')}${ouE&&sRunesAll.length>sRunes.length?`<button class="btn sm" data-eshowall="1" style="font-size:9px;padding:3px 6px">+${sRunesAll.length-sRunes.length} lower</button>`:''}</div>
     </div>
     <div class="kck">Skill Scroll (SIG &amp; Elemental Sub-Attack)</div>
     <div class="card"><div class="row">${S.scrolls.map(id=>{const sc=SCROLLS.find(z=>z.id===id);if(!sc)return'';const on=S.eqSc===id;return`<button class="btn sm eq-chip ${on?'p':''}" data-esc="${id}" style="border-color:${sc.c};color:${sc.c}">📜 ${sc.n} <small>Lv${S.scLv[id]||1}</small></button>`}).join('')}<button class="btn sm eq-chip ${!S.eqSc?'p':''}" data-esc="">Class SIG</button></div></div>
@@ -11197,6 +11295,9 @@ function rEdit(){
     </div>`;
   lastSockSlot='';
   const ref=()=>{save();const ns=stats();P.hp=Math.min(P.hp,ns.maxHp);P.mp=Math.min(P.mp,ns.maxMp);syncHUD();rEdit()};
+  b.querySelector('#ed-sellall')?.addEventListener('click',()=>sellAllUnneeded(ref));
+  b.querySelector('#ed-only')?.addEventListener('click',()=>{toggleInvOnlyUp();rEdit()});
+  b.querySelectorAll('[data-eshowall]').forEach(x=>x.onclick=()=>{S.pf.invOnlyUp=0;save();rEdit()});
   b.querySelectorAll('[data-eew]').forEach(x=>x.onclick=()=>{S.eqW=x.dataset.eew;ref()});
   b.querySelectorAll('[data-eea]').forEach(x=>x.onclick=()=>{S.eqA=x.dataset.eea;ref()});
   b.querySelector('#e-autorn').onclick=()=>{autoEquipBest(autoGoal);ref()};
