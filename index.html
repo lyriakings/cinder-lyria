@@ -182,22 +182,33 @@ body.front #hud,body.front #ctrl{display:none!important}
 .row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.sp{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .mut{color:var(--mut);font-size:10.5px}.sep{height:1px;background:var(--ln2);margin:2px 0}
 .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.sb{position:relative;background:var(--p1);border:1.5px solid var(--ln);border-radius:9px;padding:6px 4px;text-align:center;cursor:pointer;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .14s,border-color .18s}
-.sb.sel{border-color:var(--gold);background:radial-gradient(circle at 50% 35%,#3b2c1d,#1a1410)}
-.sb.has-r{background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.06),#14100e)}
-.sb .l{font-size:8px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.sb .v{font-size:10px;font-weight:800}.sb .s{font-size:8px;color:var(--mut)}
-.sb .sx{position:absolute;top:2px;right:3px;font-size:9px;color:var(--mut);padding:0 3px;line-height:1.1;border-radius:4px;background:rgba(0,0,0,.4)}
-.sb .sx:hover{color:#ffb3b8;background:rgba(120,30,35,.6)}
+.sb{position:relative;background:rgba(15,11,10,.88);border:1.5px solid rgba(255,235,195,.14);border-radius:11px;padding:8px 5px;text-align:center;cursor:pointer;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .14s,border-color .18s}
+.sb.sel{border-color:var(--gold);background:radial-gradient(circle at 50% 35%,#3d2d1d,#1a1410);box-shadow:inset 0 0 0 1px rgba(223,192,104,.22)}
+.sb.has-r{background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.07),#14100e)}
+.sb .l{font-size:8px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;font-weight:800}.sb .v{font-size:10.5px;font-weight:800}.sb .s{font-size:8.5px;color:var(--mut);line-height:1.2}
+.sb .sx{position:absolute;top:4px;right:4px;font-size:9.5px;color:var(--mut);padding:1px 4px;line-height:1.1;border-radius:5px;background:rgba(0,0,0,.5)}
+.sb .sx:hover{color:#ffb3b8;background:rgba(120,30,35,.65)}
 @keyframes sockPop{0%{transform:scale(.84);filter:brightness(1.8)}55%{transform:scale(1.08)}100%{transform:scale(1);filter:brightness(1)}}
 .sb.pop{animation:sockPop .32s cubic-bezier(.22,1.2,.36,1)}
-.rune-med{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#120d0c;border:1.5px solid var(--ln);flex-shrink:0}
-.rune-med.lg{width:34px;height:34px}
-.altar-stage{position:relative;flex-shrink:0;border-radius:12px;padding:12px 10px 10px;background:radial-gradient(circle at 50% 48%,#2b2019 0%,#16110e 68%,#100c0a 100%);border:1px solid #594432;overflow:hidden}
-.altar-ring{position:absolute;left:50%;top:50%;width:186px;height:186px;margin:-93px 0 0 -93px;border-radius:50%;border:1px dashed rgba(214,174,90,.22);pointer-events:none}
-.altar-ring.in{width:120px;height:120px;margin:-60px 0 0 -60px;border-style:solid;border-color:rgba(214,174,90,.18)}
-.altar-grid{position:relative;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:center;z-index:1}
-.altar-col{display:flex;flex-direction:column;gap:8px}
-.altar-core{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;border-radius:12px;background:rgba(12,8,7,.52);border:1px solid rgba(214,174,90,.22);text-align:center}
+.rune-med{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#120d0c;border:1.5px solid var(--ln);flex-shrink:0}
+.rune-med.lg{width:40px;height:40px}
+.rune-vault{display:flex;flex-direction:column;gap:10px}
+.rune-card{background:linear-gradient(165deg,#211b18,#14100e);border:1px solid rgba(255,235,195,.11);border-left:3.5px solid var(--rc,var(--gold));border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:9px;box-shadow:inset 0 1px 0 rgba(255,244,218,.06)}
+.rune-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.rune-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rune-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rune-bonus{font-size:10px;color:var(--mut);line-height:1.45}
+.rune-bonus strong{color:#efe3cf}
+.rune-acts{display:flex;gap:6px;padding-top:8px;border-top:1px solid rgba(255,235,195,.07);align-items:center}
+.rune-acts .btn{flex:1;padding:6.5px 8px;font-size:10px;border-radius:8px}
+.fuse-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fuse-item{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:9px;background:rgba(15,11,10,.76);border:1px solid rgba(255,235,195,.09);font-size:9.5px;line-height:1.3}
+.altar-stage{position:relative;flex-shrink:0;border-radius:14px;padding:13px 11px 12px;background:radial-gradient(circle at 50% 48%,#2d2119 0%,#16110e 68%,#100c0a 100%);border:1px solid rgba(223,192,104,.28);overflow:hidden}
+.altar-ring{position:absolute;left:50%;top:50%;width:196px;height:196px;margin:-98px 0 0 -98px;border-radius:50%;border:1px dashed rgba(214,174,90,.22);pointer-events:none}
+.altar-ring.in{width:128px;height:128px;margin:-64px 0 0 -64px;border-style:solid;border-color:rgba(214,174,90,.18)}
+.altar-grid{position:relative;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:10px;align-items:center;z-index:1}
+.altar-col{display:flex;flex-direction:column;gap:10px}
+.altar-core{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:11px 6px;border-radius:13px;background:rgba(12,8,7,.6);border:1px solid rgba(223,192,104,.28);text-align:center}
 .altar-core .ac-t{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .inp{width:100%;padding:7px 9px;border-radius:6px;background:var(--p1);border:1px solid var(--ln);color:var(--ink);font-size:12px;outline:none;user-select:text;-webkit-user-select:text}.inp:focus{border-color:var(--gold)}
 .inp.code{text-transform:uppercase;letter-spacing:.14em;text-align:center;font-weight:800;max-width:130px}
@@ -718,8 +729,8 @@ body.front #soc-bar{display:none!important}
         </details>
       </div>
       <div class="card">
-        <div class="sp"><h3>Solo Rune Ally</h3><span id="al-st" class="pill">OFF</span></div>
-        <p>Optional AI spirit that fights beside you with a chosen 4pc Rune Set.</p>
+        <div class="sp"><h3>Oathbound Shade</h3><span id="al-st" class="pill">OFF</span></div>
+        <p>Optional bound phantom that fights beside you with a chosen 4pc Rune Set.</p>
         <div class="row" id="al-bs"></div>
       </div>
     </div>
@@ -1035,19 +1046,19 @@ const SCROLLS=[
   {id:'thermal_blast',n:'Thermal Blast',  el:'blast',  r:3, mf:6,  cost:485, mp:24, cd:3.6, c:'#ffaa66', cast:'SCORCH', s2:'STEAM RIFT',   d:'Fire+Ice detonation (2.8× AoE blast!)'},
   {id:'astral_cat',   n:'Bell Cataclysm', el:'astral', r:4, mf:10, cost:720, mp:30, cd:4.4, c:'#ff9cd9', cast:'STAR',   s2:'BELL FALL',    d:'Calls 3 radiant sky-strikes onto foes'},
 ];
-// Self-Replicating Procedural AI Gear Forge (synthesizes balanced new weapons & armor on the fly)
+// Soul-Anvil Reliquary — crafts uniquely named Relicbound weapons & vestments on the fly
 const AI_PFX=[
-  {n:'Ashen',el:'ember',critB:.03,spdM:1.02},{n:'Rime',el:'frost',mpM:1.08,skM:1.05},{n:'Voltaic',el:'volt',spdM:1.05,stM:1.06},
-  {n:'Gloom',el:'gloom',bleed:1,critMB:.06},{n:'Briar',el:'briar',siph:.02,stM:1.05},{n:'Gilded',el:'holy',lyB:1.10,luckB:.05},
-  {n:'Eclipsed',el:'void',exec:1.10,prc:1},{n:'Tempered',el:'phys',atkM:1.04,crack:1}
+  {n:'Ash-Sworn',el:'ember',critB:.03,spdM:1.02},{n:'Rime-Veiled',el:'frost',mpM:1.08,skM:1.05},{n:'Storm-Wrought',el:'volt',spdM:1.05,stM:1.06},
+  {n:'Dusk-Bitten',el:'gloom',bleed:1,critMB:.06},{n:'Briar-Spun',el:'briar',siph:.02,stM:1.05},{n:'Bell-Gilded',el:'holy',lyB:1.10,luckB:.05},
+  {n:'Eclipse-Born',el:'void',exec:1.10,prc:1},{n:'Anvil-Tempered',el:'phys',atkM:1.04,crack:1}
 ];
 const AI_SFX=[
-  {n:'of Cinders',el:'ember',atkB:.06},{n:'of Glass',el:'frost',skM:.06},{n:'of Storms',el:'volt',critB:.04},
-  {n:'of the Choir',el:'holy',lyB:.08},{n:'of Hollows',el:'void',critMB:.08},{n:'of Thorns',el:'briar',stM:.08},
-  {n:'of Dusk',el:'gloom',siph:.015},{n:'of Oaths',el:'phys',atkB:.04}
+  {n:'of Emberfall',el:'ember',atkB:.06},{n:'of Winterglass',el:'frost',skM:.06},{n:'of the Tempest',el:'volt',critB:.04},
+  {n:'of the Seventh Choir',el:'holy',lyB:.08},{n:'of the Hollow Nave',el:'void',critMB:.08},{n:'of Thornveil',el:'briar',stM:.08},
+  {n:'of Quiet Dusk',el:'gloom',siph:.015},{n:'of Broken Oaths',el:'phys',atkB:.04}
 ];
-const AI_WCORES=['Edge','Spire','Censer','Glaive','Halberd','Focus','Scythe','Repeater','Bellblade','Lancet'];
-const AI_ACORES=['Cuirass','Vestment','Mantle','Aegis','Brigandine','Mail','Carapace','Shroud','Plate'];
+const AI_WCORES=['Chimeblade','Bell-Spire','Censer-Flail','Moon-Glaive','Ashen Halberd','Relic Focus','Vesper Scythe','Thorn-Repeater','Grave-Lancet','Oath-Cleaver','Grief-Maul','Sun-Pike'];
+const AI_ACORES=['Belfry Cuirass','Choir Vestment','Cinder Mantle','Sanctum Aegis','Briar Brigandine','Vesper Mail','Hollow Carapace','Dusk Shroud','Reliquary Plate','Mourner’s Coat'];
 const allWeps=()=>S&&Array.isArray(S.aiW)&&S.aiW.length?WEPS.concat(S.aiW):WEPS;
 const allArms=()=>S&&Array.isArray(S.aiA)&&S.aiA.length?ARMS.concat(S.aiA):ARMS;
 const findWep=id=>WEPS.find(x=>x.id===id)||(S&&Array.isArray(S.aiW)?S.aiW.find(x=>x.id===id):null)||WEPS[0];
@@ -1163,7 +1174,7 @@ const SIDE_AREAS=[
 ];
 // 6 Additional Interactable NPCs spaced uniformly beside their matching Hall/God Realm wings
 const EXTRA_NPCS=[
-  {id:'torin', n:'Torin',     role:'Bell-Smith',    realm:'hall', hx:-464,hz:-24, pal:11,helm:'helm',     col:'#ffaa66', mood:'resolve', q:'Forge or temper gear to unlock self-replicating AI blueprints.', l:['My anvil learned to dream. Every ingot wakes up as a new blade.','Temper levels stay on your hands—even when you swap weapons.','Bring me shards, and the AI Forge will never repeat itself.']},
+  {id:'torin', n:'Torin',     role:'Bell-Smith',    realm:'hall', hx:-464,hz:-24, pal:11,helm:'helm',     col:'#ffaa66', mood:'resolve', q:'Forge or temper gear to wake forgotten Soul-Anvil blueprints.', l:['My anvil remembers every fallen bell. Every ingot wakes as a blade reborn.','Temper levels stay on your hands—even when you swap weapons.','Bring me shards, and the Soul-Anvil will never cast the same relic twice.']},
   {id:'sera',  n:'Sera',      role:'Mapwright',     realm:'hall', hx:464, hz:-24, pal:9, helm:'witchhat', col:'#8df0cb', mood:'joy',     q:'Chart Side Areas & locate active God quests on your Map.', l:['See the pulsing gold pins? That\'s where the lanterns still burn.','Clear Floor 4 to open the Sunken Nave beneath the belfry.','When you reach Level 50, the Spires of Hell will answer your map.']},
   {id:'sable', n:'Sable',     role:'Archivist',     realm:'hall', hx:424, hz:148, pal:6, helm:'cowl',     col:'#9ad8ff', mood:'awe',     q:'Catalog 4 enemy entries in the Bestiary to unveil ancient weaknesses.', l:['The bells did not shatter alone—someone filed the clappers thin.','Study an enemy\'s element in the Codex before rushing in.','I kept every name the Cathedral tried to erase.']},
   {id:'nyra',  n:'Nyra',      role:'Veil-Seer',     realm:'gods', hx:-295,hz:95,  pal:12,helm:'mask',     col:'#d0a6ff', mood:'grief',   q:'Trade whispers between Sorin, Brekkan, and the Astral Court.', l:['Every god owes you a debt the moment your foot touches this marble.','Do not fear the Spire. Fear what smiles when you leave empty-handed.','Your glow carries farther than you know, Bell-Keeper.']},
@@ -1759,7 +1770,7 @@ function grantXP(raw){
     if(typeof setHeroMood==='function')setHeroMood('joy',3.8);
   }
 }
-// Self-Replicating Procedural AI Gear Forge (grounded rarity & stat curve matched to floor/level)
+// Soul-Anvil Reliquary crafting (grounded rarity & stat curve matched to floor/level)
 function aiForgeItem(isW=Math.random()<.55,minRar=0,fromCraft=false){
   const pfx=AI_PFX[(Math.random()*AI_PFX.length)|0],sfxO=AI_SFX[(Math.random()*AI_SFX.length)|0];
   const flRef=Math.max(1,Math.min(100,Math.max(S.mf||1,S.lv||1)));
@@ -1768,7 +1779,7 @@ function aiForgeItem(isW=Math.random()<.55,minRar=0,fromCraft=false){
   if(isW){
     const core=AI_WCORES[(Math.random()*AI_WCORES.length)|0];
     const baseAtk=Math.round((15+flRef*2.2)*(0.94+Math.random()*.14));
-    const it={id,ai:1,el:pfx.el,n:`${pfx.n} ${core} ${sfxO.n}`,era:'AI-Forged',mf:flRef,atk:baseAtk,cost:0,tag:pfx.el.toUpperCase(),
+    const it={id,ai:1,el:pfx.el,n:`${pfx.n} ${core} ${sfxO.n}`,era:'Soul-Anvil',mf:flRef,atk:baseAtk,cost:0,tag:pfx.el.toUpperCase(),
       spdM:pfx.spdM||1,critB:(pfx.critB||0)+(sfxO.critB||0),critMB:(pfx.critMB||0)+(sfxO.critMB||0),stM:(pfx.stM||1)*(sfxO.stM||1),
       prc:pfx.prc||0,skM:(pfx.skM||1)*(sfxO.skM||1),mpM:pfx.mpM||1,lyB:(pfx.lyB||1)*(sfxO.lyB||1),luckB:pfx.luckB||0,
       bleed:pfx.bleed||0,crack:pfx.crack||0,siph:(pfx.siph||0)+(sfxO.siph||0),exec:pfx.exec||0,
@@ -3922,14 +3933,14 @@ function openChest(prop){
     const rn=rRune(Math.max(0,bx.rar-(ri2>0?1:0)));
     ex+=`<br>+ <strong style="color:${RAR[rn.r].c}">${RAR[rn.r].rt} ${RUNES[rn.f].n} Rune</strong> <span class="mut">(${runeStatLabel(rn)})</span>`;
   }
-  // Gear roll with bad-luck pity + 30% Self-Replicating AI Forge synthesis!
+  // Gear roll with bad-luck pity + 30% Soul-Anvil Relicbound forging!
   const gCh=bx.gCh+(S.pity.g||0)*.24;
   if(Math.random()<gCh){
     S.pity.g=0;
     const isW=Math.random()<.55;
     if(Math.random()<.30){
       const fg=aiForgeItem(isW,Math.min(maxGearRar(S.mf),Math.max(0,bx.rar-1)));
-      ex+=`<br>+ <strong style="color:${RAR[fg.rar].c}">✧ ${RAR[fg.rar].n} ${fg.it.n}</strong> <span class="mut">(AI-Forged)</span>`;
+      ex+=`<br>+ <strong style="color:${RAR[fg.rar].c}">✧ ${RAR[fg.rar].n} ${fg.it.n}</strong> <span class="mut">(Anvil-Born)</span>`;
     }else{
       const pool=(isW?WEPS:ARMS).filter(x=>x.mf<=S.mf+1);
       const it=pool[(Math.random()*pool.length)|0],gr=rGearRar(Math.min(maxGearRar(S.mf),Math.max(0,bx.rar-1)));
@@ -4994,7 +5005,7 @@ function _syncChatHeader(){
     const peersC=_gConns.filter(c=>c&&c.open).length;
     const lbl=_gState==='ok'?(peersC?`Live #${gChatRoom} · ${peersC+1}`:`Open #${gChatRoom}`):(_gState==='wait'?`Connecting #${gChatRoom}`:`Local #${gChatRoom}`);
     st.textContent=lbl;st.className='pill '+(_gState==='ok'?'on':'w');
-    if(sb)sb.textContent=`Global Room #${gChatRoom} of 5000 · Auto-moderated (zero racism/sexism)`;
+    if(sb)sb.textContent=`Global Room #${gChatRoom} of 5000 · Sanctuary Ward (zero racism/sexism)`;
   }else if(gChatTab==='local'){
     st.textContent=rm?`Party · ${rm}`:'Hall / Solo';st.className='pill '+(rm?'on':'');
     if(sb)sb.textContent=rm?`Local Co-Op Room ${rm} (${1+peers.size} online)`:'Create/Join a Co-Op room to chat live with your party';
@@ -5165,9 +5176,9 @@ const STARTUP_EVENTS=[
   {id:'ev_voice',n:'Voice in the Realm',d:'Send a respectful message in Global or Local Chat',goal:1,get:()=>S.evProg.chatMsg||0,rw:{g:90,sh:3,rn:2},rl:'90● · 3◆ · Rare Rune'},
   {id:'ev_circle',n:'Circle of Friends',d:'Add a friend by code or join/host a Co-Op room',goal:1,get:()=>Math.max(S.evProg.friendAdd||0,S.evProg.coopJoin||0),rw:{g:180,sh:5,rn:2},rl:'180● · 5◆ · Rare Rune'},
   {id:'ev_fl5',n:'Bell-Keeper Ascendant',d:'Reach Floor 5 in the Descent',goal:5,get:()=>S.mf||1,rw:{g:250,sh:6,sg:1},rl:'250● · 6◆ · 1✦ Sigil'},
-  {id:'ev_smith',n:'Rune-Smith’s Rite',d:'Fuse a Rune or use Synthesize AI Gear in the Forge',goal:1,get:()=>Math.max(S.evProg.runeFuse||0,S.evProg.aiForge||0),rw:{g:220,sh:5,rn:3},rl:'220● · 5◆ · Fabled Rune'},
-  {id:'ev_fl10',n:'Conqueror of Ten',d:'Reach Floor 10 in the Descent',goal:10,get:()=>S.mf||1,rw:{g:450,sh:10,sg:2,ai:2},rl:'450● · 10◆ · 2✦ · AI Weapon'},
-  {id:'ev_found',n:'Founder’s Oath',d:'Claim 5 Start-Up Event rewards above',goal:5,get:()=>(S.evClaim||[]).filter(x=>x!=='ev_found').length,rw:{g:600,sh:12,sg:3,aiA:3,title:'Bell-Founder'},rl:'600● · 12◆ · 3✦ · AI Armor · Title'},
+  {id:'ev_smith',n:'Rune-Smith’s Rite',d:'Fuse a Rune or kindle a relic at the Soul-Anvil Reliquary',goal:1,get:()=>Math.max(S.evProg.runeFuse||0,S.evProg.aiForge||0),rw:{g:220,sh:5,rn:3},rl:'220● · 5◆ · Fabled Rune'},
+  {id:'ev_fl10',n:'Conqueror of Ten',d:'Reach Floor 10 in the Descent',goal:10,get:()=>S.mf||1,rw:{g:450,sh:10,sg:2,ai:2},rl:'450● · 10◆ · 2✦ · Anvil-Born Weapon'},
+  {id:'ev_found',n:'Founder’s Oath',d:'Claim 5 Start-Up Event rewards above',goal:5,get:()=>(S.evClaim||[]).filter(x=>x!=='ev_found').length,rw:{g:600,sh:12,sg:3,aiA:3,title:'Bell-Founder'},rl:'600● · 12◆ · 3✦ · Anvil-Born Vestment · Title'},
 ];
 let _lastEvReadyCount=0;
 function dailyCanClaim(){return (S.evDay||0)<7&&S.evDayLast!==_todayKey()}
@@ -7361,7 +7372,7 @@ function openExtraNpc(npc){
   const w=$('dc');w.innerHTML='';
   const mk=(cls,t,s,fn)=>{const b=document.createElement('button');b.className='dc '+cls;b.innerHTML=`<strong>${t}</strong><span class="mut">${s}</span>`;b.onclick=()=>{$('dlg-ov').classList.remove('open');fn()};w.appendChild(b)};
   if(npc.id==='sable')mk('good','Open Enemy Codex','Inspect elements, weaknesses & attack moves',()=>openBase('codex'));
-  else if(npc.id==='torin')mk('good','AI Forge Synthesis (90● 2◆)','Craft a fresh AI-generated weapon or armor',()=>{if(S.g<90||S.sh<2){tst('Need 90● 2◆');npc.realm==='gods'?enterGodRealm():enterHub();return}S.g-=90;S.sh-=2;const fg=aiForgeItem(Math.random()<.55,0,true);evTrack('aiForge',1);sfx.ch();save();tst(`Forged: ${RAR[fg.rar].n} ${fg.it.n}!`);openBase('inv')});
+  else if(npc.id==='torin')mk('good','Soul-Anvil Rite (90● 2◆)','Kindle a bespoke Anvil-Born blade or vestment',()=>{if(S.g<90||S.sh<2){tst('Need 90● 2◆');npc.realm==='gods'?enterGodRealm():enterHub();return}S.g-=90;S.sh-=2;const fg=aiForgeItem(Math.random()<.55,0,true);evTrack('aiForge',1);sfx.ch();save();tst(`Anvil-Born: ${RAR[fg.rar].n} ${fg.it.n}!`);openBase('inv')});
   else if(npc.id==='sera')mk('good','Open World Map','See Quest Pins, Side Areas & Spires',()=>openBase('map'));
   else if(npc.id==='malak')mk('good','Enter Spires of Hell (Lv 50+)',(S.lv>=50||S.mf>=50)?`Challenge the Tower · Best R${S.spireBest||0}`:'Reach Level 50 or Floor 50 first',()=>{if(S.lv>=50||S.mf>=50)startSpire();else{tst('Locked until Level 50!');enterGodRealm()}});
   mk('','Farewell','Return to sanctuary',()=>npc.realm==='gods'?enterGodRealm():enterHub());
@@ -8001,8 +8012,8 @@ function rBase(t){
       </div>
       <div class="m-panel">
         <div class="sp">
-          <div><h3 style="margin:0;font-size:12.5px;color:#ffe38c">✧ AI Gear Synthesis</h3><div class="mut" style="font-size:9.5px">Forges unique gear scaled to Lv ${S.lv||1} / FL ${S.mf}</div></div>
-          <button class="btn sm p" id="ai-forge" style="border-radius:8px">Craft 90● 2◆</button>
+          <div><h3 style="margin:0;font-size:12.5px;color:#ffe38c">✧ Soul-Anvil Reliquary</h3><div class="mut" style="font-size:9.5px">Kindles unique Anvil-Born gear scaled to Lv ${S.lv||1} / FL ${S.mf}</div></div>
+          <button class="btn sm p" id="ai-forge" style="border-radius:8px">Kindle 90● 2◆</button>
         </div>
         <div class="sep"></div>
         <div class="sp">
@@ -8022,7 +8033,7 @@ function rBase(t){
         <div class="row" style="gap:4px">${S.oa.map(aChip).join('')}</div>
       </div>`;
     b.querySelector('#u-f')?.addEventListener('click',()=>{if(S.g<sc.g||S.sh<sc.s)return tst('Short currency');S.g-=sc.g;S.sh-=sc.s;S.st.forge++;sfx.pr();tst(`Smithing Table Lv ${S.st.forge}!`);save();rBase(t)});
-    b.querySelector('#ai-forge')?.addEventListener('click',()=>{if(S.g<90||S.sh<2)return tst('Need 90● 2◆');S.g-=90;S.sh-=2;const fg=aiForgeItem(Math.random()<.55,0,true);evTrack('aiForge',1);sfx.ch();tst(`✧ Forged: ${RAR[fg.rar].n} ${fg.it.n}!`);save();rBase(t)});
+    b.querySelector('#ai-forge')?.addEventListener('click',()=>{if(S.g<90||S.sh<2)return tst('Need 90● 2◆');S.g-=90;S.sh-=2;const fg=aiForgeItem(Math.random()<.55,0,true);evTrack('aiForge',1);sfx.ch();tst(`✧ Anvil-Born: ${RAR[fg.rar].n} ${fg.it.n}!`);save();rBase(t)});
     b.querySelectorAll('[data-mst]').forEach(x=>x.onclick=()=>{if((S.sp||0)<=0)return;const k=x.dataset.mst;S.sp--;S.mst[k]=(S.mst[k]||0)+1;sfx.ch();save();rBase(t)});
     b.querySelector('#t-w').onclick=()=>{if(S.g<wc.g||S.sh<wc.s)return tst('Short currency');S.g-=wc.g;S.sh-=wc.s;S.wl++;sfx.ch();tst(`Focus tempered → +${S.wl}`);save();rBase(t)};
     b.querySelector('#t-a').onclick=()=>{if(S.g<ac.g||S.sh<ac.s)return tst('Short currency');S.g-=ac.g;S.sh-=ac.s;S.alvl++;sfx.ch();tst(`Armor tempered → +${S.alvl}`);save();rBase(t)};
@@ -8088,16 +8099,27 @@ function rBase(t){
         </div>
       </div>`;
     }).join('')}</div>`:'';
-    const rCards=showR?rItems.map(r=>{
+    const rCards=showR?`<div class="rune-vault">${rItems.map(r=>{
       const f=RUNES[r.f],ie=eqR.has(r.id);
-      return `<div class="m-row-item" style="--rc:${f.c}">
-        <div class="row" style="gap:8px;flex-wrap:nowrap;min-width:0">
-          <span class="rune-med" style="border-color:${f.c}">${runeSvg(r.f,14)}</span>
-          <div style="min-width:0"><strong style="color:${f.c};font-size:11.5px">${f.n}</strong> <span class="tag r${r.r}" style="font-size:8px">${RAR[r.r].rt}</span>${ie?' <span class="tag r1" style="font-size:8px">SOCKETED</span>':''}<div class="mut" style="font-size:9px">${f.s2} · 4pc: ${f.s4}</div></div>
+      return `<div class="rune-card" style="--rc:${f.c}">
+        <div class="rune-top">
+          <span class="rune-med" style="border-color:${f.c}">${runeSvg(r.f,16)}</span>
+          <div class="rune-meta">
+            <div class="rune-head">
+              <strong style="color:${f.c};font-size:12.5px">${f.n}</strong>
+              <span class="tag r${r.r}" style="font-size:8.5px">${RAR[r.r].rt}</span>
+              <span class="delta d-up" style="font-size:8.5px;padding:1.5px 5px">${runeStatLabel(r)}</span>
+              ${ie?'<span class="tag r1" style="font-size:8px">SOCKETED</span>':''}
+            </div>
+            <div class="rune-bonus"><strong>2pc:</strong> ${f.s2}<br><strong>4pc:</strong> ${f.s4}</div>
+          </div>
         </div>
-        <div class="row" style="flex-shrink:0"><button class="btn sm p" data-gor="1">Altar</button>${!ie?`<button class="btn sm e" data-isvr="${r.id}">+${RAR[r.r].sh}◆</button>`:''}</div>
+        <div class="rune-acts">
+          <button class="btn sm p" data-gor="1">Open Altar</button>
+          ${!ie?`<button class="btn sm e" data-isvr="${r.id}">Shatter +${RAR[r.r].sh}◆</button>`:'<span class="mut" style="font-size:9.5px;text-align:center;flex:1">Bound to vessel</span>'}
+        </div>
       </div>`;
-    }).join(''):'';
+    }).join('')}</div>`:'';
     const relCards=showRel?(relItems.map(rl=>`<div class="m-row-item" style="--rc:#d6ae5a"><div><strong style="color:#ffe38c;font-size:11.5px">★ ${rl.n}</strong><div class="mut" style="font-size:9.5px">${rl.d}</div></div><span class="tag r3">BOUND</span></div>`).join('')||'<div class="m-panel"><span class="mut">Complete god chapters or rare stranger oaths to collect permanent relics.</span></div>'):'';
     b.innerHTML=`
       <div class="m-stage">
@@ -8116,9 +8138,9 @@ function rBase(t){
         </div>
       </div>
       <div class="m-panel gold">
-        <div class="sp"><strong style="font-size:11.5px;color:#ffe38c">⚡ Smart Auto-Equip</strong><span class="tag r3 mn">PWR ${Math.round(st.pwr)}</span></div>
+        <div class="sp"><strong style="font-size:11.5px;color:#ffe38c">⚡ Quick-Fit Loadout</strong><span class="tag r3 mn">PWR ${Math.round(st.pwr)}</span></div>
         <div class="m-seg">${goalBtn('bal','Balanced')}${goalBtn('dps','Blast / DPS')}${goalBtn('surv','Survival')}</div>
-        <button class="btn sm p fw" id="iv-auto" style="border-radius:9px;padding:7px">Auto-Equip Best Gear &amp; Fusion Runes</button>
+        <button class="btn sm p fw" id="iv-auto" style="border-radius:9px;padding:7px">Equip Strongest Gear &amp; Fusion Set</button>
         ${synHtml||`<div class="mut" style="font-size:9px">Combine <strong>Frost + Ember</strong> → Thermal Blast · <strong>Ember + Volt</strong> → Overload · <strong>Frost + Volt</strong> → Superconduct</div>`}
       </div>
       <div class="sp" style="flex-shrink:0;gap:5px;flex-wrap:nowrap">
@@ -8237,41 +8259,65 @@ function rBase(t){
     const synBanner=st.syns.length?st.syns.map(sy=>`<div class="delta" style="position:relative;z-index:1;margin-top:6px;border-color:${sy.c};background:rgba(16,12,10,.78)"><strong style="color:${sy.c}">✦ FUSION · ${sy.n}</strong> <span class="mut" style="font-size:9px">(${RUNES[sy.a].n}+${RUNES[sy.b].n}) — ${sy.d}</span></div>`).join(''):'';
     const availSyns=SYN_COMBOS.filter(sy=>{const ca=S.runes.filter(x=>x.f===sy.a).length,cb=S.runes.filter(x=>x.f===sy.b).length;return ca>=2&&cb>=2}).slice(0,3);
     const goalChip=(g,lbl)=>`<button class="btn sm ${autoGoal===g?'p':''}" data-rag="${g}" style="padding:3px 6px;font-size:9px">${lbl}</button>`;
-    b.innerHTML=`<div class="card ${canAl?'can':''}">
-        <div class="sp"><div><h3>Rune Altar ${lvlPips(alLv,5)}</h3><div class="mut" style="font-size:9.5px">${alLv>=3?'<strong class="d-up">Lv 3 Perk Active:</strong> Guaranteed Uncommon+ rolls':'Reach Lv 3 to guarantee Uncommon+ rolls'}</div></div><button class="btn sm ${canAl?'p':''}" id="u-al" ${alLv>=5?'disabled':''}>${alLv>=5?'MAX':`Upgrade ${alc.g}● ${alc.s}◆`}</button></div>
+    b.innerHTML=`<div class="m-panel ${canAl?'gold':''}">
+        <div class="sp"><div><h3 style="margin:0;font-size:13px;color:#ffe38c">Runesmith’s Altar ${lvlPips(alLv,5)}</h3><div class="mut" style="font-size:9.5px;margin-top:2px">${alLv>=3?'<strong class="d-up">Lv 3 Perk Active:</strong> Guaranteed Etched (Uncommon+) rolls':'Reach Lv 3 to guarantee Etched+ rolls'}</div></div><button class="btn sm ${canAl?'p':''}" id="u-al" ${alLv>=5?'disabled':''}>${alLv>=5?'MAX':`Upgrade ${alc.g}● ${alc.s}◆`}</button></div>
       </div>
       <div class="kck">Reliquary Body-Altar · 4/2 Set &amp; Elemental Fusion</div>
       <div class="altar-stage">
         <div class="altar-ring"></div><div class="altar-ring in"></div>
-        <div class="sp" style="position:relative;z-index:2;margin-bottom:6px;flex-wrap:wrap;gap:5px">
-          <span class="mut" style="font-size:10px">Selected: <strong style="color:var(--gold)">${selObj.l}</strong></span>
-          <div class="row">
-            ${goalChip('bal','Bal')}${goalChip('dps','Blast')}${goalChip('surv','Tank')}
-            <button class="btn sm g" id="auto-rn">Auto-Best</button>
-            ${junk.length?`<button class="btn sm e" id="sv-com">Salvage ${junk.length}C</button>`:''}
-            ${junkU.length>junk.length?`<button class="btn sm e" id="sv-cu">Salvage ${junkU.length} C+U</button>`:''}
-            <button class="btn sm ${S.g>=rg&&S.sh>=1?'p':''}" id="rr">Roll (${rg}● 1◆)</button>
+        <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:7px;margin-bottom:11px">
+          <div class="sp">
+            <span class="mut" style="font-size:10px">Selected Socket: <strong style="color:var(--gold)">${selObj.l}</strong></span>
+            <div class="row" style="gap:4px">
+              ${goalChip('bal','Bal')}${goalChip('dps','Blast')}${goalChip('surv','Tank')}
+              <button class="btn sm g" id="auto-rn">Best Fit</button>
+            </div>
+          </div>
+          <div class="row" style="gap:6px">
+            <button class="btn sm ${S.g>=rg&&S.sh>=1?'p':''}" id="rr" style="flex:1.2;padding:6.5px 9px;border-radius:8px">Etch Rune · ${rg}● 1◆</button>
+            ${junk.length?`<button class="btn sm e" id="sv-com" style="flex:1;padding:6.5px 7px;border-radius:8px">Shatter ${junk.length}C</button>`:''}
+            ${junkU.length>junk.length?`<button class="btn sm e" id="sv-cu" style="flex:1;padding:6.5px 7px;border-radius:8px">Shatter ${junkU.length} C+U</button>`:''}
           </div>
         </div>
         <div class="altar-grid">
           <div class="altar-col">${slotBox('a0')}${slotBox('a2')}</div>
           <div class="altar-core" style="border-color:${coreC}">
-            <span class="rune-med lg" style="border-color:${coreC}">${st.d4?runeSvg(st.d4,20):st.a2[0]?runeSvg(st.a2[0],20):runeSvg('lyria',18)}</span>
+            <span class="rune-med lg" style="border-color:${coreC}">${st.d4?runeSvg(st.d4,21):st.a2[0]?runeSvg(st.a2[0],21):runeSvg('lyria',19)}</span>
             <div class="ac-t">${st.syn?st.syn.n:(st.d4?`${RUNES[st.d4].n} 4pc`:st.setChip)}</div>
             <div class="mut" style="font-size:8.5px">${eq.size}/6 Bound</div>
           </div>
           <div class="altar-col">${slotBox('a1')}${slotBox('a3')}</div>
         </div>
-        <div class="g2" style="position:relative;z-index:1;margin-top:8px">${slotBox('w0')}${slotBox('w1')}</div>
-        <div class="row" style="position:relative;z-index:1;margin-top:8px">${famProg||'<span class="mut">Tap a slot &amp; rune below to etch it into your vessel.</span>'}</div>
+        <div class="g2" style="position:relative;z-index:1;margin-top:10px;gap:10px">${slotBox('w0')}${slotBox('w1')}</div>
+        <div class="row" style="position:relative;z-index:1;margin-top:10px;gap:6px">${famProg||'<span class="mut">Tap any socket &amp; choose a rune below to bind it.</span>'}</div>
         ${synBanner}
-        ${st.d4||st.a2.length?`<div class="sep" style="position:relative;z-index:1;margin-top:6px"></div><div class="mut" style="position:relative;z-index:1;line-height:1.45">${st.d4?`<strong style="color:${RUNES[st.d4].c}">4pc ${RUNES[st.d4].n}:</strong> ${RUNES[st.d4].s4}<br>`:''}${st.a2.map(id=>`<strong style="color:${RUNES[id].c}">2pc ${RUNES[id].n}:</strong> ${RUNES[id].s2}`).join(' · ')}</div>`:''}
-        ${availSyns.length?`<div class="mut" style="position:relative;z-index:1;font-size:9px;margin-top:5px">Available Fusions: ${availSyns.map(sy=>`<strong style="color:${sy.c}">${sy.n}</strong> (${RUNES[sy.a].n}+${RUNES[sy.b].n})`).join(' · ')}</div>`:''}
+        ${st.d4||st.a2.length?`<div class="sep" style="position:relative;z-index:1;margin-top:8px"></div><div class="mut" style="position:relative;z-index:1;line-height:1.5;margin-top:5px">${st.d4?`<strong style="color:${RUNES[st.d4].c}">4pc ${RUNES[st.d4].n}:</strong> ${RUNES[st.d4].s4}<br>`:''}${st.a2.map(id=>`<strong style="color:${RUNES[id].c}">2pc ${RUNES[id].n}:</strong> ${RUNES[id].s2}`).join(' · ')}</div>`:''}
+        ${availSyns.length?`<div class="mut" style="position:relative;z-index:1;font-size:9.5px;margin-top:6px">Ready Fusions: ${availSyns.map(sy=>`<strong style="color:${sy.c}">${sy.n}</strong> (${RUNES[sy.a].n}+${RUNES[sy.b].n})`).join(' · ')}</div>`:''}
       </div>
       <div class="kck">Elemental Fusion Recipes <span style="font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0">(pair any 2pc + 2pc)</span></div>
-      <div class="card" style="flex-shrink:0;padding:7px 9px"><div class="row" style="gap:4px">${SYN_COMBOS.slice(0,8).map(sy=>`<span class="delta" style="border-color:${st.synMap[sy.id]?sy.c:'var(--ln2)'};font-size:9px">${st.synMap[sy.id]?'✦ ':''}<strong style="color:${sy.c}">${sy.n}</strong>: ${RUNES[sy.a].n}+${RUNES[sy.b].n}</span>`).join('')}</div></div>
-      <div class="kck">Etched Rune Vault (${S.runes.length})</div>
-      ${sorted.map(r=>{const f=RUNES[r.f],ie=eq.has(r.id),dups=S.runes.filter(x=>x.f===r.f&&x.r===r.r&&!eq.has(x.id)).length;return`<div class="card acc" style="padding:8px 9px;border-left-color:${f.c}"><div class="sp"><div class="row" style="gap:7px;flex-wrap:nowrap"><span class="rune-med" style="border-color:${f.c}">${runeSvg(r.f,15)}</span><div><strong style="color:${f.c}">${f.n}</strong> <span class="tag r${r.r}">${RAR[r.r].rt}</span> <span class="delta d-up" style="font-size:8.5px;padding:1px 4px">${runeStatLabel(r)}</span>${ie?' <span class="tag r1">EQUIPPED</span>':''}<p style="font-size:9.5px"><strong style="color:var(--ink)">2pc:</strong> ${f.s2} · <strong style="color:var(--ink)">4pc:</strong> ${f.s4}</p></div></div><div class="row"><button class="btn sm p" data-pt="${r.id}">→ ${selObj.l}</button>${!ie&&r.r<4&&dups>=2?`<button class="btn sm g" data-fu="${r.id}">Fuse 3→1</button>`:''}${!ie?`<button class="btn sm e" data-sv="${r.id}">+${RAR[r.r].sh}◆</button>`:''}</div></div></div>`}).join('')}`;
+      <div class="m-panel" style="padding:9px"><div class="fuse-grid">${SYN_COMBOS.slice(0,8).map(sy=>`<div class="fuse-item" style="border-color:${st.synMap[sy.id]?sy.c:'rgba(255,235,195,.09)'}"><strong style="color:${sy.c};font-size:10px">${st.synMap[sy.id]?'✦ ':''}${sy.n}</strong><span class="mut" style="font-size:9px">${RUNES[sy.a].n} + ${RUNES[sy.b].n}</span></div>`).join('')}</div></div>
+      <div class="kck" style="margin-top:2px">Etched Rune Vault (${S.runes.length})</div>
+      <div class="rune-vault">
+      ${sorted.map(r=>{const f=RUNES[r.f],ie=eq.has(r.id),dups=S.runes.filter(x=>x.f===r.f&&x.r===r.r&&!eq.has(x.id)).length;return`<div class="rune-card" style="--rc:${f.c}">
+        <div class="rune-top">
+          <span class="rune-med" style="border-color:${f.c}">${runeSvg(r.f,16)}</span>
+          <div class="rune-meta">
+            <div class="rune-head">
+              <strong style="color:${f.c};font-size:12.5px">${f.n}</strong>
+              <span class="tag r${r.r}" style="font-size:8.5px">${RAR[r.r].rt}</span>
+              <span class="delta d-up" style="font-size:8.5px;padding:1.5px 5px">${runeStatLabel(r)}</span>
+              ${ie?'<span class="tag r1" style="font-size:8px">SOCKETED</span>':''}
+            </div>
+            <div class="rune-bonus"><strong>2pc:</strong> ${f.s2}<br><strong>4pc:</strong> ${f.s4}</div>
+          </div>
+        </div>
+        <div class="rune-acts">
+          <button class="btn sm p" data-pt="${r.id}">→ ${selObj.l}</button>
+          ${!ie&&r.r<4&&dups>=2?`<button class="btn sm g" data-fu="${r.id}">Fuse 3→1</button>`:''}
+          ${!ie?`<button class="btn sm e" data-sv="${r.id}">Shatter +${RAR[r.r].sh}◆</button>`:'<span class="mut" style="font-size:9.5px;text-align:center;flex:1">Bound to vessel</span>'}
+        </div>
+      </div>`}).join('')}
+      </div>`;
     lastSockSlot='';
     b.querySelector('#u-al')?.addEventListener('click',()=>{if(S.g<alc.g||S.sh<alc.s)return tst('Short currency');S.g-=alc.g;S.sh-=alc.s;S.st.altar=alLv+1;sfx.pr();tst(`Rune Altar Lv ${S.st.altar}${S.st.altar===3?' · Uncommon+ unlocked!':''}`);save();rBase(t)});
     b.querySelectorAll('[data-rag]').forEach(x=>x.onclick=()=>{autoGoal=x.dataset.rag;autoEquipRunes(autoGoal);rBase(t)});
