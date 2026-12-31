@@ -849,8 +849,14 @@ const RELICS={
   rift_vein:    {n:'Rift Vein',    d:'+18pp Crit dmg'},
   eclipse_brand:{n:'Eclipse Brand',d:'+20% execute'},
   silver_bobbin:{n:'Silver Bobbin',d:'+12% Rare RNG'},
-  dual_chime:   {n:'Dual Chime',   d:'+18% Lyria gain'},
-  weavers_knot: {n:"Weaver's Knot",d:'×0.88 Blessing drain'},
+  dual_chime:   {n:'Dual Chime',    d:'+18% Lyria gain'},
+  weavers_knot: {n:"Weaver's Knot", d:'×0.88 Blessing drain'},
+  maren_wick:   {n:"Maren's Wick",  d:'+10% Gold · -5% shop prices'},
+  gideon_oath:  {n:"Gideon's Oath", d:'+8% Max HP · +12% Heal'},
+  glass_braid:  {n:'Glass Braid',   d:'+10% Max MP · +10% Spd'},
+  orrin_mark:   {n:"Orrin's Mark",  d:'+8% ATK'},
+  vale_censer:  {n:"Vale's Censer", d:'+5pp Crit · +12% Blessing gain'},
+  mender_bell:  {n:"Mender's Bell", d:'-8% dmg taken · +10% Luck'},
   cel_heart:    {n:'Heart of Lyria',d:'0.01% Trophy · +15% Luck · +35% Blessing gain · ×0.85 drain'},
 };
 const GODS=[
@@ -2919,10 +2925,11 @@ function progQ(kind,amt=1){
       if(rw.rn){const nr=rRune(1);pts.push(`${RAR[nr.r].rt} ${RUNES[nr.f].n} Rune`)}
       if(rw.fv)for(const k in rw.fv){S.gods.fv[k]=(S.gods.fv[k]||0)+rw.fv[k];pts.push(`+${rw.fv[k]} ${k[0].toUpperCase()+k.slice(1)}`)}
       let relMsg='';
-      if(rw.rel&&!S.gods.rel.includes(rw.rel)){S.gods.rel.push(rw.rel);relMsg=` · Relic: ${RELICS[rw.rel].n}`}
+      const rnObj=rw.rel?RELICS[rw.rel]:null;
+      if(rw.rel&&!S.gods.rel.includes(rw.rel)){S.gods.rel.push(rw.rel);if(rnObj)relMsg=` · Relic: ${rnObj.n}`}
       if(!S.qDone.includes(q.id))S.qDone.push(q.id);
       sfx.pr();haptic(18);
-      ban(`OATH FULFILLED${rw.rel?' · '+RELICS[rw.rel].n.toUpperCase():''}`,3.2);
+      ban(`OATH FULFILLED${rnObj?' · '+rnObj.n.toUpperCase():''}`,3.2);
       tst(`${q.t} complete! ${pts.join(' ')}${relMsg}`);
       sTxt(P.x,86,P.z,'OATH FULFILLED!','#ffe48a',15);
       S.qs.splice(i,1);
@@ -2965,7 +2972,7 @@ function openStairsDlg(pr){
 
 function openStranger(str,pr){
   if(!str)return;
-  if(!S.flgs.m_stranger_art){S.flgs.m_stranger_art=1;save();const sc=STORY_SCENES.find(x=>x.id==='stranger_oath');if(sc){openStoryScene(sc,null);return}}
+  if(!S.flgs.m_stranger_art){S.flgs.m_stranger_art=1;save();const sc=STORY_SCENES.find(x=>x.id==='stranger_oath');if(sc){openStoryScene(sc,null,()=>openStranger(str,pr));return}}
   mode='paused';pause();if(typeof clearInputs==='function')clearInputs();
   const has=S.qs.some(q=>q.id===str.q.id),done=S.qDone.includes(str.q.id),rw=str.q.rw;
   const rel=rw.rel?RELICS[rw.rel]:null;
@@ -3918,7 +3925,8 @@ function openHumanDlg(hc){
   const w=$('dc');w.innerHTML='';
   if(!rec){
     const b1=document.createElement('button');b1.className='dc '+(canAfford?'good':'');
-    b1.innerHTML=`<strong>Recruit ${hc.n}</strong><span class="mut">${S.mf<hc.mf?`Reach FL ${hc.mf} first`:`${gc}● ${hc.sh}◆ · ${hc.role}`}</span>`;
+    b1.innerHTML=`<strong>${canAfford?'Recruit '+hc.n:hc.n+' (Locked / Short Funds)'}</strong><span class="mut">${S.mf<hc.mf?`Reach FL ${hc.mf} first`:`${gc}● ${hc.sh}◆ · ${hc.role}`}</span>`;
+    b1.disabled=!canAfford;
     b1.onclick=()=>{if(recruitHumanComp(hc.id)){$('dlg-ov').classList.remove('open');mode='hub';runLoop()}};
     w.appendChild(b1);
   }else{
@@ -5934,17 +5942,20 @@ function drawStoryArt(cvEl,sceneId,now){
   g.strokeStyle='rgba(235,196,112,.45)';g.lineWidth=2;g.strokeRect(4,4,w-8,h-8);
 }
 
-let _scRaf=0,_scId='bell_fall',_scRet=null;
+let _scRaf=0,_scId='bell_fall',_scRet=null,_scDone=null;
 function closeStoryScene(){
   if(_scRaf){cancelAnimationFrame(_scRaf);_scRaf=0}
   $('scene-ov').classList.remove('open');
-  if(_scRet==='hub'){clearInputs();mode='hub';document.body.classList.add('in-hub');runLoop()}
-  else if(_scRet==='base'){if($('base-ov').classList.contains('open'))rBase(curTab)}
-  else if(_scRet==='play'){mode='play';runLoop()}
-  _scRet=null;
+  const cb=_scDone;_scDone=null;
+  const ret=_scRet;_scRet=null;
+  if(cb){cb();return}
+  if(ret==='hub'){clearInputs();mode='hub';document.body.classList.add('in-hub');runLoop()}
+  else if(ret==='base'){if($('base-ov').classList.contains('open'))rBase(curTab)}
+  else if(ret==='play'){mode='play';runLoop()}
 }
-function openStoryScene(spec,actObj=null){
+function openStoryScene(spec,actObj=null,onDone=null){
   if(!spec)return;
+  _scDone=typeof onDone==='function'?onDone:null;
   _scRet=$('base-ov').classList.contains('open')?'base':(mode==='hub'?'hub':'play');
   if(_scRet!=='base'){mode='paused';pause();if(typeof clearInputs==='function')clearInputs()}
   const sceneId=spec.sceneId||spec.id||'bell_fall';
@@ -6408,7 +6419,7 @@ function pickDlg(id,c){
     S.al=Math.max(-100,Math.min(100,S.al+(c.a||0)));
     if(fx.g)S.g+=fx.g;if(fx.sh)S.sh+=fx.sh;if(fx.sg)S.sg+=fx.sg;
     if(fx.fv)for(const k in fx.fv)S.gods.fv[k]=(S.gods.fv[k]||0)+fx.fv[k];
-    if(fx.rel&&!S.gods.rel.includes(fx.rel)){S.gods.rel.push(fx.rel);tst(`Relic: ${RELICS[fx.rel].n}!`);sfx.pr()}
+    if(fx.rel&&!S.gods.rel.includes(fx.rel)){S.gods.rel.push(fx.rel);const rn=RELICS[fx.rel];if(rn)tst(`Relic: ${rn.n}!`);sfx.pr()}
     if(fx.up){S.prU=1;P.ly=100;tst(`AWAKENED: ${alInfo().pr}!`)}
     if(fx.rn)rRune(1,fx.rn);
     const st=stats();if(fx.hp)P.hp=Math.min(st.maxHp,P.hp+Math.round(st.maxHp*fx.hp));
@@ -6835,7 +6846,7 @@ function rBase(t){
     b.querySelectorAll('[data-sv]').forEach(x=>x.onclick=()=>{const id=+x.dataset.sv,i=S.runes.findIndex(z=>z.id===id);if(i<0)return;S.sh+=RAR[S.runes[i].r].sh;S.g+=Math.round(RAR[S.runes[i].r].sl*sRate());S.runes.splice(i,1);save();rBase(t)});
     b.querySelectorAll('[data-fu]').forEach(x=>x.onclick=()=>{const r=S.runes.find(z=>z.id===+x.dataset.fu),dp=S.runes.filter(z=>z.f===r.f&&z.r===r.r&&!eq.has(z.id));if(dp.length<2)return;S.runes=S.runes.filter(z=>z.id!==dp[0].id&&z.id!==dp[1].id);const nr={id:uidSeq++,f:r.f,r:r.r+1};S.runes.push(nr);sfx.ch();tst(`Fused → ${RAR[nr.r].rt} ${RUNES[nr.f].n}!`);save();rBase(t)});
   }else if(t==='gods'){
-    b.innerHTML=`<div class="card"><div class="sp"><h3>Story Relics (${S.gods.rel.length})</h3><span class="pill on">Permanent Passives</span></div><div class="row">${S.gods.rel.map(id=>`<span class="tag r3">${RELICS[id].n}: ${RELICS[id].d}</span>`).join('')||'<span class="mut">Play god chapters below to earn permanent relics.</span>'}</div></div>`+
+    b.innerHTML=`<div class="card"><div class="sp"><h3>Story Relics (${S.gods.rel.length})</h3><span class="pill on">Permanent Passives</span></div><div class="row">${S.gods.rel.filter(id=>RELICS[id]).map(id=>`<span class="tag r3">${RELICS[id].n}: ${RELICS[id].d}</span>`).join('')||'<span class="mut">Play god chapters below to earn permanent relics.</span>'}</div></div>`+
     GODS.map(g=>{
       const fv=S.gods.fv[g.id]||0;
       const canAny=g.u.some(u=>(S.gods.u[u.id]||0)<u.m&&fv>=u.b+(S.gods.u[u.id]||0));
