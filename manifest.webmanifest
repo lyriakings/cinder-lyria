@@ -1,0 +1,25 @@
+{
+  "name": "Cinder & Lyria",
+  "short_name": "Cinder&Lyria",
+  "description": "Dark fairytale 3D action RPG with story cutscenes, 4/2 rune sets, human fellowship, and endless floors.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0f0c0b",
+  "background_color": "#0f0c0b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
