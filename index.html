@@ -946,12 +946,14 @@ const GODS=[
 ];
 // Up to 3 human companions fight beside you when playing solo (yields slots automatically to real Co-Op friends!)
 const HUMAN_COMPS=[
-  {id:'rowan',  n:'Ser Rowan',   role:'Vanguard',   mf:1, g:0,   sh:0, cls:'warden', pal:1, helm:'plume',  wepId:'broad',    armId:'iron',    col:'#9ec0de', mood:'resolve', hx:-168,hz:138, bio:'Sworn knight guarding the cracked stairs. Staggers & shields the front line.'},
-  {id:'vespera',n:'Vespera',     role:'Pyromancer', mf:2, g:95,  sh:2, cls:'pyro',   pal:2, helm:'cowl',   wepId:'grimoire', armId:'cinder',  col:'#ff9468', mood:'wrath',   hx:172, hz:134, bio:'Exiled glass-forge mage whose cinder bolts scorch clusters of foes.'},
-  {id:'lyra',   n:'Lyra',        role:'Healer',     mf:3, g:140, sh:3, cls:'frost',  pal:3, helm:'laurel', wepId:'tstaff',   armId:'choir',   col:'#9de6ff', mood:'joy',     hx:-180,hz:88,  bio:'Last choir bell-singer. Mends your wounds and chills encroaching shadows.'},
-  {id:'kaelen', n:'Kaelen',      role:'Duelist',    mf:5, g:220, sh:5, cls:'hex',    pal:5, helm:'mask',   wepId:'katana',   armId:'glass_b', col:'#c59eff', mood:'grief',   hx:194, hz:76,  bio:'Silent bell-keeper hunter who dashes in for bleeding critical strikes.'},
-  {id:'isolde', n:'Dame Isolde', role:'Paladin',    mf:8, g:340, sh:8, cls:'warden', pal:4, helm:'crown',  wepId:'halberd',  armId:'valk',    col:'#9ef0b8', mood:'awe',     hx:0,   hz:192, bio:'Crowned oath-bearer of the Briar Gate. Cleaves heavy foes & rallies spirits.'},
+  {id:'rowan',  n:'Ser Rowan',   role:'Vanguard',   mf:1, g:0,   sh:0, cls:'warden', pal:1, helm:'plume',  wepId:'broad',    armId:'iron',    col:'#9ec0de', mood:'resolve', hx:-278,hz:114, bio:'Sworn knight guarding the cracked stairs. Staggers & shields the front line.'},
+  {id:'vespera',n:'Vespera',     role:'Pyromancer', mf:2, g:95,  sh:2, cls:'pyro',   pal:2, helm:'cowl',   wepId:'grimoire', armId:'cinder',  col:'#ff9468', mood:'wrath',   hx:-266,hz:176, bio:'Exiled glass-forge mage whose cinder bolts scorch clusters of foes.'},
+  {id:'lyra',   n:'Lyra',        role:'Healer',     mf:3, g:140, sh:3, cls:'frost',  pal:3, helm:'laurel', wepId:'tstaff',   armId:'choir',   col:'#9de6ff', mood:'joy',     hx:-398,hz:188, bio:'Last choir bell-singer. Mends your wounds and chills encroaching shadows.'},
+  {id:'kaelen', n:'Kaelen',      role:'Duelist',    mf:5, g:220, sh:5, cls:'hex',    pal:5, helm:'mask',   wepId:'katana',   armId:'glass_b', col:'#c59eff', mood:'grief',   hx:-278,hz:114, bio:'Silent bell-keeper hunter who dashes in for bleeding critical strikes.'},
+  {id:'isolde', n:'Dame Isolde', role:'Paladin',    mf:8, g:340, sh:8, cls:'warden', pal:4, helm:'crown',  wepId:'halberd',  armId:'valk',    col:'#9ef0b8', mood:'awe',     hx:-266,hz:176, bio:'Crowned oath-bearer of the Briar Gate. Cleaves heavy foes & rallies spirits.'},
 ];
+const FOLLOWER_ALCOVE_SLOTS=[[-274,110],[-264,178],[-396,192]];
+const followerSlotPos=(hc,actIds)=>{const i=actIds.indexOf(hc.id);return i>=0&&FOLLOWER_ALCOVE_SLOTS[i]?FOLLOWER_ALCOVE_SLOTS[i]:[hc.hx,hc.hz]};
 const STORY_ACTS=[
   {id:'sa1',mf:1,t:'Ring the Cracked Shard',s:'Shattered Bell Reliquary',tx:'A warm silver shard hums inside the brass basin. The Hall remembers the night the First Bell fell.',mood:'grief',
     c:[{l:'[Sorin +15] Offer a prayer for the fallen',a:15,g:60,sh:2,sg:0,m:'joy',r:'Dawn light washes through the Hall.'},{l:'[Brekkan -15] Temper the shard in ash',a:-15,g:95,sh:2,sg:0,m:'wrath',r:'The shard burns crimson in your palm.'}]},
@@ -971,11 +973,11 @@ const SIDE_AREAS=[
   {id:'verdant_choir',n:'Verdant Choir',  biome:6, reqMf:18, lv:18, el:'briar', rw:{g:560,sh:14,sg:2,xp:850,rel:'silver_bobbin'},q:'Purify the overgrown sanctuary of the Briar Saints.', boss:'Thorncrown Warden'},
   {id:'mirrored_crypt',n:'Mirrored Crypt',biome:7, reqMf:30, lv:28, el:'void',  rw:{g:900,sh:20,sg:3,xp:1500,rel:'weavers_knot'},q:'Break the three prism locks of the Mirror Architect.', boss:'Astral Ouroboros'},
 ];
-// 6 Additional Interactable NPCs placed in the Hall of Heroes & God Realm
+// 6 Additional Interactable NPCs spaced uniformly beside their matching Hall/God Realm wings
 const EXTRA_NPCS=[
-  {id:'sable', n:'Sable',     role:'Archivist',     realm:'hall', hx:-290,hz:165, pal:6, helm:'cowl',     col:'#9ad8ff', mood:'awe',     q:'Catalog 4 enemy entries in the Bestiary to unveil ancient weaknesses.', l:['The bells did not shatter alone—someone filed the clappers thin.','Study an enemy\'s element in the Codex before rushing in.','I kept every name the Cathedral tried to erase.']},
-  {id:'torin', n:'Torin',     role:'Bell-Smith',    realm:'hall', hx:295, hz:165, pal:11,helm:'helm',     col:'#ffaa66', mood:'resolve', q:'Forge or temper gear to unlock self-replicating AI blueprints.', l:['My anvil learned to dream. Every ingot wakes up as a new blade.','Temper levels stay on your hands—even when you swap weapons.','Bring me shards, and the AI Forge will never repeat itself.']},
-  {id:'sera',  n:'Sera',      role:'Mapwright',     realm:'hall', hx:-315,hz:45,  pal:9, helm:'witchhat', col:'#8df0cb', mood:'joy',     q:'Chart Side Areas & locate active God quests on your Map.', l:['See the pulsing gold pins? That\'s where the lanterns still burn.','Clear Floor 4 to open the Sunken Nave beneath the belfry.','When you reach Level 50, the Spires of Hell will answer your map.']},
+  {id:'torin', n:'Torin',     role:'Bell-Smith',    realm:'hall', hx:-464,hz:-24, pal:11,helm:'helm',     col:'#ffaa66', mood:'resolve', q:'Forge or temper gear to unlock self-replicating AI blueprints.', l:['My anvil learned to dream. Every ingot wakes up as a new blade.','Temper levels stay on your hands—even when you swap weapons.','Bring me shards, and the AI Forge will never repeat itself.']},
+  {id:'sera',  n:'Sera',      role:'Mapwright',     realm:'hall', hx:464, hz:-24, pal:9, helm:'witchhat', col:'#8df0cb', mood:'joy',     q:'Chart Side Areas & locate active God quests on your Map.', l:['See the pulsing gold pins? That\'s where the lanterns still burn.','Clear Floor 4 to open the Sunken Nave beneath the belfry.','When you reach Level 50, the Spires of Hell will answer your map.']},
+  {id:'sable', n:'Sable',     role:'Archivist',     realm:'hall', hx:424, hz:148, pal:6, helm:'cowl',     col:'#9ad8ff', mood:'awe',     q:'Catalog 4 enemy entries in the Bestiary to unveil ancient weaknesses.', l:['The bells did not shatter alone—someone filed the clappers thin.','Study an enemy\'s element in the Codex before rushing in.','I kept every name the Cathedral tried to erase.']},
   {id:'nyra',  n:'Nyra',      role:'Veil-Seer',     realm:'gods', hx:-295,hz:95,  pal:12,helm:'mask',     col:'#d0a6ff', mood:'grief',   q:'Trade whispers between Sorin, Brekkan, and the Astral Court.', l:['Every god owes you a debt the moment your foot touches this marble.','Do not fear the Spire. Fear what smiles when you leave empty-handed.','Your glow carries farther than you know, Bell-Keeper.']},
   {id:'malak', n:'Malak',     role:'Oath-Bearer',   realm:'gods', hx:295, hz:95,  pal:3, helm:'mitre',    col:'#ffe48a', mood:'resolve', q:'Blesses travelers entering the Spires of Hell at Level 50+.', l:['Walk to Solis, Vael, or Lyria to claim rewards for fulfilled oaths.','The Spires grant blessings each round—but death washes them away.','Survive ten floors up there, and even fate trembles at the drop.']},
   {id:'orun_n',n:'Mender Kly',role:'Lantern-Mender',realm:'gods', hx:0,   hz:165, pal:13,helm:'laurel',   col:'#9ef0b8', mood:'love',    q:'Mends cracked gear and offers calming counsel between acts.', l:['Rest a breath. Two hours of descent breaks lesser keepers.','Pure or dark, every traveler deserves a warm flame at their feet.','Try blending runes—Frost with Ember wakes Thermal Blast.']},
@@ -5804,15 +5806,15 @@ function render(){
 
 // ── 8B. GRAND HALL OF HEROES (2.5× Larger, Up to 4 Players, Integrated North Staircase!) ──
 const HUB_STATIONS=[
-  {t:'hub',tab:'forge', ic:'⚒', n:'Forge',      l:'OPEN FORGE',    x:-375,z:-48, r:36,c:'#ff9848'},
-  {t:'hub',tab:'runes', ic:'◈', n:'Runes',      l:'RUNES 4/2',     x:-292,z:-176,r:32,c:'#88cfff'},
-  {t:'hub',tab:'pets',  ic:'🐾',n:'Fellowship', l:'HEROES & PETS', x:-335,z:124, r:34,c:'#79e09b'},
-  {t:'hub',tab:'mkt',   ic:'📜',n:'Market',     l:'GEAR & SCROLLS',x:375, z:-48, r:36,c:'#ebc059'},
-  {t:'hub',tab:'gods',  ic:'☼', n:'Gods',       l:'GODS & STORY',  x:292, z:-176,r:34,c:'#f0d98c'},
-  {t:'hub',tab:'shrine',ic:'✦', n:'Journey',    l:'MODES & OATHS', x:335, z:124, r:32,c:'#d5a8ff'},
+  {t:'hub',tab:'forge', ic:'⚒', n:'Forge',      l:'OPEN FORGE',    x:-396,z:-26, r:36,c:'#ff9848'},
+  {t:'hub',tab:'runes', ic:'◈', n:'Runes',      l:'RUNES 4/2',     x:-340,z:-168,r:32,c:'#88cfff'},
+  {t:'hub',tab:'pets',  ic:'🐾',n:'Fellowship', l:'HEROES & PETS', x:-340,z:148, r:34,c:'#79e09b'},
+  {t:'hub',tab:'mkt',   ic:'📜',n:'Market',     l:'GEAR & SCROLLS',x:396, z:-26, r:36,c:'#ebc059'},
+  {t:'hub',tab:'gods',  ic:'☼', n:'Gods',       l:'GODS & STORY',  x:340, z:-168,r:34,c:'#f0d98c'},
+  {t:'hub',tab:'shrine',ic:'✦', n:'Journey',    l:'MODES & OATHS', x:340, z:148, r:32,c:'#d5a8ff'},
 ];
 const HUB_FIRE={t:'hall_fire',n:'Memory Hearth',l:'REST & REFLECT',x:0,z:38,r:34};
-const HALL_BELL={t:'hall_bell',n:'Shattered Bell',l:'PLAY STORY ACT',x:-118,z:-168,r:30};
+const HALL_BELL={t:'hall_bell',n:'Shattered Bell',l:'PLAY STORY ACT',x:-138,z:-164,r:30};
 const HALL_STAIRS={t:'hall_stairs',x:0,z:-HZ,r:68,n:'Grand Staircase'};
 const HALL_SPOTS=[[-124,48],[124,48],[-88,154],[88,154]]; // 4 spacious inlaid Hero Oath medallions
 const HALL_COLS=[
@@ -6701,8 +6703,8 @@ function enterHub(){
   ['camp-ov','base-ov','edit-ov','loot-ov','mp-ov','cfg-ov','dlg-ov','scene-ov'].forEach(id=>$(id).classList.remove('open'));
   clearInputs();S.spireOn=0;S.sideActive='';hubRealm='hall';mode='hub';baseRet='hub';hubTarget=null;hallStairsCool=1.0;
   document.body.classList.add('in-hub');
-  P.x=-84;P.z=126;P.yaw=Math.PI-.22;camX=0;camZOff=12;
-  PET.x=-128;PET.z=134;ALLY.x=86;ALLY.z=130;
+  P.x=0;P.z=134;P.yaw=Math.PI;camX=0;camZOff=12;
+  PET.x=-306;PET.z=126;ALLY.x=64;ALLY.z=138;
   const st=stats();P.hp=st.maxHp;P.mp=st.maxMp;P.fl=st.maxFl;
   const ib=$('ibtn');if(ib){ib._p=null;ib.classList.remove('show')}
   for(const x of P_TXT)x.a=0;for(const x of P_PRT)x.a=0;for(const x of P_SLH)x.a=0;for(const x of P_PRJ)x.a=0;
@@ -6731,7 +6733,7 @@ function stepHub(dt){
       if(td<=84){hubTarget=null;doInt(HUB_FIRE);return}
       mx=tx/td;mz=tz/td;
     }else if(hubTarget.t==='hall_comp'){
-      const hc=hubTarget.hc,tx=hc.hx-P.x,tz=hc.hz-P.z,td=Math.hypot(tx,tz);
+      const hc=hubTarget.hc,[fx,fz]=followerSlotPos(hc,activeHumanComps()),tx=fx-P.x,tz=fz-P.z,td=Math.hypot(tx,tz);
       if(td<=70){hubTarget=null;openHumanDlg(hc);return}
       mx=tx/td;mz=tz/td;
     }else if(hubTarget.t==='god_npc'){
@@ -6755,10 +6757,11 @@ function stepHub(dt){
     P.wp+=dt*10;P.yaw=Math.atan2(nx,nz);
   }else P.wp*=.85;
   if(!inGods){
+    const actIds=activeHumanComps();
     pushOut(P,HUB_FIRE.x,HUB_FIRE.z,HUB_FIRE.r+18);
     pushOut(P,HALL_BELL.x,HALL_BELL.z,HALL_BELL.r+14);
     for(const s of HUB_STATIONS)pushOut(P,s.x,s.z,s.r+14);
-    for(const hc of HUMAN_COMPS)pushOut(P,hc.hx,hc.hz,24);
+    for(const hc of HUMAN_COMPS)if(actIds.includes(hc.id)){const[fx,fz]=followerSlotPos(hc,actIds);pushOut(P,fx,fz,24)}
   }else{
     for(const gd of GODS)pushOut(P,gd.hx,gd.hz,26);
   }
@@ -6781,10 +6784,11 @@ function stepHub(dt){
   }
   let np=null,bd=96;
   if(!inGods){
+    const actIds=activeHumanComps();
     for(const s of HUB_STATIONS){const d=Math.hypot(s.x-P.x,s.z-P.z);if(d<bd){bd=d;np=s}}
     const db=Math.hypot(HALL_BELL.x-P.x,HALL_BELL.z-P.z);if(db<bd){bd=db;np=HALL_BELL}
     const df=Math.hypot(HUB_FIRE.x-P.x,HUB_FIRE.z-P.z);if(df<Math.min(bd,92)){bd=df;np=HUB_FIRE}
-    for(const hc of HUMAN_COMPS){const dc=Math.hypot(hc.hx-P.x,hc.hz-P.z);if(dc<Math.min(bd,78)){bd=dc;np={t:'hall_comp',hc,l:`TALK · ${hc.n.replace(/^(Ser|Dame)\s+/,'').toUpperCase()}`}}}
+    for(const hc of HUMAN_COMPS)if(actIds.includes(hc.id)){const[fx,fz]=followerSlotPos(hc,actIds);const dc=Math.hypot(fx-P.x,fz-P.z);if(dc<Math.min(bd,78)){bd=dc;np={t:'hall_comp',hc,l:`TALK · ${hc.n.replace(/^(Ser|Dame)\s+/,'').toUpperCase()}`}}}
   }else{
     for(const gd of GODS){const dg=Math.hypot(gd.hx-P.x,gd.hz-P.z);if(dg<Math.min(bd,86)){bd=dg;np={t:'god_npc',gd,l:`SPEAK · ${gd.n.toUpperCase()}`}}}
   }
@@ -6814,10 +6818,11 @@ function renderHub(){
   const hasStoryAct=STORY_ACTS.some(a=>!S.storyActs.includes(a.id)&&S.mf>=a.mf);
   dqReset();
   if(!inGods){
+    const actIds=activeHumanComps();
     for(const s of HUB_STATIONS)dqPush(s.z,0,s);
     dqPush(HALL_BELL.z,11,HALL_BELL);
     dqPush(HUB_FIRE.z,9);
-    for(let i=0;i<HUMAN_COMPS.length;i++)dqPush(HUMAN_COMPS[i].hz,12,i);
+    for(let i=0;i<HUMAN_COMPS.length;i++)if(actIds.includes(HUMAN_COMPS[i].id)){const[,fz]=followerSlotPos(HUMAN_COMPS[i],actIds);dqPush(fz,12,i)}
   }else{
     for(let i=0;i<GODS.length;i++)dqPush(GODS[i].hz,13,i);
   }
@@ -6861,18 +6866,17 @@ function renderHub(){
       ctx.textAlign='center';ctx.fillStyle=hasStoryAct?'#ccf5ff':'#ffe89c';ctx.fillText(lbl,0,-52*sc+1.5);
       ctx.restore();
     }else if(it.k===12){
-      // Human Companion standing in the Grand Hall with overhead emotion badge!
+      // Active Following Companion neatly gathered in the Fellowship / Pets alcove!
+      const actIds=activeHumanComps();
       const hc=HUMAN_COMPS[it.o],pa=PARTY_AI[it.o],cl=CLASSES[hc.cls]||CLASSES.warden,pl=PALS[hc.pal]||PALS[0];
-      const rec=S.recruited.includes(hc.id),inP=S.party.includes(hc.id);
-      const pr=proj(hc.hx,0,hc.hz),sc=pr.s;
-      if(inP||rec){
-        ctx.save();ctx.strokeStyle=inP?hc.col:'rgba(255,255,255,.28)';ctx.lineWidth=(inP?2:1.2)*sc;
-        ctx.beginPath();ctx.ellipse(pr.x,pr.y+2*sc,20*sc,6.5*sc,0,0,6.283);ctx.stroke();ctx.restore();
-      }
-      const tag=inP?`★ ${hc.n.replace(/^(Ser|Dame)\s+/,'')}`:rec?hc.n.replace(/^(Ser|Dame)\s+/,''):`+ ${hc.n.replace(/^(Ser|Dame)\s+/,'')}`;
-      drawHero3D(hc.hx,0,hc.hz,pa.yaw,{arm:pl.arm,cape:pl.cape,trim:pl.trim,glow:hc.col,wep:cl.wep,wepId:hc.wepId,armId:hc.armId,wRar:2,aRar:2,helm:hc.helm,evil:0},pa.ph,0,0,0,.95,tag);
-      drawMoodIcon(hc.hx,108,hc.hz,pa.mood||hc.mood,now,.85);
-      if(pa.sayT>0&&pa.say)drawEmoteBubble(hc.hx,124,hc.hz,pa.say);
+      const [fx,fz]=followerSlotPos(hc,actIds);
+      const pr=proj(fx,0,fz),sc=pr.s;
+      ctx.save();ctx.strokeStyle=hc.col;ctx.lineWidth=2*sc;
+      ctx.beginPath();ctx.ellipse(pr.x,pr.y+2*sc,20*sc,6.5*sc,0,0,6.283);ctx.stroke();ctx.restore();
+      const tag=`★ ${hc.n.replace(/^(Ser|Dame)\s+/,'')}`;
+      drawHero3D(fx,0,fz,Math.atan2(P.x-fx,P.z-fz),{arm:pl.arm,cape:pl.cape,trim:pl.trim,glow:hc.col,wep:cl.wep,wepId:hc.wepId,armId:hc.armId,wRar:2,aRar:2,helm:hc.helm,evil:0},pa.ph,0,0,0,.95,tag);
+      drawMoodIcon(fx,108,fz,pa.mood||hc.mood,now,.85);
+      if(pa.sayT>0&&pa.say)drawEmoteBubble(fx,124,fz,pa.say);
     }else if(it.k===9){
       const pr=proj(HUB_FIRE.x,0,HUB_FIRE.z),sc=pr.s,flk=Math.sin(now*9)*3.5*sc,near=np===HUB_FIRE;
       ctx.globalAlpha=.72;ctx.drawImage(glC,pr.x-62*sc,pr.y-74*sc,124*sc,124*sc);ctx.globalAlpha=1;
@@ -7594,7 +7598,7 @@ function rBase(t){
     b.querySelectorAll('[data-gs]').forEach(x=>x.onclick=()=>{if(S.sg<1)return tst('Need 1✦');S.sg--;S.gods.u[x.dataset.gs]=(S.gods.u[x.dataset.gs]||0)+1;sfx.pr();save();rBase(t)});
   }else if(t==='pets'){
     const actH=activeHumanComps();
-    const humanHtml=`<div class="card" style="border-color:#9ec0de"><div class="sp"><div><h3>Human Fellowship (${S.party.length}/3 Active Solo)</h3><div class="mut" style="font-size:10px">Up to 3 human heroes fight beside you. Slots auto-yield when Co-Op friends join (${Math.max(0,3-peers.size)} open).</div></div><span class="tag r3">${actH.length} Marching</span></div></div>`+
+    const humanHtml=`<div class="card" style="border-color:#9ec0de"><div class="sp"><div><h3>Human Fellowship (${S.party.length}/3 Active Solo)</h3><div class="mut" style="font-size:10px">Only active followers gather by the Fellowship &amp; Pets alcove in the Hall — the rest wait here to keep base clear. Auto-yields slots to Co-Op friends (${Math.max(0,3-peers.size)} open).</div></div><span class="tag r3">${actH.length} Out</span></div></div>`+
     HUMAN_COMPS.map(h=>{
       const rec=S.recruited.includes(h.id),inP=S.party.includes(h.id),gc=Math.round(h.g*disc());
       const ok=S.mf>=h.mf,canBuy=!rec&&ok&&S.g>=gc&&S.sh>=h.sh,mm=MOOD_META[h.mood]||MOOD_META.resolve;
@@ -8074,12 +8078,14 @@ $('game').addEventListener('pointerdown',e=>{
     else tst('Walking to the Memory Hearth…');
     return;
   }
-  // Tapping any Human Companion walks over to chat, recruit, or toggle party
-  for(const hc of HUMAN_COMPS){
-    const hp=proj(hc.hx,0,hc.hz);
+  // Tapping an active following companion in the Fellowship alcove walks over to chat
+  const actIdsTap=activeHumanComps();
+  for(const hc of HUMAN_COMPS)if(actIdsTap.includes(hc.id)){
+    const[fx,fz]=followerSlotPos(hc,actIdsTap);
+    const hp=proj(fx,0,fz);
     if(Math.hypot(tx-hp.x,ty-(hp.y-42*hp.s))<38){
       hubTarget={t:'hall_comp',hc};
-      if(Math.hypot(hc.hx-P.x,hc.hz-P.z)<=76){hubTarget=null;openHumanDlg(hc)}
+      if(Math.hypot(fx-P.x,fz-P.z)<=76){hubTarget=null;openHumanDlg(hc)}
       else tst(`Walking to ${hc.n}…`);
       return;
     }
