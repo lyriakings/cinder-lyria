@@ -132,16 +132,16 @@ body.in-hub #ibtn{bottom:80px;z-index:8}
 .tab.up::after{content:"";position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#ffe38c}
 .tab.ch::after{content:"";position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#6ee095}
 body.front #hud,body.front #ctrl{display:none!important}
-.card{flex-shrink:0;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.card.hi{background:linear-gradient(180deg,#2a211b,#1e1714);border-color:#7d6234}
-.card.can{border-color:rgba(214,174,90,.62)}
+.card{flex-shrink:0;background:linear-gradient(165deg,#211b18,#151110);border:1px solid rgba(255,235,195,.11);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 1px 0 rgba(255,244,218,.06)}
+.card.hi{background:linear-gradient(165deg,#2c221b,#191310);border-color:rgba(223,192,104,.48)}
+.card.can{border-color:rgba(223,192,104,.64)}
 .card.acc{border-left:3px solid var(--gold)}
 .card h3{margin:0;font-size:12.5px;color:var(--ink);letter-spacing:.01em}.card p{margin:0;font-size:11px;color:var(--mut);line-height:1.4}
 .kck{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c9a968;margin:2px 0 -2px}
-.hint-bar{font-size:10.5px;color:var(--mut);padding:5px 9px;border-radius:7px;background:rgba(25,20,18,.8);border:1px solid var(--ln2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.st-tile{background:var(--p1);border:1px solid var(--ln2);border-radius:7px;padding:6px 7px;display:flex;flex-direction:column;gap:1px}
+.hint-bar{font-size:10.5px;color:var(--mut);padding:6px 10px;border-radius:9px;background:rgba(20,16,14,.86);border:1px solid rgba(255,235,195,.09);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.st-tile{background:rgba(13,10,9,.76);border:1px solid rgba(255,235,195,.09);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:1px}
 .st-tile .sl{font-size:8.5px;font-weight:700;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
 .st-tile .sv{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
 .st-tile .ss{font-size:8.5px;color:#8e7e6c}
@@ -150,15 +150,15 @@ body.front #hud,body.front #ctrl{display:none!important}
 .pip.on{background:var(--gold);border-color:#f0d28a}
 .pbar{height:5px;border-radius:99px;background:#120d0c;border:1px solid var(--ln2);overflow:hidden}
 .pbar-f{height:100%;border-radius:99px;background:var(--gold)}
-.delta{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:1.5px 6px;border-radius:4px;background:#181210;border:1px solid var(--ln2);color:var(--ink)}
+.delta{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(14,10,9,.78);border:1px solid rgba(255,235,195,.1);color:var(--ink)}
 .d-up{color:#79e09b}.d-dn{color:#eb8d8d}
 .eq-chip{border-left-width:3px!important;display:inline-flex;align-items:center;gap:3px}
-.set-grp{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+.set-grp{background:linear-gradient(165deg,#211b18,#14100f);border:1px solid rgba(255,235,195,.11);border-radius:13px;padding:9px 11px;display:flex;flex-direction:column;gap:7px}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .set-row+.set-row{padding-top:7px;border-top:1px solid var(--ln2)}
 .set-lbl{display:flex;flex-direction:column;gap:1px;min-width:0}
 .set-lbl strong{font-size:11.5px;color:var(--ink)}.set-lbl span{font-size:9.5px;color:var(--mut)}
-.pause-hero{background:linear-gradient(180deg,#261d17,#181210);border:1px solid #6b542c;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.pause-hero{background:linear-gradient(165deg,#2a2119,#15100e);border:1px solid rgba(223,192,104,.44);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 1px 0 rgba(255,244,218,.09)}
 .pet-orb{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;color:#110c0b}
 .tl{display:flex;flex-direction:column;gap:2px}
 .tl-it{position:relative;padding:4px 0 4px 14px;border-left:2px solid #3f312b;margin-left:5px}
@@ -271,6 +271,40 @@ body.front #soc-bar{display:none!important}
 .day-cell{border:1px solid var(--ln);border-radius:7px;padding:5px 2px;text-align:center;background:#16110f;display:flex;flex-direction:column;gap:2px;font-size:8.5px;color:var(--mut)}
 .day-cell.got{border-color:#3f7a4f;background:#15241a;color:#98dca8}
 .day-cell.cur{border-color:var(--gold);background:#2b2215;color:#ffe38c;cursor:pointer}
+/* Modern RPG Inventory & Upgrade UI System */
+#base-ov .tabs{display:flex;gap:5px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#base-ov .tabs::-webkit-scrollbar{display:none}
+#base-ov .tab{flex:0 0 auto;padding:6px 11px;border-radius:99px;background:rgba(28,22,20,.9);border:1px solid rgba(255,235,195,.12);color:var(--mut);font-size:10.5px;font-weight:700;letter-spacing:.01em;transition:background .15s,border-color .15s,color .15s}
+#base-ov .tab.active{background:linear-gradient(180deg,rgba(218,176,84,.28),rgba(128,88,28,.32));border-color:var(--gold);color:#fff2cf;box-shadow:inset 0 1px 0 rgba(255,245,215,.22)}
+.m-panel{flex-shrink:0;background:linear-gradient(165deg,#201a17 0%,#130f0e 100%);border:1px solid rgba(255,232,190,.12);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 1px 0 rgba(255,244,218,.07)}
+.m-panel.gold{border-color:rgba(223,192,104,.46);background:linear-gradient(165deg,#292017 0%,#14100d 100%)}
+.m-stage{flex-shrink:0;display:flex;gap:11px;align-items:center;border-radius:14px;padding:11px;background:radial-gradient(circle at 22% 52%,rgba(223,192,104,.16) 0%,rgba(26,20,17,.96) 58%,#120e0d 100%);border:1px solid rgba(223,192,104,.34);box-shadow:inset 0 1px 0 rgba(255,244,218,.09)}
+.m-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.m-kpi{background:rgba(12,9,8,.68);border:1px solid rgba(255,235,195,.09);border-radius:9px;padding:5px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.m-kpi .kl{font-size:8px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.m-kpi .kv{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;color:#f8efe0}
+.m-seg{display:flex;gap:3px;padding:3px;border-radius:10px;background:rgba(10,8,7,.72);border:1px solid rgba(255,235,195,.09)}
+.m-seg button{flex:1;padding:5px 6px;border:0;border-radius:7px;background:transparent;color:var(--mut);font:700 9.5px/1.1 -apple-system,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.m-seg button.on{background:linear-gradient(180deg,rgba(223,192,104,.28),rgba(138,94,32,.34));color:#fff2cf;box-shadow:inset 0 1px 0 rgba(255,245,215,.24)}
+.m-upg{position:relative;overflow:hidden;background:linear-gradient(165deg,#231c18,#14100e);border:1px solid rgba(255,235,195,.12);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 1px 0 rgba(255,244,218,.08)}
+.m-upg::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--rc,var(--gold));opacity:.88}
+.m-upg.can{border-color:rgba(223,192,104,.55)}
+.m-lvl{font-size:11px;font-weight:900;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,235,195,.2);color:#ffe38c;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
+.m-mst{text-align:left;padding:7px 8px;border-radius:10px;background:rgba(14,10,9,.72);border:1px solid rgba(255,235,195,.12);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.m-mst.rdy{border-color:rgba(223,192,104,.62);background:linear-gradient(165deg,rgba(54,41,24,.9),rgba(20,15,12,.92))}
+.m-mst:disabled{opacity:.72;cursor:default}
+.m-item-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.m-item{position:relative;overflow:hidden;background:linear-gradient(165deg,#211b18,#130f0e);border:1px solid rgba(255,235,195,.11);border-radius:12px;padding:9px 8px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:inset 0 1px 0 rgba(255,244,218,.06)}
+.m-item::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--rc,var(--ln))}
+.m-item.sel{border-color:var(--rc,var(--gold));background:linear-gradient(165deg,#2c231c,#17120f)}
+.m-item.eq::after{content:"ON";position:absolute;top:6px;right:6px;font:800 7.5px/1 -apple-system,system-ui,sans-serif;padding:2px 5px;border-radius:99px;background:rgba(66,158,96,.24);border:1px solid rgba(110,224,149,.55);color:#9ef0b8;letter-spacing:.05em}
+.m-item-acts{display:flex;gap:3px;margin-top:2px}
+.m-item-acts .btn{flex:1;padding:4.5px 4px;font-size:9.5px;border-radius:7px}
+.m-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:99px;background:rgba(16,12,10,.82);border:1px solid rgba(255,235,195,.14);color:var(--ink);font:700 10px/1.1 -apple-system,system-ui,sans-serif;cursor:pointer}
+.m-chip.on{background:linear-gradient(180deg,rgba(223,192,104,.26),rgba(128,88,28,.34));border-color:var(--gold);color:#fff2cf}
+.m-chip i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.m-row-item{position:relative;overflow:hidden;background:linear-gradient(165deg,#201a17,#130f0e);border:1px solid rgba(255,235,195,.1);border-radius:11px;padding:8px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-left:3px solid var(--rc,var(--gold))}
+@media(max-width:350px){.m-item-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="front">
@@ -575,14 +609,14 @@ body.front #soc-bar{display:none!important}
 
   <!-- GLOBAL & LOCAL CHAT (ROOMS 1-5000) + FRIENDS -->
   <div id="chat-ov" class="ov" style="padding:0;gap:0;z-index:42">
-    <div class="oh" style="padding:10px 12px;background:var(--p1);border-bottom:1px solid var(--ln);flex:0 0 auto">
-      <div>
+    <div class="oh" style="padding:calc(12px + var(--st)) calc(12px + var(--sr)) 10px calc(12px + var(--sl));background:var(--p1);border-bottom:1px solid var(--ln);flex:0 0 auto;align-items:center">
+      <div style="min-width:0">
         <h2 class="ot sf" style="font-size:16px">Global &amp; Local Chat</h2>
         <div class="mut" style="font-size:9.5px" id="chat-sub">Moderated · Zero tolerance for racism &amp; sexism</div>
       </div>
-      <div class="row" style="gap:5px;flex-wrap:nowrap">
+      <div class="row" style="gap:6px;flex-wrap:nowrap;flex-shrink:0">
         <span id="chat-st" class="pill">Room #1</span>
-        <button class="btn sm" id="chat-x">Close</button>
+        <button class="btn sm" id="chat-x" style="min-height:36px;padding:7px 13px;font-size:12px;border-color:var(--gold);color:#ffe38c;font-weight:800">← Back</button>
       </div>
     </div>
     <div class="chat-tabs">
@@ -606,7 +640,7 @@ body.front #soc-bar{display:none!important}
     </div>
     <div id="chat-modbar" style="display:none;padding:5px 10px;background:#2f1416;border-bottom:1px solid #9e3c42;color:#ffccd0;font-size:10px;line-height:1.35;flex:0 0 auto"></div>
     <div id="chat-log" class="chat-log"></div>
-    <div id="chat-friends" style="display:none;flex:1 1 auto;overflow-y:auto;padding:10px;flex-direction:column;gap:8px;background:#120e0d"></div>
+    <div id="chat-friends" style="display:none;flex:1 1 auto;overflow-y:auto;padding:10px 10px calc(14px + var(--sb));flex-direction:column;gap:8px;background:#120e0d"></div>
     <div class="chat-quick" id="chat-quick">
       <button class="btn sm" data-cq="LFG! Anyone running floors?">LFG</button>
       <button class="btn sm" data-cq="Anyone hanging in the Hall?">Hall?</button>
@@ -616,8 +650,9 @@ body.front #soc-bar{display:none!important}
       <button class="btn sm" data-cq="Any rune build tips?">Tips?</button>
     </div>
     <div class="chat-foot" id="chat-foot">
+      <button class="btn sm" id="chat-exit" style="padding:8px 10px;border-color:var(--gold);color:#ffe38c;flex-shrink:0" aria-label="Exit chat">✕ Exit</button>
       <input id="chat-in" class="chat-in" maxlength="160" placeholder="Say something respectful…" autocomplete="off" />
-      <button class="btn sm p" id="chat-send" style="padding:8px 13px">Send</button>
+      <button class="btn sm p" id="chat-send" style="padding:8px 13px;flex-shrink:0">Send</button>
     </div>
   </div>
 
@@ -2011,11 +2046,11 @@ function $(id){let e=_els[id];if(!e){e=document.getElementById(id);if(e)_els[id]
 const cv=$('game');let ctx=cv.getContext('2d',{alpha:false});
 const AW=430,AZ=195,HW=580,HZ=275,MAX_HALL_PLAYERS=4;
 const CAM_PRESETS={
-  close:{lbl:'Close',cz:420,fov:462,cx:285,ck:.64,czm:92,czk:.42,hcx:370,hck:.74,hczm:132,hczk:.54,cutS:1.22,crS:1.34},
-  norm: {lbl:'Normal',cz:465,fov:445,cx:245,ck:.56,czm:78,czk:.34,hcx:325,hck:.66,hczm:118,hczk:.48,cutS:1.32,crS:1.44},
-  wide: {lbl:'Wide',cz:530,fov:425,cx:210,ck:.46,czm:68,czk:.28,hcx:270,hck:.56,hczm:102,hczk:.42,cutS:1.52,crS:1.65},
+  close:{lbl:'Close',cz:395,fov:620,cx:365,ck:.86,czm:85,czk:.52,hcx:495,hck:.92,hczm:125,hczk:.64,cutS:0.80,crS:0.88},
+  norm: {lbl:'Normal',cz:425,fov:565,cx:340,ck:.78,czm:92,czk:.48,hcx:455,hck:.86,hczm:132,hczk:.60,cutS:0.95,crS:1.04},
+  wide: {lbl:'Wide',cz:475,fov:465,cx:255,ck:.58,czm:76,czk:.36,hcx:340,hck:.68,hczm:115,hczk:.50,cutS:1.29,crS:1.41},
 };
-let CAM_Z=465,FOV=445,camPr=CAM_PRESETS.norm;
+let CAM_Z=425,FOV=565,camPr=CAM_PRESETS.norm;
 function applyCamZoom(k){const p=CAM_PRESETS[k]||CAM_PRESETS.norm;camPr=p;CAM_Z=p.cz;FOV=p.fov}
 applyCamZoom(S.pf&&S.pf.zoom);
 let vw=360,vh=360,gMid=240,bgC=document.createElement('canvas'),bgX=bgC.getContext('2d',{alpha:false}),glC=document.createElement('canvas'),bgKey='';
@@ -5072,7 +5107,9 @@ function renderChatFriends(){
       <div class="sp"><h3>Moderation &amp; Safety</h3><span class="tag r0 mn">${(S.chat.reports||[]).length} Reports</span></div>
       <div class="mut" style="font-size:10px;line-height:1.4">Zero tolerance for racism, sexism, slurs, or hate speech. Violations are blocked automatically on send &amp; receive with escalating mute penalties.</div>
       ${ml.length?`<div class="row" style="margin-top:4px">${ml.map(k=>`<button class="btn sm" data-unm="${escH(k)}">Unmute ${escH(k)}</button>`).join('')}</div>`:'<div class="mut" style="font-size:9.5px;margin-top:3px">No muted players.</div>'}
-    </div>`;
+    </div>
+    <button class="btn p fw" id="cf-back">← Back to Game</button>`;
+  box.querySelector('#cf-back')?.addEventListener('click',closeChatOv);
   box.querySelector('#cf-cpcode')?.addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(S.ac.code).then(()=>tst(`Copied ${S.ac.code}!`)).catch(()=>tst(S.ac.code));else tst(S.ac.code)});
   box.querySelector('#cf-shrm')?.addEventListener('click',async()=>{
     const u=_chatShareUrl(gChatRoom),tx=`Meet me in Cinder & Lyria Global Chat Room #${gChatRoom}!`;
@@ -5106,6 +5143,7 @@ function openChatOv(tab){
   setChatTab(tab||gChatTab||'global');
 }
 function closeChatOv(){
+  try{$('chat-in')?.blur();$('chat-rm-in')?.blur()}catch(e){}
   $('chat-ov').classList.remove('open');
   if(mode==='paused'&&!['cfg-ov','edit-ov','base-ov','mp-ov','ev-ov'].some(id=>$(id).classList.contains('open')))closeBack();
 }
@@ -7916,50 +7954,72 @@ function rBase(t){
     const aDefNext=Math.round(st.a.def*(1+(S.alvl+1)*.075)*(1+(RAR[st.aRar].m-1)*0.62));
     const prevRarFl=mrG===0?1:nextGearRarFl(mrG-1);
     const rarPct=nxtF?Math.max(8,Math.min(100,Math.round((S.mf-prevRarFl)/Math.max(1,nxtF-prevRarFl)*100))):100;
-    const wChip=id=>{const w=findWep(id),r=S.wr[id]||0,d=w.atk*RAR[r].m-eqWSc;const mk=id===S.eqW?'':(d>.01?' <span class="d-up">▲</span>':d<-.01?' <span class="d-dn">▼</span>':'');return`<button class="btn sm eq-chip ${id===S.eqW?'p':''}" data-ew="${id}" style="border-color:${RAR[r].c}">${w.ai?'✧ ':''}${w.n} <small style="color:${RAR[r].c}">${RAR[r].n[0]}</small>${mk}</button>`};
-    const aChip=id=>{const a=findArm(id),r=S.ar[id]||0,d=(a.hp+a.def*3+a.mp)*RAR[r].m-eqASc;const mk=id===S.eqA?'':(d>.01?' <span class="d-up">▲</span>':d<-.01?' <span class="d-dn">▼</span>':'');return`<button class="btn sm eq-chip ${id===S.eqA?'p':''}" data-ea="${id}" style="border-color:${RAR[r].c}">${a.ai?'✧ ':''}${a.n} <small style="color:${RAR[r].c}">${RAR[r].n[0]}</small>${mk}</button>`};
+    const wChip=id=>{const w=findWep(id),r=S.wr[id]||0,d=w.atk*RAR[r].m-eqWSc;const mk=id===S.eqW?'':(d>.01?'<span class="d-up">▲</span>':d<-.01?'<span class="d-dn">▼</span>':'');return`<button class="m-chip ${id===S.eqW?'on':''}" data-ew="${id}"><i style="background:${RAR[r].c}"></i>${w.ai?'✧':''}${w.n}${mk}</button>`};
+    const aChip=id=>{const a=findArm(id),r=S.ar[id]||0,d=(a.hp+a.def*3+a.mp)*RAR[r].m-eqASc;const mk=id===S.eqA?'':(d>.01?'<span class="d-up">▲</span>':d<-.01?'<span class="d-dn">▼</span>':'');return`<button class="m-chip ${id===S.eqA?'on':''}" data-ea="${id}"><i style="background:${RAR[r].c}"></i>${a.ai?'✧':''}${a.n}${mk}</button>`};
     const xpP=Math.min(100,Math.round((S.xp||0)/Math.max(1,xpNeed(S.lv||1))*100));
     const mst=S.mst||{vit:0,mgt:0,arc:0,frt:0};
-    b.innerHTML=`<div class="kck">Player Level &amp; Mastery Points ${S.sp>0?`<span class="tag r3">${S.sp} PT AVAILABLE</span>`:''}</div>
-      <div class="card">
-        <div class="sp" style="font-size:10.5px"><strong>Level ${S.lv||1}</strong><span class="mut mn">${fmtN(S.xp||0)} / ${fmtN(xpNeed(S.lv||1))} XP (${xpP}%)</span></div>
-        <div class="pbar"><div class="pbar-f" style="width:${xpP}%;background:#79d4ff"></div></div>
-        <div class="g2" style="margin-top:6px">${MASTERY_DEFS.map(md=>`<button class="btn sm ${S.sp>0?'p':''}" data-mst="${md.id}" ${S.sp>0?'':'disabled'} style="text-align:left;padding:5px 7px;border-color:${md.c}"><div class="sp"><strong style="color:${md.c}">${md.n}</strong><span class="mn">Lv ${mst[md.id]||0}</span></div><div class="mut" style="font-size:8.5px">${md.d}</div></button>`).join('')}</div>
+    b.innerHTML=`
+      <div class="m-panel gold">
+        <div class="sp">
+          <div>
+            <div class="kck" style="margin:0">Character Progression</div>
+            <div style="font-size:15px;font-weight:900;color:#fff2cf;margin-top:2px">Level ${S.lv||1} <span class="mut mn" style="font-size:10px;font-weight:600">${fmtN(S.xp||0)} / ${fmtN(xpNeed(S.lv||1))} XP</span></div>
+          </div>
+          <span class="tag ${S.sp>0?'r3':'r0'} mn">${S.sp>0?`+${S.sp} PT`:`${xpP}%`}</span>
+        </div>
+        <div class="pbar" style="height:6px"><div class="pbar-f" style="width:${xpP}%;background:linear-gradient(90deg,#3d9be8,#9be4ff)"></div></div>
+        <div class="m-kpi-row">
+          <div class="m-kpi"><span class="kl">Power</span><span class="kv" style="color:#ffe38c">${Math.round(st.pwr)}</span></div>
+          <div class="m-kpi"><span class="kl">ATK</span><span class="kv">${st.atk}</span></div>
+          <div class="m-kpi"><span class="kl">HP</span><span class="kv">${st.maxHp}</span></div>
+          <div class="m-kpi"><span class="kl">DEF</span><span class="kv">${st.def}</span></div>
+        </div>
+        <div class="g2" style="margin-top:2px">${MASTERY_DEFS.map(md=>`<button class="m-mst ${S.sp>0?'rdy':''}" data-mst="${md.id}" ${S.sp>0?'':'disabled'}><div class="sp" style="width:100%"><strong style="color:${md.c};font-size:11px">${md.n}</strong><span class="m-lvl" style="font-size:9.5px;padding:1px 6px">Lv ${mst[md.id]||0}${S.sp>0?' +':''}</span></div><div class="mut" style="font-size:9px">${md.d}</div></button>`).join('')}</div>
       </div>
-      <div class="kck">Equipped Loadout · Temper Upgrades</div>
+      <div class="kck">Gear Tempering</div>
       <div class="g2">
-        <div class="card hi acc ${canW?'can':''}" style="border-left-color:${wri.c}">
-          <div class="sp"><span class="tag r${wri.id}">${wri.n}</span><span class="tag r3 mn">+${S.wl}</span></div>
-          <h3 style="color:${wri.c}">${st.w.ai?'✧ ':''}${st.w.n}</h3>
-          <div class="mut" style="font-size:9.5px">${st.w.era} · ×${wri.m.toFixed(2)} · <strong style="color:#f0c97a">${st.w.tag}</strong></div>
-          <div style="font-size:9px;color:#d6e4f2;line-height:1.25">${st.w.pd}</div>
-          <div class="delta">ATK <strong class="mn">${st.atk}</strong> → <strong class="d-up mn">${wNextAtk}</strong></div>
-          <button class="btn sm ${canW?'p':''} fw" id="t-w">Temper · ${wc.g}● ${wc.s}◆</button>
+        <div class="m-upg ${canW?'can':''}" style="--rc:${wri.c}">
+          <div class="sp"><span class="tag r${wri.id}" style="font-size:8.5px">${wri.n}</span><span class="m-lvl">+${S.wl}</span></div>
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:${wri.c};line-height:1.2">${st.w.ai?'✧ ':''}${st.w.n}</div>
+            <div class="mut" style="font-size:9px;margin-top:2px">${st.w.era} · ×${wri.m.toFixed(2)} · <strong style="color:#f0c97a">${st.w.tag}</strong></div>
+          </div>
+          <div style="font-size:9px;color:#cbd9e8;line-height:1.25">${st.w.pd}</div>
+          <div class="delta" style="width:100%;justify-content:center;border-radius:7px">ATK <strong class="mn">${st.atk}</strong> → <strong class="d-up mn">${wNextAtk}</strong></div>
+          <button class="btn sm ${canW?'p':''} fw" id="t-w" style="border-radius:8px;padding:7px 6px">Temper · ${wc.g}● ${wc.s}◆</button>
         </div>
-        <div class="card hi acc ${canA?'can':''}" style="border-left-color:${ari.c}">
-          <div class="sp"><span class="tag r${ari.id}">${ari.n}</span><span class="tag r2 mn">+${S.alvl}</span></div>
-          <h3 style="color:${ari.c}">${st.a.ai?'✧ ':''}${st.a.n}</h3>
-          <div class="mut" style="font-size:9.5px">Tier ${st.a.t} · ×${ari.m.toFixed(2)}</div>
-          ${st.a.def>0?`<div class="delta">DEF <strong class="mn">${st.def}</strong> → <strong class="d-up mn">${aDefNext}</strong></div>`:`<div class="delta" style="color:var(--warn);font-size:9px">Saves for next armor</div>`}
-          <button class="btn sm ${canA?'p':''} fw" id="t-a">Temper · ${ac.g}● ${ac.s}◆</button>
+        <div class="m-upg ${canA?'can':''}" style="--rc:${ari.c}">
+          <div class="sp"><span class="tag r${ari.id}" style="font-size:8.5px">${ari.n}</span><span class="m-lvl">+${S.alvl}</span></div>
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:${ari.c};line-height:1.2">${st.a.ai?'✧ ':''}${st.a.n}</div>
+            <div class="mut" style="font-size:9px;margin-top:2px">Tier ${st.a.t} · ×${ari.m.toFixed(2)}</div>
+          </div>
+          <div style="flex:1"></div>
+          ${st.a.def>0?`<div class="delta" style="width:100%;justify-content:center;border-radius:7px">DEF <strong class="mn">${st.def}</strong> → <strong class="d-up mn">${aDefNext}</strong></div>`:`<div class="delta" style="width:100%;justify-content:center;border-radius:7px;color:var(--warn);font-size:9px">Saves for next armor</div>`}
+          <button class="btn sm ${canA?'p':''} fw" id="t-a" style="border-radius:8px;padding:7px 6px">Temper · ${ac.g}● ${ac.s}◆</button>
         </div>
       </div>
-      <div class="kck">Self-Replicating AI Forge &amp; Station Upgrade</div>
-      <div class="card ${canF?'can':''}">
-        <div class="sp" style="margin-bottom:6px"><div><h3>✧ Synthesize AI Gear</h3><div class="mut" style="font-size:9.5px">Creates a fresh unique weapon or armor scaled to Lv ${S.lv||1} / FL ${S.mf}.</div></div><button class="btn sm p" id="ai-forge">Craft 90● 2◆</button></div>
+      <div class="m-panel">
+        <div class="sp">
+          <div><h3 style="margin:0;font-size:12.5px;color:#ffe38c">✧ AI Gear Synthesis</h3><div class="mut" style="font-size:9.5px">Forges unique gear scaled to Lv ${S.lv||1} / FL ${S.mf}</div></div>
+          <button class="btn sm p" id="ai-forge" style="border-radius:8px">Craft 90● 2◆</button>
+        </div>
         <div class="sep"></div>
-        <div class="sp"><div><h3>Smithing Table ${lvlPips(S.st.forge,5)}</h3><div class="mut" style="font-size:9.5px">Lv ${S.st.forge}/5 · ${S.st.forge===1?'Base cost':`-${(S.st.forge-1)*6}% temper cost`}${S.st.forge<5?` → -${S.st.forge*6}% next`:''}</div></div><button class="btn sm ${canF?'p':''}" id="u-f" ${S.st.forge>=5?'disabled':''}>${S.st.forge>=5?'MAX':`Upgrade ${sc.g}● ${sc.s}◆`}</button></div>
+        <div class="sp">
+          <div><h3 style="margin:0;font-size:12.5px">Smithing Table ${lvlPips(S.st.forge,5)}</h3><div class="mut" style="font-size:9.5px">Lv ${S.st.forge}/5 · ${S.st.forge===1?'Base cost':`-${(S.st.forge-1)*6}% cost`}${S.st.forge<5?` → -${S.st.forge*6}%`:''}</div></div>
+          <button class="btn sm ${canF?'p':''}" id="u-f" style="border-radius:8px" ${S.st.forge>=5?'disabled':''}>${S.st.forge>=5?'MAX':`Upgrade ${sc.g}● ${sc.s}◆`}</button>
+        </div>
         <div class="sep"></div>
-        <div class="sp" style="font-size:10.5px"><span>Gear Rarity Cap: <strong style="color:${RAR[mrG].c}">${RAR[mrG].n}</strong></span><span class="mut">${nxtF?`${RAR[mrG+1].n} unlocks FL ${nxtF}`:'Max tier unlocked'}</span></div>
+        <div class="sp" style="font-size:10px"><span>Drop Rarity Cap: <strong style="color:${RAR[mrG].c}">${RAR[mrG].n}</strong></span><span class="mut">${nxtF?`${RAR[mrG+1].n} unlocks FL ${nxtF}`:'Max tier unlocked'}</span></div>
         <div class="pbar"><div class="pbar-f" style="width:${rarPct}%;background:${RAR[mrG].c}"></div></div>
       </div>
-      <div class="kck">Owned Arsenal <span style="font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0">(tap to equip &amp; change 3D look)</span></div>
-      <div class="card">
-        <div class="mut" style="font-size:10px;font-weight:700">Weapons (${S.ow.length})</div>
-        <div class="row">${S.ow.map(wChip).join('')}</div>
+      <div class="m-panel">
+        <div class="sp"><span class="kck" style="margin:0">Quick-Swap Arsenal</span><span class="mut" style="font-size:9px">Tap to equip &amp; update 3D look</span></div>
+        <div class="mut" style="font-size:9.5px;font-weight:700">Weapons (${S.ow.length})</div>
+        <div class="row" style="gap:4px">${S.ow.map(wChip).join('')}</div>
         <div class="sep"></div>
-        <div class="mut" style="font-size:10px;font-weight:700">Armor (${S.oa.length})</div>
-        <div class="row">${S.oa.map(aChip).join('')}</div>
+        <div class="mut" style="font-size:9.5px;font-weight:700">Armor (${S.oa.length})</div>
+        <div class="row" style="gap:4px">${S.oa.map(aChip).join('')}</div>
       </div>`;
     b.querySelector('#u-f')?.addEventListener('click',()=>{if(S.g<sc.g||S.sh<sc.s)return tst('Short currency');S.g-=sc.g;S.sh-=sc.s;S.st.forge++;sfx.pr();tst(`Smithing Table Lv ${S.st.forge}!`);save();rBase(t)});
     b.querySelector('#ai-forge')?.addEventListener('click',()=>{if(S.g<90||S.sh<2)return tst('Need 90● 2◆');S.g-=90;S.sh-=2;const fg=aiForgeItem(Math.random()<.55,0,true);evTrack('aiForge',1);sfx.ch();tst(`✧ Forged: ${RAR[fg.rar].n} ${fg.it.n}!`);save();rBase(t)});
@@ -7989,82 +8049,87 @@ function rBase(t){
     const aSal=id=>({g:Math.round(Math.max(20,(findArm(id)?.cost||45)*.32+RAR[S.ar[id]||0].sl*.45)*sRate()),s:Math.max(1,Math.ceil(RAR[S.ar[id]||0].sh*.5))});
     const wDelta=Math.round((wepScore(vwId)-eqWSc)*.68*(1+S.wl*.075));
     const aHpD=Math.round((vaObj.hp*RAR[vaR].m-st.a.hp*RAR[st.aRar].m)*(1+S.alvl*.075));
-    const synHtml=st.syns.length?st.syns.map(sy=>`<div class="delta" style="border-color:${sy.c};background:rgba(20,14,12,.7)"><strong style="color:${sy.c}">✦ ${sy.n}</strong> <span class="mut" style="font-size:9px">(${RUNES[sy.a].n}+${RUNES[sy.b].n}) · ${sy.d}</span></div>`).join(''):'';
-    const goalBtn=(g,lbl)=>`<button class="btn sm ${autoGoal===g?'p':''}" data-ag="${g}" style="flex:1;padding:4px 6px;font-size:9.5px">${lbl}</button>`;
-    const fltBtn=(f,lbl,cnt)=>`<button class="btn sm ${invState.flt===f?'p':''}" data-fl="${f}" style="padding:4px 7px;font-size:9.5px">${lbl} <small class="mn" style="opacity:.75">${cnt}</small></button>`;
+    const synHtml=st.syns.length?st.syns.map(sy=>`<div class="delta" style="border-color:${sy.c};background:rgba(20,14,12,.75);border-radius:7px"><strong style="color:${sy.c}">✦ ${sy.n}</strong> <span class="mut" style="font-size:9px">(${RUNES[sy.a].n}+${RUNES[sy.b].n}) · ${sy.d}</span></div>`).join(''):'';
+    const goalBtn=(g,lbl)=>`<button class="${autoGoal===g?'on':''}" data-ag="${g}">${lbl}</button>`;
+    const fltBtn=(f,lbl,cnt)=>`<button class="m-chip ${invState.flt===f?'on':''}" data-fl="${f}">${lbl} <small class="mn" style="opacity:.7">${cnt}</small></button>`;
     const showW=invState.flt==='all'||invState.flt==='w';
     const showA=invState.flt==='all'||invState.flt==='a';
     const showR=invState.flt==='all'||invState.flt==='r';
     const showRel=invState.flt==='all'||invState.flt==='rel';
-    const wCards=showW?wItems.map(w=>{
+    const wCards=showW?`<div class="m-item-grid">${wItems.map(w=>{
       const eq=w.id===S.eqW,vw=w.id===vwId,d=w.sc-eqWSc,sv=wSal(w.id),canSv=!eq&&S.ow.length>1;
-      return `<div class="card acc ${vw?'hi':''}" style="flex-shrink:0;padding:8px 9px;border-left-color:${RAR[w.r].c}">
-        <div class="sp">
-          <div style="min-width:0"><strong style="color:${RAR[w.r].c};font-size:12px">${w.n}</strong> <span class="tag r${w.r}">${RAR[w.r].n}</span>${eq?' <span class="tag r1">ON</span>':''}
-            <div class="row" style="margin-top:2px;font-size:9.5px"><span class="mut">${w.era} · ATK ${Math.round(w.atk*RAR[w.r].m)}</span>${eq?'':d>.05?`<span class="d-up mn">▲ +${Math.round(d)}</span>`:d<-.05?`<span class="d-dn mn">▼ ${Math.round(d)}</span>`:''}</div>
-          </div>
-          <div class="row" style="flex-shrink:0">
-            <button class="btn sm ${vw?'g':''}" data-ivw="${w.id}">${vw?'Viewing':'View'}</button>
-            <button class="btn sm ${eq?'':'p'}" data-iew="${w.id}" ${eq?'disabled':''}>${eq?'Worn':'Equip'}</button>
-            ${canSv?`<button class="btn sm e" data-isvw="${w.id}" title="Salvage">+${sv.g}● +${sv.s}◆</button>`:''}
-          </div>
+      return `<div class="m-item ${vw?'sel':''} ${eq?'eq':''}" style="--rc:${RAR[w.r].c}">
+        <div>
+          <span class="tag r${w.r}" style="font-size:8px;padding:1px 5px">${RAR[w.r].n}</span>
+          <div style="color:${RAR[w.r].c};font-size:11.5px;font-weight:800;margin-top:4px;line-height:1.18">${w.ai?'✧ ':''}${w.n}</div>
+          <div class="mut" style="font-size:9px;margin-top:2px">${w.era} · <strong class="mn" style="color:#f5ead6">ATK ${Math.round(w.atk*RAR[w.r].m)}</strong></div>
+          ${eq?'':`<div class="mn" style="font-size:9px;margin-top:1px">${d>.05?`<span class="d-up">▲ +${Math.round(d)}</span>`:d<-.05?`<span class="d-dn">▼ ${Math.round(d)}</span>`:'<span class="mut">Even</span>'}</div>`}
+        </div>
+        <div class="m-item-acts">
+          <button class="btn sm ${vw?'g':''}" data-ivw="${w.id}">${vw?'Seen':'View'}</button>
+          <button class="btn sm ${eq?'':'p'}" data-iew="${w.id}" ${eq?'disabled':''}>${eq?'Worn':'Equip'}</button>
+          ${canSv?`<button class="btn sm e" data-isvw="${w.id}" title="Salvage +${sv.g}● +${sv.s}◆">♻</button>`:''}
         </div>
       </div>`;
-    }).join(''):'';
-    const aCards=showA?aItems.map(a=>{
+    }).join('')}</div>`:'';
+    const aCards=showA?`<div class="m-item-grid">${aItems.map(a=>{
       const eq=a.id===S.eqA,vw=a.id===vaId,d=a.sc-eqASc,sv=aSal(a.id),canSv=!eq&&S.oa.length>1;
-      return `<div class="card acc ${vw?'hi':''}" style="flex-shrink:0;padding:8px 9px;border-left-color:${RAR[a.r].c}">
-        <div class="sp">
-          <div style="min-width:0"><strong style="color:${RAR[a.r].c};font-size:12px">${a.n}</strong> <span class="tag r${a.r}">${RAR[a.r].n}</span>${eq?' <span class="tag r1">ON</span>':''}
-            <div class="row" style="margin-top:2px;font-size:9.5px"><span class="mut">T${a.t} · +${Math.round(a.hp*RAR[a.r].m)} HP · +${Math.round(a.def*RAR[a.r].m)} DEF · +${Math.round(a.mp*RAR[a.r].m)} MP</span>${eq?'':d>.05?`<span class="d-up mn">▲ Upgrade</span>`:d<-.05?`<span class="d-dn mn">▼ Lower</span>`:''}</div>
-          </div>
-          <div class="row" style="flex-shrink:0">
-            <button class="btn sm ${vw?'g':''}" data-iva="${a.id}">${vw?'Viewing':'View'}</button>
-            <button class="btn sm ${eq?'':'p'}" data-iea="${a.id}" ${eq?'disabled':''}>${eq?'Worn':'Equip'}</button>
-            ${canSv?`<button class="btn sm e" data-isva="${a.id}" title="Salvage">+${sv.g}● +${sv.s}◆</button>`:''}
-          </div>
+      return `<div class="m-item ${vw?'sel':''} ${eq?'eq':''}" style="--rc:${RAR[a.r].c}">
+        <div>
+          <span class="tag r${a.r}" style="font-size:8px;padding:1px 5px">${RAR[a.r].n}</span>
+          <div style="color:${RAR[a.r].c};font-size:11.5px;font-weight:800;margin-top:4px;line-height:1.18">${a.ai?'✧ ':''}${a.n}</div>
+          <div class="mut mn" style="font-size:8.5px;margin-top:2px;line-height:1.3">T${a.t} · +${Math.round(a.hp*RAR[a.r].m)} HP<br>+${Math.round(a.def*RAR[a.r].m)} DEF · +${Math.round(a.mp*RAR[a.r].m)} MP</div>
+          ${eq?'':`<div class="mn" style="font-size:9px;margin-top:1px">${d>.05?`<span class="d-up">▲ Upgrade</span>`:d<-.05?`<span class="d-dn">▼ Lower</span>`:'<span class="mut">Even</span>'}</div>`}
+        </div>
+        <div class="m-item-acts">
+          <button class="btn sm ${vw?'g':''}" data-iva="${a.id}">${vw?'Seen':'View'}</button>
+          <button class="btn sm ${eq?'':'p'}" data-iea="${a.id}" ${eq?'disabled':''}>${eq?'Worn':'Equip'}</button>
+          ${canSv?`<button class="btn sm e" data-isva="${a.id}" title="Salvage +${sv.g}● +${sv.s}◆">♻</button>`:''}
         </div>
       </div>`;
-    }).join(''):'';
+    }).join('')}</div>`:'';
     const rCards=showR?rItems.map(r=>{
       const f=RUNES[r.f],ie=eqR.has(r.id);
-      return `<div class="card acc" style="flex-shrink:0;padding:7px 9px;border-left-color:${f.c}">
-        <div class="sp"><div class="row" style="gap:7px;flex-wrap:nowrap;min-width:0"><span class="rune-med" style="border-color:${f.c}">${runeSvg(r.f,14)}</span><div style="min-width:0"><strong style="color:${f.c};font-size:11.5px">${f.n}</strong> <span class="tag r${r.r}">${RAR[r.r].rt}</span>${ie?' <span class="tag r1">SOCKETED</span>':''}<div class="mut" style="font-size:9px">${f.s2} · 4pc: ${f.s4}</div></div></div>
-        <div class="row" style="flex-shrink:0"><button class="btn sm p" data-gor="1">Altar</button>${!ie?`<button class="btn sm e" data-isvr="${r.id}">+${RAR[r.r].sh}◆</button>`:''}</div></div>
+      return `<div class="m-row-item" style="--rc:${f.c}">
+        <div class="row" style="gap:8px;flex-wrap:nowrap;min-width:0">
+          <span class="rune-med" style="border-color:${f.c}">${runeSvg(r.f,14)}</span>
+          <div style="min-width:0"><strong style="color:${f.c};font-size:11.5px">${f.n}</strong> <span class="tag r${r.r}" style="font-size:8px">${RAR[r.r].rt}</span>${ie?' <span class="tag r1" style="font-size:8px">SOCKETED</span>':''}<div class="mut" style="font-size:9px">${f.s2} · 4pc: ${f.s4}</div></div>
+        </div>
+        <div class="row" style="flex-shrink:0"><button class="btn sm p" data-gor="1">Altar</button>${!ie?`<button class="btn sm e" data-isvr="${r.id}">+${RAR[r.r].sh}◆</button>`:''}</div>
       </div>`;
     }).join(''):'';
-    const relCards=showRel?(relItems.map(rl=>`<div class="card acc" style="flex-shrink:0;padding:7px 9px;border-left-color:#d6ae5a"><div class="sp"><div><strong style="color:#ffe38c;font-size:11.5px">★ ${rl.n}</strong><div class="mut" style="font-size:9.5px">${rl.d}</div></div><span class="tag r3">BOUND</span></div></div>`).join('')||'<div class="card" style="flex-shrink:0"><span class="mut">Complete god chapters or rare stranger oaths to collect permanent relics.</span></div>'):'';
-    b.innerHTML=`<div class="pv-wrap" style="gap:10px;align-items:center">
-        <canvas id="inv-cv" class="pv-cv" width="128" height="128" style="width:118px;height:118px;touch-action:none;cursor:grab"></canvas>
-        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-          <div class="sp"><span class="tag r3">360° Try-On</span><span class="mut" style="font-size:8.5px">Drag hero to spin</span></div>
-          <div style="font-size:11px;line-height:1.25">
-            <strong style="color:${RAR[vwR].c}">${vwObj.n}</strong> ${vwId!==S.eqW?`<span class="mn ${wDelta>=0?'d-up':'d-dn'}" style="font-size:9.5px">(${wDelta>=0?'+':''}${wDelta} ATK)</span>`:''}<br>
-            <strong style="color:${RAR[vaR].c}">${vaObj.n}</strong> ${vaId!==S.eqA?`<span class="mn ${aHpD>=0?'d-up':'d-dn'}" style="font-size:9.5px">(${aHpD>=0?'+':''}${aHpD} HP)</span>`:''}
+    const relCards=showRel?(relItems.map(rl=>`<div class="m-row-item" style="--rc:#d6ae5a"><div><strong style="color:#ffe38c;font-size:11.5px">★ ${rl.n}</strong><div class="mut" style="font-size:9.5px">${rl.d}</div></div><span class="tag r3">BOUND</span></div>`).join('')||'<div class="m-panel"><span class="mut">Complete god chapters or rare stranger oaths to collect permanent relics.</span></div>'):'';
+    b.innerHTML=`
+      <div class="m-stage">
+        <canvas id="inv-cv" class="pv-cv" width="136" height="136" style="width:124px;height:124px;touch-action:none;cursor:grab;border-radius:12px;border-color:rgba(223,192,104,.35)"></canvas>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <div class="sp"><span class="tag r3" style="font-size:8.5px">360° Preview</span><button class="btn sm" id="iv-rot" style="padding:3px 7px;font-size:9.5px;border-radius:99px">⟲ Spin</button></div>
+          <div style="font-size:11px;line-height:1.3">
+            <div style="color:${RAR[vwR].c};font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${vwObj.ai?'✧ ':''}${vwObj.n} ${vwId!==S.eqW?`<span class="mn ${wDelta>=0?'d-up':'d-dn'}" style="font-size:9px">(${wDelta>=0?'+':''}${wDelta})</span>`:''}</div>
+            <div style="color:${RAR[vaR].c};font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${vaObj.ai?'✧ ':''}${vaObj.n} ${vaId!==S.eqA?`<span class="mn ${aHpD>=0?'d-up':'d-dn'}" style="font-size:9px">(${aHpD>=0?'+':''}${aHpD} HP)</span>`:''}</div>
           </div>
-          <div class="row">
-            <button class="btn sm ${invState.mode==='hero'?'p':''}" id="iv-hm" style="padding:3.5px 6px;font-size:9.5px">On Hero</button>
-            <button class="btn sm ${invState.mode==='item'?'p':''}" id="iv-im" style="padding:3.5px 6px;font-size:9.5px">Close-Up</button>
-            <button class="btn sm" id="iv-rot" style="padding:3.5px 6px;font-size:9.5px">⟲ Turn</button>
+          <div class="m-seg">
+            <button class="${invState.mode==='hero'?'on':''}" id="iv-hm">On Hero</button>
+            <button class="${invState.mode==='item'?'on':''}" id="iv-im">Close-Up</button>
           </div>
-          ${isDiff?`<div class="row"><button class="btn sm g" id="iv-eqall" style="flex:1;padding:3.5px 6px;font-size:9.5px">Equip Preview</button><button class="btn sm" id="iv-rst" style="padding:3.5px 6px;font-size:9.5px">Reset</button></div>`:`<div class="mut mn" style="font-size:9px">ATK ${st.atk} · HP ${st.maxHp} · DEF ${st.def} · Set ${st.setChip}</div>`}
+          ${isDiff?`<div class="row" style="gap:4px"><button class="btn sm g" id="iv-eqall" style="flex:1;border-radius:8px">Equip Look</button><button class="btn sm" id="iv-rst" style="border-radius:8px">Reset</button></div>`:`<div class="m-kpi-row" style="grid-template-columns:repeat(3,1fr)"><div class="m-kpi"><span class="kl">ATK</span><span class="kv" style="font-size:10.5px">${st.atk}</span></div><div class="m-kpi"><span class="kl">HP</span><span class="kv" style="font-size:10.5px">${st.maxHp}</span></div><div class="m-kpi"><span class="kl">DEF</span><span class="kv" style="font-size:10.5px">${st.def}</span></div></div>`}
         </div>
       </div>
-      <div class="card" style="flex-shrink:0;gap:6px;border-color:rgba(214,174,90,.42);background:linear-gradient(180deg,rgba(46,34,22,.92),rgba(24,18,15,.94))">
-        <div class="sp"><strong style="font-size:11px;color:var(--gold)">⚡ Auto-Equip Best Loadout &amp; Fusion Runes</strong><span class="tag r3 mn">PWR ${Math.round(st.pwr)}</span></div>
-        <div class="row">${goalBtn('bal','Balanced')}${goalBtn('dps','Blast / DPS')}${goalBtn('surv','Survival')}</div>
-        <button class="btn sm p fw" id="iv-auto">Auto-Put On Best Gear + Runes</button>
-        ${synHtml||`<div class="mut" style="font-size:9px">Tip: Combine <strong>Frost + Ember</strong> for <strong>Thermal Blast</strong>, <strong>Ember + Volt</strong> for <strong>Overload</strong>, or <strong>Frost + Volt</strong> for <strong>Superconduct</strong>.</div>`}
+      <div class="m-panel gold">
+        <div class="sp"><strong style="font-size:11.5px;color:#ffe38c">⚡ Smart Auto-Equip</strong><span class="tag r3 mn">PWR ${Math.round(st.pwr)}</span></div>
+        <div class="m-seg">${goalBtn('bal','Balanced')}${goalBtn('dps','Blast / DPS')}${goalBtn('surv','Survival')}</div>
+        <button class="btn sm p fw" id="iv-auto" style="border-radius:9px;padding:7px">Auto-Equip Best Gear &amp; Fusion Runes</button>
+        ${synHtml||`<div class="mut" style="font-size:9px">Combine <strong>Frost + Ember</strong> → Thermal Blast · <strong>Ember + Volt</strong> → Overload · <strong>Frost + Volt</strong> → Superconduct</div>`}
       </div>
-      <div class="sp" style="flex-shrink:0;gap:5px;flex-wrap:wrap">
-        <div class="row" style="gap:4px">
+      <div class="sp" style="flex-shrink:0;gap:5px;flex-wrap:nowrap">
+        <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1">
           ${fltBtn('all','All',wItems.length+aItems.length+rItems.length+relItems.length)}
           ${fltBtn('w','Weapons',wItems.length)}
           ${fltBtn('a','Armor',aItems.length)}
           ${fltBtn('r','Runes',rItems.length)}
           ${fltBtn('rel','Relics',relItems.length)}
         </div>
-        <button class="btn sm" id="iv-sort" style="padding:4px 7px;font-size:9.5px">Sort: ${invState.sort==='rar'?'Rarity':invState.sort==='pow'?'Power':'Name'}</button>
+        <button class="m-chip" id="iv-sort" style="flex-shrink:0">⇅ ${invState.sort==='rar'?'Rarity':invState.sort==='pow'?'Power':'Name'}</button>
       </div>
       ${showW?`<div class="kck">Weapons (${wItems.length})</div>${wCards}`:''}
       ${showA?`<div class="kck">Armor Sets (${aItems.length})</div>${aCards}`:''}
@@ -8529,12 +8594,12 @@ $('game').addEventListener('pointerdown',e=>{
 
 window.addEventListener('keydown',e=>{
   const tg=e.target&&e.target.tagName;
+  if(e.code==='Escape'&&$('chat-ov').classList.contains('open')){closeChatOv();return}
   if(tg==='INPUT'||tg==='TEXTAREA')return;
   if(e.code==='Escape'){
     if($('terms-ov').classList.contains('open')){$('terms-ov').classList.remove('open');return}
     if($('app-ov').classList.contains('open')){$('app-ov').classList.remove('open');return}
     if($('ev-ov').classList.contains('open')){closeEvOv();return}
-    if($('chat-ov').classList.contains('open')){closeChatOv();return}
     if(['cfg-ov','edit-ov','base-ov','mp-ov'].some(id=>$(id).classList.contains('open'))){closeBack();return}
     if($('loot-ov').classList.contains('open')){$('lt-ok').click();return}
     if($('camp-ov').classList.contains('open')){$('cp-stay').click();return}
@@ -8929,6 +8994,7 @@ $('b-ev')?.addEventListener('click',openEvOv);
 $('mp-chat')?.addEventListener('click',()=>{$('mp-ov').classList.remove('open');openChatOv()});
 $('mp-ev')?.addEventListener('click',()=>{$('mp-ov').classList.remove('open');openEvOv()});
 $('chat-x')?.addEventListener('click',closeChatOv);
+$('chat-exit')?.addEventListener('click',closeChatOv);
 $('ev-x')?.addEventListener('click',closeEvOv);
 document.querySelectorAll('#chat-ov .tab').forEach(x=>x.onclick=()=>setChatTab(x.dataset.ct));
 $('chat-rm-go')?.addEventListener('click',()=>joinGlobalChat($('chat-rm-in').value));
