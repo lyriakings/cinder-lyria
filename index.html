@@ -1,8 +1,15 @@
 <!DOCTYPE html>
+<!--
+  Cinder & Lyria — © 2026 lyriakings. All Rights Reserved.
+  Unauthorized copying, redistribution, modification, or commercial use is prohibited.
+  See TERMS.md / LICENSE or open "Terms & Ownership" in-game for full terms.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="author" content="lyriakings" />
+<meta name="copyright" content="© 2026 lyriakings. All Rights Reserved." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Cinder &amp; Lyria" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -311,6 +318,7 @@ body.front #hud,body.front #ctrl{display:none!important}
           <button class="btn" id="cut-camp" style="display:none;flex:.72">Hall</button>
           <button class="btn" id="cut-new" style="flex:1">Create Hero</button>
         </div>
+        <button id="cut-terms" style="background:none;border:0;padding:2px 6px;color:rgba(242,226,196,.68);font:600 9.5px/1.3 -apple-system,system-ui,sans-serif;letter-spacing:.03em;cursor:pointer;text-decoration:underline;text-underline-offset:2px">© 2026 lyriakings · All Rights Reserved · Terms &amp; Ownership</button>
       </div>
     </div>
 
@@ -491,6 +499,37 @@ body.front #hud,body.front #ctrl{display:none!important}
     </div>
   </div>
 
+  <!-- TERMS & CONDITIONS / OWNERSHIP NOTICE -->
+  <div id="terms-ov" class="ov" style="justify-content:center;background:rgba(8,6,7,.94);z-index:45">
+    <div class="card" style="border-color:var(--gold);padding:14px;gap:8px;max-width:410px;margin:0 auto;width:100%;max-height:90%;display:flex;flex-direction:column">
+      <div class="sp" style="flex:0 0 auto">
+        <div>
+          <h2 class="ot sf" style="font-size:17px">Terms &amp; Ownership</h2>
+          <div class="mut" style="font-size:10px">Cinder &amp; Lyria · Effective December 2026</div>
+        </div>
+        <button class="btn sm" id="terms-x">Close</button>
+      </div>
+      <div style="overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:11.5px;line-height:1.48;color:var(--ink);padding-right:3px">
+        <div class="card" style="padding:9px;background:#140f0e;border-color:#6b5230;gap:3px">
+          <strong style="color:#ffe38c">1. Exclusive Ownership &amp; Copyright</strong>
+          <div><strong>Cinder &amp; Lyria</strong> — including its title, branding, app icon, source code, 3D visuals, UI/UX design, original storyline, characters, dialogue, worlds, item/rune/class systems, and custom sound effects — is the exclusive intellectual property of <strong>lyriakings</strong>.</div>
+          <div class="mut" style="font-size:10.5px;margin-top:2px">© 2026 lyriakings. All Rights Reserved.</div>
+        </div>
+        <div><strong style="color:var(--gold)">2. Limited Personal License</strong><br>By playing or installing Cinder &amp; Lyria, you are granted a limited, personal, non-exclusive, non-transferable, revocable license to access and enjoy the game for personal, non-commercial entertainment only.</div>
+        <div><strong style="color:var(--gold)">3. Prohibited Uses</strong><br>Without prior written permission from <strong>lyriakings</strong>, you may not:
+          <div class="mut" style="padding-left:10px;margin-top:2px">• Copy, clone, mirror, re-upload, or redistribute the game or its code.<br>• Sell, rent, monetize, sublicense, or publish derivative works.<br>• Remove, obscure, or alter any copyright, ownership, or attribution notices.<br>• Represent yourself as the creator or owner of Cinder &amp; Lyria.</div>
+        </div>
+        <div><strong style="color:var(--gold)">4. Fair Play &amp; Anti-Tampering</strong><br>You agree not to inject scripts, exploit bugs, tamper with save files or integrity seals, or disrupt multiplayer co-op rooms. Co-op rooms and account display names must remain respectful; players may be disconnected or blocked from tampered sessions.</div>
+        <div><strong style="color:var(--gold)">5. Saves, Privacy &amp; Multiplayer</strong><br>Progress is stored locally on your device (browser storage / IndexedDB). <strong>lyriakings</strong> is not responsible for lost progress due to cleared browser data, storage limits, or device changes. Optional peer-to-peer co-op uses room codes shared by players and is provided without guaranteed uptime.</div>
+        <div><strong style="color:var(--gold)">6. Third-Party Audio Notice</strong><br>Optional external music tracks <em>Ghost Dance</em> and <em>Mourning Song</em> by Kevin MacLeod are used under <strong>CC BY 3.0</strong> and remain the property of their respective creator. All other original game content remains solely owned by <strong>lyriakings</strong>.</div>
+        <div><strong style="color:var(--gold)">7. Disclaimer &amp; Liability</strong><br>Cinder &amp; Lyria is provided <strong>&ldquo;AS IS&rdquo;</strong> and <strong>&ldquo;AS AVAILABLE&rdquo;</strong> without warranties of any kind. To the fullest extent permitted by law, <strong>lyriakings</strong> shall not be liable for any direct, indirect, or incidental damages arising from use of or inability to use the game.</div>
+        <div><strong style="color:var(--gold)">8. Updates &amp; Acceptance</strong><br><strong>lyriakings</strong> may update the game and these Terms at any time. Continued play indicates acceptance of the latest version.</div>
+        <div class="mut" style="font-size:9.5px;border-top:1px solid var(--ln2);padding-top:6px">Note: These terms express ownership and standard usage rules for players. For formal trademark/copyright registration or commercial contracts, consult a qualified attorney.</div>
+      </div>
+      <button class="btn p fw" id="terms-ok" style="flex:0 0 auto">I Understand</button>
+    </div>
+  </div>
+
   <!-- MULTIPLAYER & ACCOUNT -->
   <div id="mp-ov" class="ov">
     <div class="oh"><h2 class="ot sf">Play With Friends</h2><button class="btn sm" id="mp-x">Close</button></div>
@@ -564,6 +603,10 @@ body.front #hud,body.front #ctrl{display:none!important}
           <div class="set-lbl"><strong>Sharpness</strong><span>Lower scale runs cooler on phone</span></div>
           <div class="row"><button class="btn sm" id="d1">1× Eco</button><button class="btn sm" id="d15">1.5×</button><button class="btn sm" id="d2">2×</button></div>
         </div>
+        <div class="set-row">
+          <div class="set-lbl"><strong>Camera View</strong><span>Hero zoom &amp; field of view</span></div>
+          <div class="row"><button class="btn sm" id="zm-c">Close</button><button class="btn sm" id="zm-n">Normal</button><button class="btn sm" id="zm-w">Wide</button></div>
+        </div>
       </div>
       <div class="kck">Audio &amp; Feel</div>
       <div class="set-grp">
@@ -596,9 +639,12 @@ body.front #hud,body.front #ctrl{display:none!important}
         <span class="mut mn" id="fps-r" style="font-size:9.5px">60 FPS</span>
         <button class="btn sm e" id="cfg-rs">Reset Slot</button>
       </div>
-      <button class="btn fw" id="cfg-app" style="border-color:var(--gold);color:#ffe38c">Install / Share App</button>
+      <div class="g2">
+        <button class="btn sm" id="cfg-app" style="border-color:var(--gold);color:#ffe38c">Install / Share</button>
+        <button class="btn sm" id="cfg-terms">Terms &amp; Owner</button>
+      </div>
       <button class="btn p fw" id="cfg-resume">Resume Game</button>
-      <div class="mut" style="font-size:9px;text-align:center;line-height:1.3">Built-in ambient MP3s · Optional: Ghost Dance &amp; Mourning Song (Kevin MacLeod, CC BY 3.0)</div>
+      <div class="mut" style="font-size:9px;text-align:center;line-height:1.3">© 2026 lyriakings · All Rights Reserved · Optional audio: Kevin MacLeod (CC BY 3.0)</div>
     </div>
   </div>
   <!-- PAUSED · LOADOUT & LIVE STATS -->
@@ -1265,7 +1311,7 @@ function defSave(){return{
   sideDone:[],sideActive:'',chapDone:[],godClaim:[],seenCodex:[],
   spireBest:0,spireOn:0,spireR:0,spireBless:[],
   qs:[],qDone:[],lastStrFl:0,
-  pf:{fps:60,dpr:1.5,sfx:1,bgm:1,trk:0,bmode:'auto',mp3v:2,vol:0.75,hap:1},
+  pf:{fps:60,dpr:1.5,sfx:1,bgm:1,trk:0,bmode:'auto',mp3v:2,vol:0.75,hap:1,zoom:'norm'},
   ac:{name:'Keeper',code:fc(),gc:'',ws:'',rm:'LYRIA1',ally:'off',gu:null},
   _sig:'',_tamper:0,
 }}
@@ -1278,7 +1324,7 @@ let _tamperWarn='';
 function normSave(d){
   if(!d||typeof d!=='object')return defSave();
   const b=defSave(),dg=d.gods||{},dp=d.pets||{};
-  const m={...b,...d,st:{...b.st,...d.st},meta:{...b.meta,...d.meta},sl:{...b.sl,...d.sl},flgs:{...d.flgs},pf:{...b.pf,...d.pf},ac:{...b.ac,...d.ac},
+  const m={...b,...d,st:{...b.st,...d.st},meta:{...b.meta,...d.meta},sl:{...b.sl,...d.sl},flgs:{...d.flgs},pf:{...b.pf,...d.pf,zoom:(d.pf&&(d.pf.zoom==='close'||d.pf.zoom==='wide'))?d.pf.zoom:'norm'},ac:{...b.ac,...d.ac},
     mst:{...b.mst,...(d.mst||{})},
     wr:{wand:0,...(d.wr||{})},ar:{rags:0,...(d.ar||{})},
     aiW:Array.isArray(d.aiW)?d.aiW.filter(x=>x&&typeof x.id==='string'&&x.id.startsWith('aiw_')).slice(-36):[],
@@ -1836,7 +1882,15 @@ const sfx={
 const _els=Object.create(null);
 function $(id){let e=_els[id];if(!e){e=document.getElementById(id);if(e)_els[id]=e}return e}
 const cv=$('game');let ctx=cv.getContext('2d',{alpha:false});
-const AW=430,AZ=195,HW=580,HZ=275,CAM_Z=530,FOV=425,MAX_HALL_PLAYERS=4;
+const AW=430,AZ=195,HW=580,HZ=275,MAX_HALL_PLAYERS=4;
+const CAM_PRESETS={
+  close:{lbl:'Close',cz:420,fov:462,cx:285,ck:.64,czm:92,czk:.42,hcx:370,hck:.74,hczm:132,hczk:.54,cutS:1.22,crS:1.34},
+  norm: {lbl:'Normal',cz:465,fov:445,cx:245,ck:.56,czm:78,czk:.34,hcx:325,hck:.66,hczm:118,hczk:.48,cutS:1.32,crS:1.44},
+  wide: {lbl:'Wide',cz:530,fov:425,cx:210,ck:.46,czm:68,czk:.28,hcx:270,hck:.56,hczm:102,hczk:.42,cutS:1.52,crS:1.65},
+};
+let CAM_Z=465,FOV=445,camPr=CAM_PRESETS.norm;
+function applyCamZoom(k){const p=CAM_PRESETS[k]||CAM_PRESETS.norm;camPr=p;CAM_Z=p.cz;FOV=p.fov}
+applyCamZoom(S.pf&&S.pf.zoom);
 let vw=360,vh=360,gMid=240,bgC=document.createElement('canvas'),bgX=bgC.getContext('2d',{alpha:false}),glC=document.createElement('canvas'),bgKey='';
 const FC=Object.create(null),gf=s=>FC[s]||(FC[s]=`800 ${s}px -apple-system,system-ui,sans-serif`);
 // Bake ONE radial glow sprite (ZERO shadowBlur!)
@@ -2088,6 +2142,7 @@ function drawScenery(o){
 
 function resize(){
   const r=$('stage').getBoundingClientRect();if(r.width<10||r.height<10)return;
+  applyCamZoom(S.pf&&S.pf.zoom);
   const dpr=Math.min(window.devicePixelRatio||1,S.pf.dpr||1.5);
   vw=Math.round(r.width);vh=Math.round(r.height);gMid=Math.round(vh*.63);
   cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
@@ -4626,8 +4681,8 @@ function step(dt){
     if(P.castT<=0)P.yaw=Math.atan2(nx,nz);
   }else P.wp*=.86;
   P.x=Math.max(-AW+22,Math.min(AW-22,P.x));P.z=Math.max(-AZ+22,Math.min(AZ-22,P.z));
-  camX+=(Math.max(-210,Math.min(210,P.x*.46))-camX)*Math.min(1,dt*6);
-  camZOff+=(Math.max(-68,Math.min(68,P.z*.28))-camZOff)*Math.min(1,dt*6);
+  camX+=(Math.max(-camPr.cx,Math.min(camPr.cx,P.x*camPr.ck))-camX)*Math.min(1,dt*6);
+  camZOff+=(Math.max(-camPr.czm,Math.min(camPr.czm,P.z*camPr.czk))-camZOff)*Math.min(1,dt*6);
 
   // Pillars / AoE rings
   for(const p of P_PIL){
@@ -5566,14 +5621,14 @@ function render(){
         ctx.fillStyle='#ff9a42';ctx.beginPath();ctx.moveTo(cx+bx-6,gMid-29);ctx.quadraticCurveTo(cx+bx,gMid-46+flk,cx+bx+6,gMid-29);ctx.closePath();ctx.fill();
         ctx.fillStyle='#fff4c4';ctx.beginPath();ctx.moveTo(cx+bx-3,gMid-29);ctx.quadraticCurveTo(cx+bx,gMid-38+flk,cx+bx+3,gMid-29);ctx.closePath();ctx.fill();
       }
-      drawHero3D(0,0,0,Math.sin(now*.55)*.38,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,evil:S.al<=-20},now*.9,0,S.prU&&cutIdx===2?1:0,0,1.52,'');
+      drawHero3D(0,0,0,Math.sin(now*.55)*.38,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,evil:S.al<=-20},now*.9,0,S.prU&&cutIdx===2?1:0,0,camPr.cutS,'');
       gMid=prevG;
     }else{
       const cl=CLASSES[crCfg.cls]||CLASSES.warden,pl=PALS[crCfg.pal]||PALS[0],prevG=gMid;
       gMid=Math.round(vh*.42);
       ctx.fillStyle='rgba(214,174,90,.16)';ctx.beginPath();ctx.ellipse(vw*.5,gMid+4,58,15,0,0,6.283);ctx.fill();
       ctx.strokeStyle='rgba(214,174,90,.38)';ctx.lineWidth=1.5;ctx.stroke();
-      drawHero3D(0,0,0,crYaw,{arm:pl.arm,cape:pl.cape,trim:pl.trim,glow:cl.col,wep:cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:crCfg.helm,back:crCfg.back||'cape',aura:crCfg.aura||'none',build:crCfg.build||'norm',head:crCfg.head||'round',hgt:crCfg.hgt||'avg',hair:crCfg.hair||'short',hairC:crCfg.hairC|0,flair:crCfg.flair??1,evil:crCfg.oath<0},now*1.2,0,0,0,1.65,'');
+      drawHero3D(0,0,0,crYaw,{arm:pl.arm,cape:pl.cape,trim:pl.trim,glow:cl.col,wep:cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:crCfg.helm,back:crCfg.back||'cape',aura:crCfg.aura||'none',build:crCfg.build||'norm',head:crCfg.head||'round',hgt:crCfg.hgt||'avg',hair:crCfg.hair||'short',hairC:crCfg.hairC|0,flair:crCfg.flair??1,evil:crCfg.oath<0},now*1.2,0,0,0,camPr.crS,'');
       gMid=prevG;
     }
     return;
@@ -6769,8 +6824,8 @@ function stepHub(dt){
   for(const c of HALL_COLS)pushOut(P,c.x,c.z,c.r+14);
   for(const stt of HALL_STATUES)pushOut(P,stt.x,stt.z,stt.r+14);
   P.x=Math.max(-HW+36,Math.min(HW-36,P.x));P.z=Math.max(-HZ+34,Math.min(HZ-30,P.z));
-  camX+=(Math.max(-270,Math.min(270,P.x*.56))-camX)*Math.min(1,dt*6);
-  camZOff+=(Math.max(-98,Math.min(102,P.z*.42))-camZOff)*Math.min(1,dt*6);
+  camX+=(Math.max(-camPr.hcx,Math.min(camPr.hcx,P.x*camPr.hck))-camX)*Math.min(1,dt*6);
+  camZOff+=(Math.max(-camPr.hczm+2,Math.min(camPr.hczm,P.z*camPr.hczk))-camZOff)*Math.min(1,dt*6);
   stepCoop(dt);
   pushOut(PET,HUB_FIRE.x,HUB_FIRE.z,HUB_FIRE.r+14);pushOut(PET,P.x,P.z,30);
   pushOut(ALLY,HUB_FIRE.x,HUB_FIRE.z,HUB_FIRE.r+14);pushOut(ALLY,P.x,P.z,34);
@@ -7894,6 +7949,8 @@ window.addEventListener('keydown',e=>{
   const tg=e.target&&e.target.tagName;
   if(tg==='INPUT'||tg==='TEXTAREA')return;
   if(e.code==='Escape'){
+    if($('terms-ov').classList.contains('open')){$('terms-ov').classList.remove('open');return}
+    if($('app-ov').classList.contains('open')){$('app-ov').classList.remove('open');return}
     if(['cfg-ov','edit-ov','base-ov','mp-ov'].some(id=>$(id).classList.contains('open'))){closeBack();return}
     if($('loot-ov').classList.contains('open')){$('lt-ok').click();return}
     if($('camp-ov').classList.contains('open')){$('cp-stay').click();return}
@@ -8185,9 +8242,11 @@ $('sv-im').onclick=()=>importSaveCode(syncMp);
 
 // Perf & Audio settings
 const sPerf=()=>{
-  const vp=Math.round(bgmVolScale()*100);
+  const vp=Math.round(bgmVolScale()*100),zm=S.pf.zoom||'norm';
+  applyCamZoom(zm);
   $('f60').className='btn sm '+(S.pf.fps===60?'p':'');$('f30').className='btn sm '+(S.pf.fps===30?'p':'');
   $('d1').className='btn sm '+(S.pf.dpr===1?'p':'');$('d15').className='btn sm '+(S.pf.dpr===1.5?'p':'');$('d2').className='btn sm '+(S.pf.dpr===2?'p':'');
+  $('zm-c').className='btn sm '+(zm==='close'?'p':'');$('zm-n').className='btn sm '+(zm==='norm'?'p':'');$('zm-w').className='btn sm '+(zm==='wide'?'p':'');
   $('sfx-b').textContent=S.pf.sfx?'ON':'OFF';$('sfx-b').className='btn sm '+(S.pf.sfx?'p':'');
   $('hap-b').textContent=S.pf.hap?'ON':'OFF';$('hap-b').className='btn sm '+(S.pf.hap?'p':'');
   $('bgm-b').textContent=S.pf.bgm?'ON':'OFF';$('bgm-b').className='btn sm '+(S.pf.bgm?'p':'');
@@ -8213,6 +8272,8 @@ $('cfg-save').onclick=()=>save(true);
 $('cfg-slots').onclick=()=>{$('cfg-ov').classList.remove('open');openBase('saves')};
 $('f60').onclick=()=>{S.pf.fps=60;save();sPerf()};$('f30').onclick=()=>{S.pf.fps=30;save();sPerf()};
 $('d1').onclick=()=>{S.pf.dpr=1;resize();save();sPerf()};$('d15').onclick=()=>{S.pf.dpr=1.5;resize();save();sPerf()};$('d2').onclick=()=>{S.pf.dpr=2;resize();save();sPerf()};
+const setZoom=z=>{S.pf.zoom=z;applyCamZoom(z);save();sPerf();tst(`Camera: ${CAM_PRESETS[z].lbl}`)};
+$('zm-c').onclick=()=>setZoom('close');$('zm-n').onclick=()=>setZoom('norm');$('zm-w').onclick=()=>setZoom('wide');
 $('sfx-b').onclick=()=>{S.pf.sfx=!S.pf.sfx;if(S.pf.sfx){initA();setTimeout(()=>bp(523.25,.18,'sine',.09),30)}save();sPerf();syncHUD();refreshAStat()};
 $('hap-b').onclick=()=>{S.pf.hap=S.pf.hap?0:1;if(S.pf.hap)haptic(12);save();sPerf();tst(`Haptics ${S.pf.hap?'ON':'OFF'}`)};
 $('vol-r').oninput=()=>{S.pf.vol=Math.max(0,Math.min(1,+$('vol-r').value/100));$('vol-v').textContent=`${Math.round(S.pf.vol*100)}%`;syncBgmVol();save()};
@@ -8256,6 +8317,12 @@ const _openAppOv=()=>{_syncAppUI();$('app-ov').classList.add('open')};
 $('app-x').onclick=()=>$('app-ov').classList.remove('open');
 $('cut-app')?.addEventListener('click',_openAppOv);
 $('cfg-app')?.addEventListener('click',()=>{$('cfg-ov').classList.remove('open');_openAppOv()});
+const _openTermsOv=()=>$('terms-ov').classList.add('open');
+const _closeTermsOv=()=>$('terms-ov').classList.remove('open');
+$('terms-x').onclick=_closeTermsOv;
+$('terms-ok').onclick=_closeTermsOv;
+$('cut-terms')?.addEventListener('click',_openTermsOv);
+$('cfg-terms')?.addEventListener('click',_openTermsOv);
 $('app-inst')?.addEventListener('click',async()=>{
   if(!_dpInstall)return;
   try{_dpInstall.prompt();await _dpInstall.userChoice}catch(e){}

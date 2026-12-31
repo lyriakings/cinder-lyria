@@ -12,3 +12,8 @@ Everything in this folder turns **Cinder & Lyria** into a full-screen, offline-r
 - **Android / PC (Chrome or Edge):** Open the link → tap **Install** on the title screen (or menu `⋮ → Install app`).
 
 Once installed, the game launches full-screen from its custom bell icon and works **offline**.
+
+## Ownership & Terms
+**© 2026 lyriakings. All Rights Reserved.**  
+See [`LICENSE`](LICENSE) and [`TERMS.md`](TERMS.md) for ownership claims, usage rules, and third-party audio attribution.
+
