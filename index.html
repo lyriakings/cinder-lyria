@@ -315,7 +315,15 @@ body.front #soc-bar{display:none!important}
 .m-chip.on{background:linear-gradient(180deg,rgba(223,192,104,.26),rgba(128,88,28,.34));border-color:var(--gold);color:#fff2cf}
 .m-chip i{width:6px;height:6px;border-radius:50%;display:inline-block}
 .m-row-item{position:relative;overflow:hidden;background:linear-gradient(165deg,#201a17,#130f0e);border:1px solid rgba(255,235,195,.1);border-radius:11px;padding:8px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-left:3px solid var(--rc,var(--gold))}
-@media(max-width:350px){.m-item-grid{grid-template-columns:1fr}}
+/* Galaxy Constellations & God-Realm Boss Cards */
+.gal-hero{background:radial-gradient(circle at 20% 20%,rgba(124,104,238,.28),rgba(22,20,44,.94) 55%,#0b0a16 100%);border:1px solid rgba(170,188,255,.38);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;box-shadow:inset 0 1px 0 rgba(220,232,255,.16)}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 28%,rgba(54,68,128,.4),rgba(13,14,28,.96) 72%);border:1px solid rgba(150,175,255,.22);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:5px;transition:border-color .16s}
+.gal-card.lit{border-color:rgba(240,210,120,.65);background:radial-gradient(circle at 50% 28%,rgba(104,92,162,.36),rgba(16,15,32,.96) 72%)}
+.gal-card.max{border-color:#9de8ff;background:radial-gradient(circle at 50% 28%,rgba(66,132,168,.42),rgba(14,16,32,.96) 72%)}
+.gal-svg{width:100%;height:68px;border-radius:8px;background:rgba(6,7,16,.72);border:1px solid rgba(160,185,255,.12);display:block}
+.gb-btn{display:flex;align-items:center;gap:8px;justify-content:space-between}
+@media(max-width:350px){.m-item-grid,.gal-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="front">
@@ -357,6 +365,8 @@ body.front #soc-bar{display:none!important}
     <div id="soc-bar" aria-label="Chat and launch events">
       <button class="soc-btn" id="b-chat">💬 <span id="chat-lbl">G·1</span><i class="sdot" id="chat-dot"></i></button>
       <button class="soc-btn" id="b-ev" style="border-color:rgba(235,198,108,.65);color:#ffe38c">★ Events<i class="sdot gold" id="ev-dot"></i></button>
+      <button class="soc-btn" id="b-gboss" style="display:none;border-color:#98c8ff;color:#e0f0ff">✦ Sanctum Bosses</button>
+      <button class="soc-btn" id="b-gal" style="display:none;border-color:#c6a8ff;color:#efe5ff">★ Galaxy</button>
     </div>
     <div id="banner"></div>
     <button id="ibtn">OPEN</button>
@@ -504,6 +514,7 @@ body.front #soc-bar{display:none!important}
       <button class="tab" data-t="map">Map</button>
       <button class="tab" data-t="codex">Codex</button>
       <button class="tab" data-t="gods">Gods</button>
+      <button class="tab" data-t="galaxy">Galaxy</button>
       <button class="tab" data-t="pets">Pets</button>
       <button class="tab" data-t="mkt">Market</button>
       <button class="tab" data-t="shrine">Journey</button>
@@ -1135,7 +1146,46 @@ const RELICS={
   vale_censer:  {n:"Vale's Censer", d:'+5pp Crit · +12% Blessing gain'},
   mender_bell:  {n:"Mender's Bell", d:'-8% dmg taken · +10% Luck'},
   cel_heart:    {n:'Heart of Lyria',d:'0.01% Trophy · +15% Luck · +35% Blessing gain · ×0.85 drain'},
+  book_of_dead: {n:'Book of the Dead',d:'+18% Spell Power · +12pp Crit · summons Spectral Ink Bolts on cast'},
 };
+// 6 Specialized Large God-Realm Bosses (challenged inside the Realm of Gods!)
+const GOD_BOSSES=[
+  {id:'god_spider',   n:'Arachne, the Loom-Mother',       tag:'Giant Spider',      lv:8,  c:'#4a2c4f',elType:'briar',weak:'ember',res:'briar',sig:'g_web',      r:36,h:98,  dust:18,g:280,sh:6,sg:1, moves:'Venom Fan · Web Snare · Brood Leap', lore:'Eight-legged weaver of cracked fate-threads suspended beneath the marble rafters of the God Realm.'},
+  {id:'god_chimera',  n:'Nemea-Vire, the Serpent-Mane',   tag:'Lion · Snake Head', lv:14, c:'#8f4d24',elType:'ember',weak:'frost',res:'ember',sig:'g_chimera',  r:38,h:108, dust:24,g:420,sh:8,sg:1, moves:'Viper Fang · Solar Roar · Flame Rake', lore:'A colossal golden lion crowned with a living horned viper that strikes with molten venom.'},
+  {id:'god_hand',     n:'Veyra’s Gaze, the Astral Palm',  tag:'Eye-Palm Hand',     lv:20, c:'#3c285e',elType:'void', weak:'holy', res:'void', sig:'g_hand',     r:36,h:118, dust:30,g:580,sh:10,sg:2,moves:'Eye Beam · Spell Sigils · Void Grasp', lore:'A monumental floating sorcerer’s hand whose blinking golden palm-eye weaves forbidden void geometry.'},
+  {id:'god_book',     n:'Codex Mortis, Book of the Dead', tag:'Grimoire · Drops!', lv:26, c:'#5e1f2c',elType:'gloom',weak:'holy', res:'gloom',sig:'g_book',     r:34,h:112, dust:35,g:720,sh:12,sg:2,unlock:'book', moves:'Ink Volley · Soul Seals · Necro Nova', lore:'An ancient iron-bound grimoire that turns its own pages to resurrect echoes. Defeat it to claim it forever!'},
+  {id:'god_celestial',n:'Selene & Astrael, Moon & Stars', tag:'Unlocks Galaxy!',   lv:34, c:'#294a85',elType:'holy', weak:'void', res:'holy', sig:'g_celestial',r:40,h:126, dust:55,g:960,sh:15,sg:3,unlock:'galaxy',moves:'Lunar Crescent · Starfall · Eclipse Halo', lore:'Twin sovereign deities of night and constellations. Vanquish them to unseal the Galaxy Upgrade Tab!'},
+  {id:'god_jester',   n:'Harlekin, Bell-String Puppeteer',tag:'Jester Puppeteer',  lv:40, c:'#7a2248',elType:'volt', weak:'briar',res:'volt', sig:'g_jester',   r:35,h:120, dust:48,g:1150,sh:18,sg:3,moves:'Puppet Dance · String Snare · Laughing Orbs', lore:'A grinning porcelain jester pulling golden strings over miniature wooden effigies that leap and crackle.'},
+];
+// 18 Real Star Formations (12 Zodiac + 6 Major Northern Constellations) for the Galaxy Upgrade Tab!
+const GALAXY_STARS=[
+  // 12 Zodiac
+  {id:'aries',      n:'Aries',       grp:'Zodiac', sub:'The Ram',          c:'#ff9878',b:8, s:6, d:'+5% ATK / rk',              pts:[[18,44],[42,36],[64,30],[78,42]],                ed:[[0,1],[1,2],[2,3]]},
+  {id:'taurus',     n:'Taurus',      grp:'Zodiac', sub:'The Bull',         c:'#f2bd78',b:8, s:6, d:'+6% Max HP / rk',           pts:[[18,24],[42,34],[54,32],[44,44],[68,18],[82,48]],ed:[[0,1],[1,2],[2,4],[1,3],[3,5]]},
+  {id:'gemini',     n:'Gemini',      grp:'Zodiac', sub:'The Twins',        c:'#9ad8ff',b:9, s:6, d:'+5% Spell Power / rk',      pts:[[28,16],[72,18],[32,36],[66,38],[24,56],[74,56]],ed:[[0,1],[0,2],[2,4],[1,3],[3,5],[2,3]]},
+  {id:'cancer',     n:'Cancer',      grp:'Zodiac', sub:'The Crab',         c:'#7ce0c8',b:8, s:6, d:'+7% Defense / rk',          pts:[[50,14],[48,34],[26,54],[74,54],[46,48]],        ed:[[0,1],[1,4],[4,2],[4,3]]},
+  {id:'leo',        n:'Leo',         grp:'Zodiac', sub:'The Lion',         c:'#ffe07a',b:10,s:7, d:'+3pp Crit Rate / rk',       pts:[[70,18],[58,14],[50,24],[60,34],[36,38],[20,50]],ed:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2]]},
+  {id:'virgo',      n:'Virgo',       grp:'Zodiac', sub:'The Maiden',       c:'#b8f0a8',b:8, s:6, d:'+6% Heal Power / rk',       pts:[[22,22],[40,28],[52,20],[66,34],[54,48],[78,52]],ed:[[0,1],[1,2],[2,3],[1,4],[4,5]]},
+  {id:'libra',      n:'Libra',       grp:'Zodiac', sub:'The Scales',       c:'#d0b8ff',b:10,s:7, d:'-3.5% Dmg Taken / rk',      pts:[[50,14],[26,32],[74,32],[32,54],[68,54]],        ed:[[0,1],[0,2],[1,2],[1,3],[2,4]]},
+  {id:'scorpio',    n:'Scorpio',     grp:'Zodiac', sub:'The Scorpion',     c:'#ff7a8a',b:10,s:7, d:'+8pp Crit Damage / rk',     pts:[[78,18],[70,30],[64,42],[54,52],[40,56],[26,48],[22,36]],ed:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]},
+  {id:'sagittarius',n:'Sagittarius', grp:'Zodiac', sub:'The Archer',       c:'#ffc27a',b:9, s:6, d:'+4% Move & Cast Spd / rk',  pts:[[24,46],[46,48],[62,38],[56,20],[76,30],[42,26]],ed:[[0,1],[1,2],[2,3],[3,4],[4,2],[5,1]]},
+  {id:'capricorn',  n:'Capricorn',   grp:'Zodiac', sub:'The Sea-Goat',     c:'#8cd4e8',b:9, s:6, d:'+6% MP & Regen / rk',       pts:[[20,24],[46,32],[78,22],[66,46],[44,54]],        ed:[[0,1],[1,2],[2,3],[3,4],[4,0]]},
+  {id:'aquarius',   n:'Aquarius',    grp:'Zodiac', sub:'Water-Bearer',     c:'#79c8ff',b:9, s:6, d:'+8% Blessing Gain / rk',    pts:[[18,30],[36,22],[52,36],[68,26],[82,42],[44,52]],ed:[[0,1],[1,2],[2,3],[3,4],[2,5]]},
+  {id:'pisces',     n:'Pisces',      grp:'Zodiac', sub:'The Fishes',       c:'#a8e8ff',b:9, s:6, d:'+7% Luck & Rare RNG / rk',  pts:[[22,22],[32,38],[50,52],[68,38],[78,22]],        ed:[[0,1],[1,2],[2,3],[3,4]]},
+  // 6 Major Star Formations
+  {id:'orion',      n:'Orion',       grp:'Major',  sub:'The Hunter',       c:'#a6c8ff',b:12,s:8, d:'+6% Boss Damage / rk',      pts:[[32,12],[68,14],[42,34],[50,34],[58,34],[30,56],[70,54]],ed:[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,1],[5,6]]},
+  {id:'ursa_major', n:'Ursa Major',  grp:'Major',  sub:'Great Dipper',     c:'#d8e6ff',b:12,s:8, d:'+7% HP & +4% DEF / rk',     pts:[[14,24],[30,22],[44,30],[54,38],[56,54],[78,52],[80,34]],ed:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+  {id:'cassiopeia', n:'Cassiopeia',  grp:'Major',  sub:'The Queen (W)',    c:'#f5c8ff',b:11,s:7, d:'+8% Gold & Stardust / rk',  pts:[[14,22],[32,46],[50,28],[68,48],[86,20]],        ed:[[0,1],[1,2],[2,3],[3,4]]},
+  {id:'draco',      n:'Draco',       grp:'Major',  sub:'The Dragon',       c:'#ff9e7a',b:13,s:9, d:'+6% ATK & +5pp CritD / rk', pts:[[18,20],[30,12],[42,20],[36,34],[56,36],[72,26],[82,42],[64,56]],ed:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[6,7]]},
+  {id:'cygnus',     n:'Cygnus',      grp:'Major',  sub:'Northern Cross',   c:'#8cf0e0',b:11,s:7, d:'+5% Spd & -4% Blink CD / rk',pts:[[50,12],[50,32],[50,56],[20,30],[80,30]],       ed:[[0,1],[1,2],[3,1],[1,4]]},
+  {id:'lyra',       n:'Lyra',        grp:'Major',  sub:'The Harp',         c:'#ffe694',b:14,s:9, d:'+10% Bless Pwr & -4% Drain / rk',pts:[[46,16],[38,32],[62,32],[34,54],[58,54]],   ed:[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4]]},
+];
+function starSvg(st,lit){
+  const col=lit?st.c:'#6f7da3',glow=lit?'#fff7d6':'#9fb2de';
+  const lines=st.ed.map(([a,b])=>{const p=st.pts[a],q=st.pts[b];return`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${lit?1.8:1.1}" stroke-opacity="${lit?.85:.38}"/>`}).join('');
+  const dots=st.pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${lit?2.7:1.9}" fill="${glow}" fill-opacity="${lit?1:.62}"/>`).join('');
+  return`<svg class="gal-svg" viewBox="0 0 100 66" preserveAspectRatio="xMidYMid meet">${lines}${dots}</svg>`;
+}
 const GODS=[
   {id:'solis',n:'Solis',t:'Dawn',   h:'Sorin',  c:'#f0d78c',hx:-195,hz:-20, u:[{id:'s_g',n:'Sunward Guard',d:'-6% dmg/rk',m:3,b:2},{id:'s_h',n:"Mercy's Pulse",d:'+12% HP/rk',m:3,b:2},{id:'s_e',n:'Radiant Echo',d:'+12% Heal & Lyria/rk',m:3,b:3}],ch:[{id:'sol1',mf:1,t:'Ch.1 Broken Lantern'},{id:'sol2',mf:3,t:'Ch.2 Choir of Glass'},{id:'sol3',mf:6,t:'Ch.3 Unburned Crown'}]},
   {id:'vael', n:'Vael', t:'Eclipse',h:'Brekkan',c:'#df5c66',hx:195, hz:-20, u:[{id:'v_a',n:'Blood Edge',d:'+8% Atk/rk',m:3,b:2},{id:'v_c',n:'Cruel Aim',d:'+5pp Crit/rk',m:3,b:2},{id:'v_x',n:'Abyssal Hunger',d:'+15% Boss/Exec/rk',m:3,b:3}],ch:[{id:'vae1',mf:1,t:'Ch.1 Hungry Blade'},{id:'vae2',mf:4,t:'Ch.2 Tithe of Bone'},{id:'vae3',mf:7,t:'Ch.3 Sovereign Oath'}]},
@@ -1463,6 +1513,7 @@ function defSave(){return{
   party:['rowan'],recruited:['rowan'],storyActs:[],
   sideDone:[],sideActive:'',chapDone:[],godClaim:[],seenCodex:[],
   spireBest:0,spireOn:0,spireR:0,spireBless:[],
+  grimoire:0,galaxyU:0,stardust:0,godBossDone:[],godBossTier:{},godDiff:'norm',godBossActive:'',stars:{},
   qs:[],qDone:[],lastStrFl:0,
   pf:{fps:60,dpr:1.5,sfx:1,bgm:1,trk:0,bmode:'auto',mp3v:2,vol:0.75,hap:1,zoom:'norm'},
   ac:{name:'Keeper',code:fc(),gc:'',ws:'',rm:'LYRIA1',ally:'off',gu:null},
@@ -1523,6 +1574,14 @@ function normSave(d){
     seenCodex:Array.isArray(d.seenCodex)?d.seenCodex:[],
     spireBest:Math.max(0,Math.min(999,(d.spireBest|0)||0)),
     spireOn:0,spireR:0,spireBless:[],
+    grimoire:d.grimoire?1:0,
+    galaxyU:d.galaxyU?1:0,
+    stardust:typeof d.stardust==='number'&&isFinite(d.stardust)?Math.max(0,Math.min(99999,Math.round(d.stardust))):0,
+    godBossDone:Array.isArray(d.godBossDone)?d.godBossDone.filter(id=>GOD_BOSSES.some(g=>g.id===id)):[],
+    godBossTier:(()=>{const o={};if(d.godBossTier&&typeof d.godBossTier==='object')for(const g of GOD_BOSSES){const v=d.godBossTier[g.id]|0;if(v>0)o[g.id]=Math.max(0,Math.min(3,v))}else if(Array.isArray(d.godBossDone))for(const id of d.godBossDone)o[id]=1;return o})(),
+    godDiff:(d.godDiff==='hard'||d.godDiff==='egr')?d.godDiff:'norm',
+    godBossActive:'',
+    stars:(()=>{const o={};if(d.stars&&typeof d.stars==='object')for(const st of GALAXY_STARS){const v=d.stars[st.id]|0;if(v>0)o[st.id]=Math.max(0,Math.min(5,v))}return o})(),
     qs:Array.isArray(d.qs)?d.qs:[],
     qDone:Array.isArray(d.qDone)?d.qDone:[],
     lastStrFl:typeof d.lastStrFl==='number'?d.lastStrFl:0,
@@ -1836,28 +1895,45 @@ function stats(){
   for(const id of S.gods.rel)mr[id]=1;
   const gu=S.gods.u,pid=S.pets.ac,plv=pid?(S.pets.lv[pid]||1):1,po=pid?(PETS.find(x=>x.id===pid)||null):null;
   const lv=Math.max(1,S.lv||1),ms=S.mst||{vit:0,mgt:0,arc:0,frt:0};
+  const gs=S.stars||{},stRk=id=>gs[id]||0;
+  const gAtk=(1+stRk('aries')*.05+stRk('draco')*.06);
+  const gHp=(1+stRk('taurus')*.06+stRk('ursa_major')*.07);
+  const gMp=(1+stRk('capricorn')*.06);
+  const gDef=(1+stRk('cancer')*.07+stRk('ursa_major')*.04);
+  const gSpd=(1+stRk('sagittarius')*.04+stRk('cygnus')*.05);
+  const gSk=(1+stRk('gemini')*.05+(mr.book_of_dead?.18:0));
+  const gCrit=stRk('leo')*.03+(mr.book_of_dead?.12:0);
+  const gCritM=stRk('scorpio')*.08+stRk('draco')*.05;
+  const gHeal=1+stRk('virgo')*.06;
+  const gDr=Math.pow(.965,stRk('libra'));
+  const gLy=1+stRk('aquarius')*.08+stRk('lyra')*.10;
+  const gLuck=stRk('pisces')*.07;
+  const gPDr=Math.pow(.96,stRk('lyra'));
+  const gBlCd=Math.pow(.96,stRk('cygnus'));
+  const gBossM=1+stRk('orion')*.06;
+  const gDustM=1+stRk('cassiopeia')*.08;
   const sbAtk=1+hasSpireB('sb_atk')*.22,sbHp=1+hasSpireB('sb_hp')*.25,sbCrit=hasSpireB('sb_crit')*.12,sbCritM=hasSpireB('sb_crit')*.30,sbSpd=1+hasSpireB('sb_spd')*.18,sbDr=Math.pow(.84,hasSpireB('sb_dr')),sbSiph=hasSpireB('sb_siph')*.05,sbElem=1+hasSpireB('sb_elem')*.30;
   const wRar=S.wr[w.id]||0,aRar=S.ar[a.id]||0;
   // Grounded rarity/temper curve so geared heroes feel awesome WITHOUT trivializing combat!
   const wm=(1+S.wl*.075)*(1+(RAR[wRar].m-1)*0.62),am=(1+S.alvl*.075)*(1+(RAR[aRar].m-1)*0.62),sm=1+(gu.l_s||0)*.07;
   const lvAtk=1+(lv-1)*.048,lvHp=1+(lv-1)*.058,lvMp=1+(lv-1)*.032;
-  const atk=(cl.atk+w.atk*.68)*lvAtk*wm*(1+(gu.v_a||0)*.06)*(1+(ms.mgt||0)*.05)*(m2.ember?1.08:1)*(1+rAtk*.85)*sAtkM*(pid==='hound'?1.08+(plv-1)*.025:1)*(mr.orrin_mark?1.08:1)*sbAtk;
-  const maxHp=(cl.hp+a.hp*am*.92)*lvHp*(1+S.meta.uh*.08)*(1+(gu.s_h||0)*.10)*(1+(ms.vit||0)*.06)*(m2.crimson?1.12:1)*(1+rHp*.9)*sHpM*(pid==='stag'?1.10+(plv-1)*.03:1)*(mr.gideon_oath?1.08:1)*sbHp;
-  const maxMp=(cl.mp+a.mp*am)*lvMp*(1+(ms.arc||0)*.08)*(mr.glass_hymn?1.14:1)*(mr.glass_braid?1.09:1)*(m2.frost?1.22:1)*(1+rMp);
-  const mpR=cl.mpR*(m2.frost?1.14:1)*(mr.glass_hymn?1.14:1)*(pid==='owl'?1.14+(plv-1)*.035:1)*(w.mpM||1);
-  const crit=Math.min(.85,.09+(m2.gloom?.10:0)+sCrit*.85+rCrit+(gu.v_c||0)*.04+(ms.mgt||0)*.02+(mr.red_fang?.04:0)+(mr.vale_censer?.04:0)+(w.critB||0)+sbCrit);
-  const critM=1.48+sCritM*.85+(mr.rift_vein?.16:0)+(w.critMB||0)+sbCritM;
-  const dr=Math.max(.38,Math.pow(.94,gu.s_g||0)*(m2.iron?.90:1)*sDr*(mr.mender_bell?.92:1)*sbDr);
-  const healM=(m2.briar?1.18:1)*(1+rHeal)*sHeal*(1+(ms.vit||0)*.03)*(mr.lantern_shard?1.10:1)*(mr.gideon_oath?1.10:1)*(1+(gu.s_e||0)*.10);
-  const lyM=(1+S.meta.uy*.14)*(m2.lyria?1.22:1)*(1+rLy)*sLy*(mr.dual_chime?1.16:1)*(mr.vale_censer?1.10:1)*(mr.cel_heart?1.30:1)*(1+(gu.s_e||0)*.10)*(pid==='moth'?1.20+(plv-1)*.04:1)*(w.lyB||1);
-  const luck=1+S.meta.ul*.11+(m2.gloom?.14:0)+(S.al>=30?.08:0)+(gu.l_l||0)*.10+(gu.n_f||0)*.08+(ms.frt||0)*.06+(mr.silver_bobbin?.11:0)+(mr.mender_bell?.09:0)+(mr.cel_heart?.14:0)+(w.luckB||0)+(pid==='crow'?.16+(plv-1)*.04:0);
-  const pDrain=Math.max(.5,(d4==='lyria'?.8:1)*(mr.weavers_knot?.88:1)*(mr.cel_heart?.85:1)*Math.pow(.9,gu.l_m||0));
+  const atk=(cl.atk+w.atk*.68)*lvAtk*wm*(1+(gu.v_a||0)*.06)*(1+(ms.mgt||0)*.05)*(m2.ember?1.08:1)*(1+rAtk*.85)*sAtkM*(pid==='hound'?1.08+(plv-1)*.025:1)*(mr.orrin_mark?1.08:1)*sbAtk*gAtk;
+  const maxHp=(cl.hp+a.hp*am*.92)*lvHp*(1+S.meta.uh*.08)*(1+(gu.s_h||0)*.10)*(1+(ms.vit||0)*.06)*(m2.crimson?1.12:1)*(1+rHp*.9)*sHpM*(pid==='stag'?1.10+(plv-1)*.03:1)*(mr.gideon_oath?1.08:1)*sbHp*gHp;
+  const maxMp=(cl.mp+a.mp*am)*lvMp*(1+(ms.arc||0)*.08)*(mr.glass_hymn?1.14:1)*(mr.glass_braid?1.09:1)*(m2.frost?1.22:1)*(1+rMp)*gMp;
+  const mpR=cl.mpR*(m2.frost?1.14:1)*(mr.glass_hymn?1.14:1)*(pid==='owl'?1.14+(plv-1)*.035:1)*(w.mpM||1)*gMp;
+  const crit=Math.min(.88,.09+(m2.gloom?.10:0)+sCrit*.85+rCrit+(gu.v_c||0)*.04+(ms.mgt||0)*.02+(mr.red_fang?.04:0)+(mr.vale_censer?.04:0)+(w.critB||0)+sbCrit+gCrit);
+  const critM=1.48+sCritM*.85+(mr.rift_vein?.16:0)+(w.critMB||0)+sbCritM+gCritM;
+  const dr=Math.max(.34,Math.pow(.94,gu.s_g||0)*(m2.iron?.90:1)*sDr*(mr.mender_bell?.92:1)*sbDr*gDr);
+  const healM=(m2.briar?1.18:1)*(1+rHeal)*sHeal*(1+(ms.vit||0)*.03)*(mr.lantern_shard?1.10:1)*(mr.gideon_oath?1.10:1)*(1+(gu.s_e||0)*.10)*gHeal;
+  const lyM=(1+S.meta.uy*.14)*(m2.lyria?1.22:1)*(1+rLy)*sLy*(mr.dual_chime?1.16:1)*(mr.vale_censer?1.10:1)*(mr.cel_heart?1.30:1)*(1+(gu.s_e||0)*.10)*(pid==='moth'?1.20+(plv-1)*.04:1)*(w.lyB||1)*gLy;
+  const luck=1+S.meta.ul*.11+(m2.gloom?.14:0)+(S.al>=30?.08:0)+(gu.l_l||0)*.10+(gu.n_f||0)*.08+(ms.frt||0)*.06+(mr.silver_bobbin?.11:0)+(mr.mender_bell?.09:0)+(mr.cel_heart?.14:0)+(w.luckB||0)+(pid==='crow'?.16+(plv-1)*.04:0)+gLuck;
+  const pDrain=Math.max(.46,(d4==='lyria'?.8:1)*(mr.weavers_knot?.88:1)*(mr.cel_heart?.85:1)*Math.pow(.9,gu.l_m||0)*gPDr);
   const setChip=d4?`${RUNES[d4].n} 4${a2.find(x=>x!==d4)?' · '+RUNES[a2.find(x=>x!==d4)].n+' 2':''}`:a2.length?a2.map(x=>RUNES[x].n+' 2').join(' · '):'No Set';
   _sCache={cl,pl,w,a,wRar,aRar,cnt,m2,d4,a2,syn,syns,synMap,mr,gu,pid,plv,po,setChip,col:syn?syn.c:d4?RUNES[d4].c:cl.col,
-    atk:Math.round(atk),maxHp:Math.round(maxHp),def:Math.round((a.def*am+(lv-1)*1.4)*(1+rDef)*(1+(gu.o_d||0)*.12)),dr,maxMp:Math.round(maxMp),mpR,
-    crit,critM,spd:172*(m2.volt?1.10:1)*(1+rSpd)*sSpd*sm*(mr.glass_braid?1.08:1)*sbSpd,blCd:1.15*(m2.volt?.86:1)*Math.pow(.84,hasSpireB('sb_spd')),healM,lyM,luck,pDrain,
-    wSpdM:w.spdM||1,wStM:w.stM||1,wPrc:w.prc||0,wSkM:(w.skM||1)*(1+(gu.o_w||0)*.06)*(1+(ms.arc||0)*.06),
-    sbSiph,sbElem,wEl:w.el||null,cdM:Math.pow(.82,hasSpireB('sb_spd')),
+    atk:Math.round(atk),maxHp:Math.round(maxHp),def:Math.round((a.def*am+(lv-1)*1.4)*(1+rDef)*(1+(gu.o_d||0)*.12)*gDef),dr,maxMp:Math.round(maxMp),mpR,
+    crit,critM,spd:172*(m2.volt?1.10:1)*(1+rSpd)*sSpd*sm*(mr.glass_braid?1.08:1)*sbSpd*gSpd,blCd:1.15*(m2.volt?.86:1)*Math.pow(.84,hasSpireB('sb_spd'))*gBlCd,healM,lyM,luck,pDrain,
+    wSpdM:w.spdM||1,wStM:w.stM||1,wPrc:w.prc||0,wSkM:(w.skM||1)*(1+(gu.o_w||0)*.06)*(1+(ms.arc||0)*.06)*gSk,
+    sbSiph,sbElem,wEl:w.el||null,cdM:Math.pow(.82,hasSpireB('sb_spd')),bossM:gBossM,dustM:gDustM,
     maxFl:2+S.meta.uf+(S.st.mkt>=3?1:0),pwr:atk*(1+crit*(critM-1))*(1+maxHp/360)/Math.max(.5,dr)};
   _sDirty=false;return _sCache;
 }
@@ -3344,6 +3420,17 @@ function drawHero3D(x,y,z,yaw,cfg,wp,castP,isPrime,hurt,scale=1,label=''){
     else if(wepZ>capeZ)drawWepFront();
   }
 
+  if(cfg.grim){
+    const gx=Math.cos(frameNow*1.7+1.1)*24*sc,gy=-58*sc+Math.sin(frameNow*2.9)*4.2*sc;
+    ctx.save();ctx.translate(gx,gy);ctx.rotate(Math.sin(frameNow*2.3)*.16);
+    ctx.globalAlpha=.42;ctx.drawImage(glC,-13*sc,-13*sc,26*sc,26*sc);ctx.globalAlpha=1;
+    ctx.fillStyle='#591828';ctx.strokeStyle='#ffd466';ctx.lineWidth=.9*sc;
+    ctx.fillRect(-6.5*sc,-5*sc,13*sc,10*sc);ctx.strokeRect(-6.5*sc,-5*sc,13*sc,10*sc);
+    ctx.fillStyle='#f4ead0';ctx.fillRect(-5.2*sc,-3.8*sc,4.6*sc,7.6*sc);ctx.fillRect(.6*sc,-3.8*sc,4.6*sc,7.6*sc);
+    ctx.fillStyle='#a66fff';ctx.fillRect(-1*sc,-5.2*sc,2*sc,10.4*sc);
+    ctx.fillStyle='#e5c8ff';ctx.fillRect(-4.2*sc,-1.8*sc,2.6*sc,.8*sc);ctx.fillRect(1.6*sc,.2*sc,2.6*sc,.8*sc);
+    ctx.restore();
+  }
   if(label){
     ctx.textAlign='center';ctx.font=gf(10);
     ctx.fillStyle='#0d0908';ctx.fillText(label,1,-93*sc);
@@ -3389,7 +3476,8 @@ function upMap(){
   const mkt=S.st.mkt<5&&S.g>=mc.g&&S.sh>=mc.s;
   const shrine=SIGIL_UP.some(u=>(S.meta[u.id]||0)<u.m&&S.sg>=u.b+(S.meta[u.id]||0));
   const events=typeof evClaimableCount==='function'?evClaimableCount()>0:false;
-  return {forge,runes,gods,godCh,pets,mkt,shrine,events,any:forge||runes||gods||godCh||shrine||events};
+  const galaxy=!!(S.galaxyU&&GALAXY_STARS.some(st=>{const rk=(S.stars&&S.stars[st.id])||0;return rk<5&&(S.stardust||0)>=st.b+rk*st.s}));
+  return {forge,runes,gods,godCh,pets,mkt,shrine,events,galaxy,any:forge||runes||gods||godCh||shrine||events||galaxy};
 }
 const canUp=()=>upMap().any;
 function syncTabDots(){
@@ -3724,14 +3812,15 @@ function openFl100Dlg(){
 }
 function startFl(fl){
   document.body.classList.remove('in-hub');
-  if(!S.spireOn&&!S.sideActive&&peers.size>0){
+  if(!S.spireOn&&!S.sideActive&&!S.godBossActive&&peers.size>0){
     const cap=coopFloorCap();
     if((fl|0)>cap){fl=cap;tst(`Co-Op Sync: Playing FL ${cap} (lowest friend's unlock)`)}
   }
-  const sideObj=S.sideActive?SIDE_AREAS.find(a=>a.id===S.sideActive):null;
-  S.fl=sideObj?sideObj.lv:Math.max(1,fl|0);
-  if(!S.spireOn&&!sideObj&&S.fl>S.mf){S.mf=S.fl;if(typeof evCheckReady==='function')evCheckReady()}
-  if(!S.spireOn&&!sideObj&&S.fl>100&&S.fl>S.bestEnd){S.bestEnd=S.fl;if(S.fl%100===0){S.sg+=5;tst(`ABYSS CENTURY · FL ${S.fl}! +5✦`)}}
+  const gbObj=S.godBossActive?GOD_BOSSES.find(x=>x.id===S.godBossActive):null;
+  const sideObj=!gbObj&&S.sideActive?SIDE_AREAS.find(a=>a.id===S.sideActive):null;
+  S.fl=gbObj?gbObj.lv:sideObj?sideObj.lv:Math.max(1,fl|0);
+  if(!S.spireOn&&!sideObj&&!gbObj&&S.fl>S.mf){S.mf=S.fl;if(typeof evCheckReady==='function')evCheckReady()}
+  if(!S.spireOn&&!sideObj&&!gbObj&&S.fl>100&&S.fl>S.bestEnd){S.bestEnd=S.fl;if(S.fl%100===0){S.sg+=5;tst(`ABYSS CENTURY · FL ${S.fl}! +5✦`)}}
   const st=stats(),df=diffObj();P.x=0;P.z=112;P.yaw=Math.PI;P.hp=st.maxHp;P.mp=st.maxMp;P.fl=st.maxFl;
   if(typeof PARTY_AI!=='undefined'){
     const actIds=activeHumanComps();
@@ -3740,19 +3829,20 @@ function startFl(fl){
       if(sl>=0){a.x=sl===0?-58:sl===1?58:0;a.z=sl===2?148:132;a.yaw=Math.PI;a.cd=.8+sl*.2}
     }
   }
-  P.prOn=0;P.inv=0;P.hf=0;P.slw=0;wave=1;maxW=S.spireOn?1:2;cleared=0;enemies=[];props=[];
+  P.prOn=0;P.inv=0;P.hf=0;P.slw=0;wave=1;maxW=(S.spireOn||gbObj)?1:2;cleared=0;enemies=[];props=[];
   hs=0;wDel=0;shake=0;stairsCool=0;doorOpen=0;
   const ib=$('ibtn');if(ib){ib._p=null;ib.classList.remove('show')}
   for(const x of P_PRJ)x.a=0;for(const x of P_PIL)x.a=0;for(const x of P_HAZ)x.a=0;for(const x of P_SLH)x.a=0;for(const x of P_DROP)x.a=0;
-  genScenery(sideObj?(sideObj.biome+1):S.fl);bgKey='';bakeBg();spawnWave();
-  if(!S.spireOn&&!sideObj&&S.fl%5===0)progQ('camp',1);
+  genScenery(gbObj?8:sideObj?(sideObj.biome+1):S.fl);bgKey='';bakeBg();spawnWave();
+  if(!S.spireOn&&!sideObj&&!gbObj&&S.fl%5===0)progQ('camp',1);
   const rg=getRing(S.fl);
-  if(S.spireOn)ban(`SPIRES OF HELL · ROUND ${S.spireR}${S.spireR%10===0?' (BOSS MILESTONE)':''}`,2.6);
+  if(gbObj)ban(`GOD REALM · ${gbObj.n.toUpperCase()}`,2.8);
+  else if(S.spireOn)ban(`SPIRES OF HELL · ROUND ${S.spireR}${S.spireR%10===0?' (BOSS MILESTONE)':''}`,2.6);
   else if(sideObj)ban(`SIDE REALM · ${sideObj.n.toUpperCase()}`,2.6);
   else ban(S.fl>100?`ENDLESS FL ${S.fl} · ${rg.bell.toUpperCase()}`:`FLOOR ${S.fl}${df.id!=='norm'?' · '+df.n.toUpperCase():''} · ${BIOMES[(S.fl-1)%BIOMES.length].n}`,2.3);
   syncHUD();setStageBgm();save();
   // Campaign Chapter progression milestones (2-Hour 5-Act / 20-Chapter Story!)
-  if(!S.spireOn&&!sideObj){
+  if(!S.spireOn&&!sideObj&&!gbObj){
     if(!Array.isArray(S.chapDone))S.chapDone=[];
     const nxtCh=CAMPAIGN_CHAPS.find(c=>!S.chapDone.includes(c.mf)&&S.mf>=c.mf);
     if(nxtCh){
@@ -3764,13 +3854,13 @@ function startFl(fl){
       else tst(`${nxtCh.t} · +${nxtCh.rw.g}● +${nxtCh.rw.xp} XP`);
     }
   }
-  const artMs=!S.spireOn&&!sideObj?{1:'bell_fall',3:'boss_gate'}[S.fl]:null;
+  const artMs=!S.spireOn&&!sideObj&&!gbObj?{1:'bell_fall',3:'boss_gate'}[S.fl]:null;
   if(artMs&&!S.flgs['ma_'+artMs]){
     S.flgs['ma_'+artMs]=1;save();
     const sc=STORY_SCENES.find(x=>x.id===artMs);
     if(sc){if(typeof render==='function')render();openStoryScene(sc,null);return}
   }
-  const ms={5:'ring2',8:'ring3',10:'ring4',15:'ring6',20:'finale',25:'ring8',50:'ring9',75:'ring10',101:'endless_awak'}[S.fl];
+  const ms=!gbObj?{5:'ring2',8:'ring3',10:'ring4',15:'ring6',20:'finale',25:'ring8',50:'ring9',75:'ring10',101:'endless_awak'}[S.fl]:null;
   if(ms&&!S.flgs['m_'+ms]){
     S.flgs['m_'+ms]=1;save();
     const scMap={ring2:'glass_choir',ring3:'brass_toll',ring4:'ring_ascent',finale:'sovereign',endless_awak:'abyss_crown'};
@@ -3796,6 +3886,18 @@ function spawnEnemyUnit(t,hpSc,atkSc,x,z,ePool,el=0){
 }
 function spawnWave(){
   const st=stats(),df=diffObj(),isEnd=!S.spireOn&&S.fl>100;
+  const gbObj=S.godBossActive?GOD_BOSSES.find(x=>x.id===S.godBossActive):null;
+  if(gbObj){
+    const gdK=S.godDiff||'norm',gDM=gdK==='egr'?{t:'EGREGIOUS',hp:2.65,atk:1.68,spd:1.28,cd:.80,g:2.5,d:3.0}:gdK==='hard'?{t:'HARD',hp:1.65,atk:1.32,spd:1.14,cd:.90,g:1.6,d:1.8}:{t:'NORMAL',hp:1,atk:1,spd:1,cd:1,g:1,d:1};
+    const gl=Math.max(gbObj.lv,Math.round((S.lv||1)*.84)),pw=Math.max(1,st.pwr/26);
+    const lHp=1+(gl-1)*0.155+Math.pow(Math.max(0,gl-1),1.32)*0.025;
+    const lAtk=1+(gl-1)*0.095+Math.pow(Math.max(0,gl-1),1.20)*0.013;
+    const mh=Math.round(520*lHp*Math.pow(pw,.30)*gDM.hp);
+    const atk=Math.round(21*lAtk*Math.pow(pw,.20)*gDM.atk);
+    const bn=gbObj.n+(gdK!=='norm'?` [${gDM.t}]`:'');
+    enemies.push({id:'boss',bId:gbObj.id,gb:1,gDiff:gdK,sig:gbObj.sig,n:bn,boss:1,el:0,role:'boss',elType:gbObj.elType,weak:gbObj.weak,res:gbObj.res,lore:gbObj.lore,moves:gbObj.moves,x:0,z:-92,yaw:0,hp:mh,mh,atk,def:20+gl*2.5+(gdK==='egr'?14:gdK==='hard'?6:0),spd:Math.min(138,(56+gl*.9)*gDM.spd),rng:104,cd:Math.max(.92,1.52*gDM.cd),at:.95,wu:0,wuM:.72,sp:'',sc:2.2,ph:1,bc:0,sum:0,st:0,ms:Math.round(150*(gdK==='egr'?1.35:gdK==='hard'?1.18:1)),sgd:0,r:gbObj.r,h:gbObj.h,c:gbObj.c,ru:[gbObj.elType,'iron'],bl:0,bd:0,bt:0,fr:0,fz:0,ch:0,ab:0,fl:0,hst:0,shd:0,stf:1,ac:0,wp:0,g:Math.round(gbObj.g*gDM.g*gMult()),xp:Math.round((200+gl*30)*gDM.d)});
+    return;
+  }
   const effFl=S.spireOn?(50+S.spireR*2):S.fl;
   _wSeed=peers.size>0?((effFl*7919+wave*104729+(rm?rm.charCodeAt(0)*313:0))>>>0):0;
   const sideObj=S.sideActive?SIDE_AREAS.find(a=>a.id===S.sideActive):null;
@@ -3857,7 +3959,7 @@ function openSpireBlessing(){
   const r=S.spireR||1,isM=r%10===0;
   if(isM){
     const ultra=rollUltraDrop('sovereign',P.x,P.z);
-    const rwG=Math.round((420+r*65)*gMult());S.g+=rwG;S.sh+=6;S.sg+=2;
+    const rwG=Math.round((420+r*65)*gMult());S.g+=rwG;S.sh+=6;S.sg+=2;S.stardust=(S.stardust||0)+5;
     const rn=rRune(Math.min(4,2+Math.floor(r/20)));
     if(ultra)tst(`SPIRE R${r} MILESTONE · ${ultra.n}!`);
     else tst(`SPIRE R${r} MILESTONE! +${rwG}● +6◆ +2✦ +${RAR[rn.r].rt} Rune`);
@@ -3883,9 +3985,101 @@ function openSpireBlessing(){
   w.appendChild(ex);
   $('dlg-ov').classList.add('open');sfx.spire();
 }
+function startGodBoss(id){
+  const gb=GOD_BOSSES.find(x=>x.id===id);if(!gb)return;
+  ['camp-ov','base-ov','edit-ov','loot-ov','mp-ov','cfg-ov','dlg-ov','scene-ov','chat-ov','ev-ov'].forEach(k=>$(k)?.classList.remove('open'));
+  S.spireOn=0;S.sideActive='';S.godBossActive=id;
+  document.body.classList.remove('in-hub');mode='play';sfx.spire();resize();startFl(gb.lv);runLoop();
+}
+function openGodBosses(){
+  mode='paused';pause();clearInputs();
+  if(!S.godBossTier)S.godBossTier={};
+  const gd=S.godDiff||'norm',tierReq=gd==='egr'?2:gd==='hard'?1:0;
+  const gDM=gd==='egr'?{lbl:'EGREGIOUS',d:3.0,g:2.5}:gd==='hard'?{lbl:'HARD',d:1.8,g:1.6}:{lbl:'NORMAL',d:1,g:1};
+  const totClears=GOD_BOSSES.filter(g=>(S.godBossTier[g.id]||0)>=tierReq+1).length;
+  $('dr').textContent=`REALM OF GODS · ${gDM.lbl} (${totClears}/${GOD_BOSSES.length})`;
+  $('ds').textContent='Specialized God-Realm Bosses';
+  $('dt').textContent=`Stardust: ${fmtN(S.stardust||0)}✦⋆  ·  Clear Normal → unlocks Hard · Clear Hard → unlocks Egregious (3× Stardust & bonus Celestial chance!).`;
+  const w=$('dc');w.innerHTML='';
+  const bar=document.createElement('div');bar.className='m-seg';bar.style.marginBottom='4px';
+  [['norm','Normal'],['hard','Hard'],['egr','Egregious']].forEach(([k,lbl])=>{
+    const bt=document.createElement('button');bt.textContent=lbl;if(gd===k)bt.className='on';
+    bt.onclick=()=>{S.godDiff=k;save();openGodBosses()};
+    bar.appendChild(bt);
+  });
+  w.appendChild(bar);
+  GOD_BOSSES.forEach(gb=>{
+    const tr=S.godBossTier[gb.id]||0,unlocked=tr>=tierReq,clearedThis=tr>=tierReq+1,el=ELEMS[gb.elType]||ELEMS.phys;
+    const spBadge=gb.unlock==='book'?(S.grimoire?'Book Owned':'Drops Book of the Dead!'):gb.unlock==='galaxy'?(S.galaxyU?'Galaxy Unlocked':'Unlocks Galaxy Tab!'):'';
+    const tierTags=`<span class="tag ${tr>=1?'r1':'r0'}" style="font-size:8px;padding:1px 4px">N${tr>=1?'✓':''}</span><span class="tag ${tr>=2?'r3':'r0'}" style="font-size:8px;padding:1px 4px">H${tr>=2?'✓':''}</span><span class="tag ${tr>=3?'r4':'r0'}" style="font-size:8px;padding:1px 4px">E${tr>=3?'✓':''}</span>`;
+    const dustEst=Math.round((clearedThis?gb.dust*.4:gb.dust)*gDM.d);
+    const b=document.createElement('button');b.className='dc '+(unlocked&&!clearedThis?'good':'');b.style.borderColor=unlocked?el.c:'var(--ln2)';
+    if(!unlocked)b.disabled=true;
+    b.innerHTML=`<div class="gb-btn"><strong style="color:${unlocked?el.c:'var(--mut)'}">${gb.n}</strong><div class="row" style="gap:3px;flex-wrap:nowrap">${tierTags}</div></div>
+      <div class="mut" style="font-size:10px">${unlocked?`${gb.tag} · Weak: <strong style="color:${ELEMS[gb.weak]?.c||'#fff'}">${gb.weak.toUpperCase()}</strong> · +${dustEst} Stardust${gd==='egr'?' · +1✦':''}${spBadge?` · <strong style="color:#ffe38c">${spBadge}</strong>`:''}`:`Locked — defeat ${gb.n.split(',')[0]} on ${gd==='egr'?'Hard':'Normal'} first`}</div>
+      <div class="mut" style="font-size:9px;margin-top:2px">${gb.moves}</div>`;
+    if(unlocked)b.onclick=()=>startGodBoss(gb.id);
+    w.appendChild(b);
+  });
+  const back=document.createElement('button');back.className='dc';
+  back.innerHTML=`<strong>← Back to God Realm</strong><span class="mut">Return to the celestial sanctuary</span>`;
+  back.onclick=()=>{$('dlg-ov').classList.remove('open');enterGodRealm()};
+  w.appendChild(back);
+  $('dlg-ov').classList.add('open');
+}
+function openGodBossVictory(gb){
+  mode='paused';pause();clearInputs();
+  if(!Array.isArray(S.godBossDone))S.godBossDone=[];
+  if(!S.godBossTier)S.godBossTier={};
+  const gd=S.godDiff||'norm',tierNum=gd==='egr'?3:gd==='hard'?2:1;
+  const prevTier=S.godBossTier[gb.id]||0,firstTier=tierNum>prevTier;
+  if(!S.godBossDone.includes(gb.id))S.godBossDone.push(gb.id);
+  if(firstTier)S.godBossTier[gb.id]=tierNum;
+  const dM=gd==='egr'?{lbl:'EGREGIOUS',d:3.0,g:2.5,sh:5,sg:1}:gd==='hard'?{lbl:'HARD',d:1.8,g:1.6,sh:2,sg:0}:{lbl:'NORMAL',d:1,g:1,sh:0,sg:0};
+  const st=stats(),dust=Math.round((firstTier?gb.dust:gb.dust*.4)*dM.d*(st.dustM||1));
+  const rwG=Math.round((firstTier?gb.g:gb.g*.5)*dM.g*gMult()),rwSh=(firstTier?gb.sh:Math.max(2,Math.round(gb.sh*.4)))+dM.sh,rwSg=(firstTier?gb.sg:0)+dM.sg;
+  S.stardust=(S.stardust||0)+dust;S.g+=rwG;S.sh+=rwSh;S.sg+=rwSg;grantXP(Math.round((240+gb.lv*32)*dM.d));
+  const perks=[];
+  if(firstTier&&tierNum===1)perks.push(`UNLOCKED: Hard Mode for ${gb.n.split(',')[0]}!`);
+  if(firstTier&&tierNum===2)perks.push(`UNLOCKED: Egregious Mode for ${gb.n.split(',')[0]}!`);
+  if(gb.unlock==='book'&&!S.grimoire){
+    S.grimoire=1;
+    if(!S.gods.rel.includes('book_of_dead'))S.gods.rel.push('book_of_dead');
+    perks.push('ACQUIRED: Book of the Dead (+18% Spell Power, +12pp Crit, Spectral Ink Bolts on cast!)');
+  }
+  if(gb.unlock==='galaxy'&&!S.galaxyU){
+    S.galaxyU=1;
+    perks.push('UNLOCKED: Galaxy Upgrade Tab (18 Real Star Constellations in Base!)');
+  }
+  if(gd==='egr'){const u=rollUltraDrop('sovereign',P.x,P.z);if(u)perks.push(`CELESTIAL DROP: ${u.n}!`)}
+  _sDirty=true;save();syncHUD();sfx.spire();
+  $('dr').textContent=firstTier?`SANCTUM BOSS VANQUISHED · ${dM.lbl}`:`REMATCH CLEARED · ${dM.lbl}`;
+  $('ds').textContent=gb.n;
+  $('dt').textContent=`+${dust} Stardust · +${rwG}● · +${rwSh}◆${rwSg?` · +${rwSg}✦`:''}${perks.length?'  |  '+perks.join('  |  '):''}`;
+  const w=$('dc');w.innerHTML='';
+  if(gb.unlock==='galaxy'||S.galaxyU){
+    const bg=document.createElement('button');bg.className='dc good';bg.style.borderColor='#b594ff';
+    bg.innerHTML=`<strong style="color:#efe5ff">★ Open Galaxy Constellations</strong><span class="mut">Spend ${fmtN(S.stardust)} Stardust on 18 star formations</span>`;
+    bg.onclick=()=>{$('dlg-ov').classList.remove('open');enterGodRealm();openBase('galaxy')};
+    w.appendChild(bg);
+  }
+  const rem=document.createElement('button');rem.className='dc';
+  rem.innerHTML=`<strong>Sanctum Trials (Normal / Hard / Egregious)</strong><span class="mut">Return to the God-Realm Boss menu</span>`;
+  rem.onclick=()=>openGodBosses();
+  const ret=document.createElement('button');ret.className='dc';
+  ret.innerHTML=`<strong>Return to God Realm</strong><span class="mut">Back to the sanctuary marble</span>`;
+  ret.onclick=()=>{$('dlg-ov').classList.remove('open');enterGodRealm()};
+  w.appendChild(rem);w.appendChild(ret);
+  $('dlg-ov').classList.add('open');
+}
 function spawnProps(){
   cleared=1;props=[];
   for(const d of P_DROP)if(d.a)collectDrop(d);
+  if(S.godBossActive){
+    const gb=GOD_BOSSES.find(x=>x.id===S.godBossActive);
+    S.godBossActive='';
+    if(gb){openGodBossVictory(gb);return}
+  }
   if(S.spireOn){
     grantXP(Math.round(45+S.spireR*12));
     openSpireBlessing();return;
@@ -4193,6 +4387,14 @@ function doCast(){
     else sPrj(P.x+vx*20,40,P.z+vz*20,vx*340,vz*340,st.atk,0,col,8,prc,1);
   }
   P.mp=Math.min(st.maxMp,P.mp+3.5);
+  // Book of the Dead perk: summons homing spectral ink bolts on every cast!
+  if(S.grimoire||st.mr.book_of_dead){
+    const n=hvy3?2:1;
+    for(let i=0;i<n;i++){
+      const ca=yaw+(n===2?(i===0?-.24:.24):0);
+      sPrj(P.x+vx*14,46,P.z+vz*14,Math.sin(ca)*320,Math.cos(ca)*320,st.atk*(hvy3?.58:.40),0,'#c68cff',6.5,prc,1);
+    }
+  }
 }
 function castScroll(sc,st){
   const lv=S.scLv[sc.id]||1,pm=1+(lv-1)*.18,cd=Math.max(1.4,sc.cd*(1-(lv-1)*.05));
@@ -4363,6 +4565,7 @@ function hitE(e,raw,hvy,skl){
   if(st.cl.id==='hex'&&e.hex>0)d*=1.15;
   if(st.mr.eclipse_brand&&e.hp/mh<.4)d*=1.2;
   if((st.gu.v_x||0)>0&&(e.boss||e.hp/mh<.45))d*=1+st.gu.v_x*.15;
+  if(e.boss&&st.bossM>1)d*=st.bossM;
   if(e.sgd>0&&st.d4==='iron')d*=1.35;
   let cr=Math.random()<st.crit;if(P.gl>0&&st.d4==='gloom'){cr=1;P.gl=0}
   if(cr)d*=st.critM;
@@ -4417,16 +4620,16 @@ function hitE(e,raw,hvy,skl){
 }
 function openDeathDlg(killer){
   mode='paused';pause();clearInputs();
-  const wasSpire=!!S.spireOn,spR=S.spireR||0,hadB=(S.spireBless||[]).length;
+  const wasSpire=!!S.spireOn,spR=S.spireR||0,hadB=(S.spireBless||[]).length,wasGb=S.godBossActive||'';
   if(wasSpire){S.spireBest=Math.max(S.spireBest||0,spR);S.spireOn=0;S.spireR=0;S.spireBless=[];_sDirty=true}
-  S.sideActive='';
+  S.sideActive='';S.godBossActive='';
   const sg=Math.round(S.fl*8*gMult());S.g+=sg;save();syncHUD();
-  $('dr').textContent=wasSpire?`SPIRES OF HELL · ENDED R${spR}`:`FALLEN · FLOOR ${S.fl}`;
+  $('dr').textContent=wasGb?'GOD REALM TRIAL ENDED':wasSpire?`SPIRES OF HELL · ENDED R${spR}`:`FALLEN · FLOOR ${S.fl}`;
   $('ds').textContent=killer?`Defeated by ${killer.n}`:'Overwhelmed in the Descent';
-  $('dt').textContent=wasSpire?`Your ${hadB} live Spire Blessing(s) faded with your ember. Best: R${S.spireBest}. All gear, XP, drops & +${fmtN(sg)}● salvage Gold remain!`:`The Bell-Keeper drags you back before your lantern fades. You keep all gear, runes, scrolls, XP, and +${fmtN(sg)}● salvage Gold.`;
+  $('dt').textContent=wasGb?`The trial resets safely. Keep all gear, XP & +${fmtN(sg)}● salvage Gold!`:wasSpire?`Your ${hadB} live Spire Blessing(s) faded with your ember. Best: R${S.spireBest}. All gear, XP, drops & +${fmtN(sg)}● salvage Gold remain!`:`The Bell-Keeper drags you back before your lantern fades. You keep all gear, runes, scrolls, XP, and +${fmtN(sg)}● salvage Gold.`;
   const w=$('dc');w.innerHTML='';
   const mk=(cls,t,s,fn)=>{const b=document.createElement('button');b.className='dc '+cls;b.innerHTML=`<strong>${t}</strong><span class="mut">${s}</span>`;b.onclick=()=>{ $('dlg-ov').classList.remove('open'); fn() };w.appendChild(b)};
-  mk('good',wasSpire?'Enter God Realm':'Retry Floor '+S.fl,wasSpire?'Rest among the Gods & re-enter Spires':'Instant restart with full HP, MP & flasks',()=>wasSpire?enterGodRealm():resumePlay(S.fl));
+  mk('good',wasGb?'Retry God Boss':wasSpire?'Enter God Realm':'Retry Floor '+S.fl,wasGb?'Re-challenge the Sanctum Boss with full HP/MP':wasSpire?'Rest among the Gods & re-enter Spires':'Instant restart with full HP, MP & flasks',()=>wasGb?startGodBoss(wasGb):wasSpire?enterGodRealm():resumePlay(S.fl));
   mk('','Open Forge / Gear','Temper weapons, armor & auto-best loadout',()=>openBase('inv'));
   mk('','Return to Camp Hub','Rest, buy scrolls, and prepare safely',()=>enterHub());
   $('dlg-ov').classList.add('open');
@@ -5006,6 +5209,10 @@ function syncSocialBadges(){
   if(cd){cd.textContent=chatUnread>9?'9+':String(chatUnread);cd.className=chatUnread>0?'sdot on':'sdot'}
   const evC=typeof evClaimableCount==='function'?evClaimableCount():0;
   if(ed){ed.textContent=evC>9?'9+':String(evC);ed.className=evC>0?'sdot gold on':'sdot gold'}
+  const inGods=mode==='hub'&&hubRealm==='gods';
+  const gbBtn=$('b-gboss'),glBtn=$('b-gal');
+  if(gbBtn)gbBtn.style.display=inGods?'':'none';
+  if(glBtn)glBtn.style.display=(inGods&&S.galaxyU)?'':'none';
 }
 function addChatMsg(ch,msg){
   const arr=ch==='global'?gChatLog:lChatLog;
@@ -5457,7 +5664,8 @@ function step(dt){
       progQ('kill',1);if(e.boss)progQ('boss',1);
       rollUltraDrop(e.boss?'boss':e.el?'elite':'enemy',e.x,e.z);
       if(e.boss){
-        S.sh+=4;S.sg++;sTxt(e.x,e.h+28,e.z,'+1 SIGIL ✦','#9de0f0',14);
+        const sdG=e.gb?0:2;if(sdG)S.stardust=(S.stardust||0)+sdG;
+        S.sh+=4;S.sg++;sTxt(e.x,e.h+28,e.z,sdG?'+1 SIGIL · +2★':'+1 SIGIL ✦','#9de0f0',14);
         sDrop(e.x,e.z,'rune',0,1,'#e2b151');
         sDrop(e.x,e.z,'gear',0,0,'#ffe48a');
         sDrop(e.x,e.z,'scroll',0,0,'#9de0f0');
@@ -5540,6 +5748,37 @@ function step(dt){
             }else if(sg==='pull'){
               P.x=Math.max(-AW+22,Math.min(AW-22,P.x-ux*68));P.z=Math.max(-AZ+22,Math.min(AZ-22,P.z-uz*52));
               sPil(e.x,e.z,120,0,'#d08cff',1,.55);if(Math.hypot(P.x-e.x,P.z-e.z)<128)hitP(e,e.atk*1.15);
+            }else if(sg==='g_web'){
+              // Arachne: 5-venom fang fan + twin sticky web snare hazards
+              for(let k=0;k<5;k++){const a=e.yaw+(k-2)*.24;sPrj(e.x,32,e.z,Math.sin(a)*215,Math.cos(a)*215,e.atk*.68,1,'#7ee079',7,0,0,e)}
+              for(const ox of[-48,48])sHaz(Math.max(-AW+42,Math.min(AW-42,P.x+ox)),Math.max(-AZ+42,Math.min(AZ-42,P.z)),48,.95,e.atk*.95,'#8ce079',e);
+              if(Math.hypot(P.x-e.x,P.z-e.z)<145)P.slw=Math.max(P.slw||0,1.6);
+            }else if(sg==='g_chimera'){
+              // Nemea-Vire: viper fang lunge + solar roar shockwave ring
+              sPil(e.x,e.z,118,0,'#ff8a3d',1,.5);shake=Math.max(shake,6);
+              if(Math.hypot(P.x-e.x,P.z-e.z)<130)hitP(e,e.atk*1.12);
+              for(let k=0;k<3;k++){const a=e.yaw+(k-1)*.2;sPrj(e.x,56,e.z,Math.sin(a)*245,Math.cos(a)*245,e.atk*.72,1,'#7ef08a',8,0,1,e)}
+            }else if(sg==='g_hand'){
+              // Veyra's Gaze: blinking palm-eye beam + delayed arcane sigils + void pull
+              P.x=Math.max(-AW+22,Math.min(AW-22,P.x-ux*52));P.z=Math.max(-AZ+22,Math.min(AZ-22,P.z-uz*38));
+              sBlt(e.x,64,e.z,P.x,34,P.z,'#ffe07a');
+              sPil(P.x,P.z,58,0,'#c08cff',1,.45);if(Math.hypot(P.x-e.x,P.z-e.z)<240)hitP(e,e.atk*1.04);
+              for(let k=0;k<3;k++){const ang=frameNow*1.5+k*2.094;sHaz(Math.max(-AW+42,Math.min(AW-42,P.x+Math.cos(ang)*62)),Math.max(-AZ+42,Math.min(AZ-42,P.z+Math.sin(ang)*44)),48,1.02,e.atk*.98,'#d09eff',e)}
+            }else if(sg==='g_book'){
+              // Codex Mortis: fluttering pages unleash homing spectral ink bolts + soul seals
+              for(let k=0;k<4;k++){const a=e.yaw+(k-1.5)*.32;sPrj(e.x,54,e.z,Math.sin(a)*195,Math.cos(a)*195,e.atk*.68,1,'#c68cff',7.5,0,1,e)}
+              sHaz(Math.max(-AW+42,Math.min(AW-42,P.x)),Math.max(-AZ+42,Math.min(AZ-42,P.z)),58,.96,e.atk*1.05,'#a66fff',e);
+              if(e.ph>=2){e.shd=Math.max(e.shd||0,Math.round(e.mh*.12));sPil(e.x,e.z,84,0,'#d8b4ff',1,.4)}
+            }else if(sg==='g_celestial'){
+              // Selene & Astrael: lunar crescent volley + golden starfall meteors + halo pulse
+              for(let k=0;k<6;k++){const a=e.yaw+(k-2.5)*.28;sPrj(e.x,68,e.z,Math.sin(a)*205,Math.cos(a)*205,e.atk*.66,1,k%2?'#ffe694':'#9de8ff',8,0,0,e)}
+              for(let k=0;k<3;k++){const hx=Math.max(-AW+42,Math.min(AW-42,P.x+(Math.random()-.5)*145)),hz=Math.max(-AZ+42,Math.min(AZ-42,P.z+(Math.random()-.5)*95));sHaz(hx,hz,54,1.0,e.atk*1.02,'#ffe694',e)}
+              sPil(e.x,e.z,126,0,'#a6d8ff',1,.55);
+            }else if(sg==='g_jester'){
+              // Harlekin Puppeteer: twin puppet shockwaves + cross string snares + laughing volt orbs
+              for(const sx of[-62,62])sPil(Math.max(-AW+30,Math.min(AW-30,e.x+sx)),e.z+22,62,0,'#f2e25c',1,.45);
+              for(let k=0;k<4;k++){const a=frameNow*2.2+k*1.57;sPrj(e.x,56,e.z,Math.sin(a)*205,Math.cos(a)*205,e.atk*.65,1,k%2?'#ff7ab8':'#f2e25c',7.5,0,0,e)}
+              for(const ox of[-55,55])sHaz(Math.max(-AW+42,Math.min(AW-42,P.x+ox)),Math.max(-AZ+42,Math.min(AZ-42,P.z+(ox<0?-25:25))),46,.92,e.atk*1.0,'#ff8cd4',e);
             }else{
               sPil(e.x,e.z,96,0,ELEMS[e.elType]?.c||'#ff8a42',1,.45);if(d<=118)hitP(e,e.atk*1.1);
             }
@@ -5761,6 +6000,468 @@ function step(dt){
   stepCoop(dt);hudT+=dt;if(hudT>=.066){hudT=0;syncHUD()}
 }
 
+function drawGodBoss3D(e,sc,now,base,hi,lo,bob,eInk){
+  const id=e.bId||'',cast=e.wu>0?1:0,p2=e.ph>=2?1:0;
+  const gDiff=e.gDiff||'norm',elC=ELEMS[e.elType]?.c||'#ffe38c';
+  // Ambient glow halo behind monumental God-Realm bosses (zero shadowBlur!)
+  ctx.globalAlpha=cast?.68:p2?.58:.42;
+  ctx.drawImage(glC,-88*sc,-152*sc-bob*.6,176*sc,170*sc);
+  ctx.globalAlpha=1;
+  // Difficulty crown sigil on ground for Hard (gold) / Egregious (crimson spiked ring)
+  if(gDiff==='hard'||gDiff==='egr'){
+    ctx.save();ctx.translate(0,2*sc);ctx.scale(1,.3);
+    ctx.strokeStyle=gDiff==='egr'?'#ff4f6a':'#ffd466';
+    ctx.lineWidth=(gDiff==='egr'?3.2:2.4)*sc;
+    ctx.beginPath();ctx.arc(0,0,(e.r+18)*sc,0,6.283);ctx.stroke();
+    if(gDiff==='egr'){
+      const rot=now*1.1;
+      for(let k=0;k<8;k++){
+        const a=rot+k*.785,r1=(e.r+16)*sc,r2=(e.r+28)*sc;
+        ctx.beginPath();ctx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  if(id==='god_spider'){
+    // ARACHNE, THE LOOM-MOTHER — Giant sculpted obsidian-violet spider with 8 jointed legs, hourglass sigil & dripping venom fangs
+    const hv=Math.sin(now*3.1)*3.2*sc,gait=e.wp||now*4;
+    // Overhead fate-web anchor silk filaments
+    ctx.strokeStyle='rgba(205,230,215,.22)';ctx.lineWidth=1*sc;
+    for(const wx of[-54,-22,22,54]){ctx.beginPath();ctx.moveTo(wx*sc,-150*sc);ctx.lineTo(wx*.32*sc,-54*sc+hv);ctx.stroke()}
+    ctx.fillStyle='rgba(220,255,230,.55)';
+    ctx.beginPath();ctx.arc(-34*sc,-104*sc,1.8*sc,0,6.283);ctx.arc(36*sc,-96*sc,1.6*sc,0,6.283);ctx.fill();
+    // 8 articulated 3-segment legs (rear pair drawn first for depth)
+    const legSpecs=[
+      {by:-40,ox:18,kx:44,ky:-66,fx:58,fy:0,ph:0},
+      {by:-35,ox:20,kx:50,ky:-56,fx:66,fy:5,ph:1.6},
+      {by:-30,ox:18,kx:46,ky:-40,fx:60,fy:11,ph:3.1},
+      {by:-24,ox:14,kx:38,ky:-26,fx:48,fy:16,ph:4.7},
+    ];
+    for(const ls of legSpecs){
+      for(const sg of[-1,1]){
+        const lift=Math.max(0,Math.sin(gait*1.35+ls.ph+(sg<0?Math.PI:0)))*(cast?11:7)*sc;
+        const bx=sg*ls.ox*sc,by=ls.by*sc+hv;
+        const kx=sg*(ls.kx+(cast?5:0))*sc,ky=ls.ky*sc+hv-lift*1.1;
+        const fx=sg*ls.fx*sc,fy=ls.fy*sc-lift;
+        // Ground contact dot beneath tarsus
+        ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(fx,Math.max(0,ls.fy*sc)+2*sc,4.5*sc,2*sc,0,0,6.283);ctx.fill();
+        // Femur
+        ctx.strokeStyle='#150c1a';ctx.lineWidth=7.6*sc;ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(kx,ky);ctx.stroke();
+        ctx.strokeStyle=e.fl>0?'#fff':'#4a2d59';ctx.lineWidth=4.6*sc;ctx.stroke();
+        ctx.strokeStyle='rgba(205,168,235,.48)';ctx.lineWidth=1.4*sc;ctx.beginPath();ctx.moveTo(bx,by-1.4*sc);ctx.lineTo(kx,ky-1.4*sc);ctx.stroke();
+        // Tibia -> clawed tarsus
+        ctx.strokeStyle='#150c1a';ctx.lineWidth=5.6*sc;
+        ctx.beginPath();ctx.moveTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
+        ctx.strokeStyle=e.fl>0?'#fff':'#311d3d';ctx.lineWidth=3.2*sc;ctx.stroke();
+        // Glowing venom knee stud & bronze tip
+        ctx.fillStyle=p2||cast?'#8ef08a':'#d9ae58';ctx.beginPath();ctx.arc(kx,ky,2.6*sc,0,6.283);ctx.fill();
+        ctx.fillStyle='#dce8dc';ctx.beginPath();ctx.arc(fx,fy,1.8*sc,0,6.283);ctx.fill();
+      }
+    }
+    // Massive bulbous obsidian-violet abdomen raised behind thorax
+    const abY=-64*sc+hv*.85;
+    const abG=ctx.createRadialGradient(-10*sc,abY-14*sc,4*sc,0,abY,38*sc);
+    abG.addColorStop(0,e.fl>0?'#fff':'#9862a8');abG.addColorStop(.38,e.fl>0?'#fff':'#442454');abG.addColorStop(.82,'#1b0e24');abG.addColorStop(1,'#0c0612');
+    ctx.fillStyle=abG;ctx.strokeStyle=eInk;ctx.lineWidth=1.8*sc;
+    ctx.beginPath();ctx.ellipse(0,abY,31*sc,25*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    // Chitin plate ridges on abdomen
+    ctx.strokeStyle='rgba(235,198,128,.34)';ctx.lineWidth=1.5*sc;
+    for(const ry of[-10,0,9]){ctx.beginPath();ctx.ellipse(0,abY+ry*sc,(24-Math.abs(ry)*.45)*sc,4.5*sc,0,Math.PI*.1,Math.PI*.9);ctx.stroke()}
+    // Glowing amber-emerald hourglass / loom sigil
+    const sgC=cast||p2?'#8ef08a':'#ffbe55';
+    ctx.fillStyle=sgC;
+    ctx.beginPath();ctx.moveTo(0,abY-6*sc);ctx.lineTo(8*sc,abY-17*sc);ctx.lineTo(-8*sc,abY-17*sc);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,abY-6*sc);ctx.lineTo(6.5*sc,abY+5*sc);ctx.lineTo(-6.5*sc,abY+5*sc);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.arc(0,abY-6*sc,2*sc,0,6.283);ctx.fill();
+    // Armored cephalothorax in front
+    const thG=ctx.createLinearGradient(-22*sc,-46*sc+hv,22*sc,-16*sc+hv);
+    thG.addColorStop(0,hi);thG.addColorStop(.55,base);thG.addColorStop(1,lo);
+    ctx.fillStyle=thG;ctx.strokeStyle=eInk;ctx.lineWidth=1.6*sc;
+    ctx.beginPath();ctx.ellipse(0,-34*sc+hv,21*sc,15.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    // Bronze dorsal crown keel
+    ctx.strokeStyle='#d9ae58';ctx.lineWidth=1.6*sc;
+    ctx.beginPath();ctx.moveTo(-10*sc,-44*sc+hv);ctx.lineTo(0,-49*sc+hv);ctx.lineTo(10*sc,-44*sc+hv);ctx.stroke();
+    // Pedipalp feelers & curved venom fangs
+    const spread=(cast?5:1.5)*sc;
+    for(const sg of[-1,1]){
+      ctx.strokeStyle='#2b1833';ctx.lineWidth=4*sc;
+      ctx.beginPath();ctx.moveTo(sg*13*sc,-28*sc+hv);ctx.quadraticCurveTo(sg*22*sc,-20*sc+hv,sg*17*sc,-11*sc+hv);ctx.stroke();
+      ctx.fillStyle='#ede6d6';ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+      ctx.beginPath();ctx.moveTo(sg*(6+spread)*sc,-24*sc+hv);ctx.quadraticCurveTo(sg*(12+spread)*sc,-12*sc+hv,sg*(4+spread*.5)*sc,-6*sc+hv);ctx.quadraticCurveTo(sg*(6+spread*.4)*sc,-15*sc+hv,sg*(2+spread*.6)*sc,-23*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+      // Dripping emerald venom droplet
+      const vd=((now*2.2+(sg>0?.5:0))%1)*10*sc;
+      ctx.fillStyle='#7ef08a';ctx.beginPath();ctx.arc(sg*(6+spread*.6)*sc,-5*sc+hv+vd,2.1*sc,0,6.283);ctx.fill();
+    }
+    // 6 jewel eyes w/ bright catchlights
+    const eyes=[[-10,-33,3.3],[10,-33,3.3],[-16,-37,2.2],[16,-37,2.2],[-5.5,-39,2.4],[5.5,-39,2.4]];
+    for(const [ex,ey,er] of eyes){
+      ctx.fillStyle=cast?'#a8ff9e':'#ff4d6a';
+      ctx.beginPath();ctx.arc(ex*sc,ey*sc+hv,er*sc,0,6.283);ctx.fill();
+      ctx.fillStyle='#fffbe8';
+      ctx.beginPath();ctx.arc((ex-.7)*sc,(ey-.8)*sc+hv,er*.36*sc,0,6.283);ctx.fill();
+    }
+    return;
+  }
+
+  if(id==='god_chimera'){
+    // NEMEA-VIRE — Massive golden-bronze lion body with a living horned emerald VIPER head emerging from its flaming mane!
+    const br=Math.sin(now*3.4)*2.8*sc,stL=Math.sin(e.wp*1.15)*6.5*sc;
+    // Fiery braided whip tail arcing high behind
+    const tw=Math.sin(now*4.2)*10*sc;
+    ctx.strokeStyle='#6e3416';ctx.lineWidth=6.5*sc;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(-26*sc,-36*sc-br);ctx.quadraticCurveTo(-56*sc,-54*sc+tw,-44*sc,-86*sc-br);ctx.stroke();
+    ctx.strokeStyle='#c9843b';ctx.lineWidth=3.6*sc;ctx.stroke();
+    ctx.fillStyle=cast?'#ff9e42':'#d9532f';
+    ctx.beginPath();ctx.ellipse(-44*sc,-92*sc-br,8*sc,12*sc,.35,0,6.283);ctx.fill();
+    ctx.fillStyle='#ffe07a';ctx.beginPath();ctx.ellipse(-44*sc,-91*sc-br,4*sc,7*sc,.35,0,6.283);ctx.fill();
+    // Far legs (shadowed behind lion body)
+    ctx.fillStyle='#5c2f14';ctx.strokeStyle=eInk;ctx.lineWidth=1.4*sc;
+    for(const [lx,sw] of [[-24,-stL],[12,stL]]){
+      ctx.beginPath();ctx.roundRect(lx*sc,-26*sc+sw*.6,11*sc,28*sc,4*sc);ctx.fill();ctx.stroke();
+    }
+    // Muscular golden-bronze lion torso (angled slightly 3/4)
+    const bdG=ctx.createLinearGradient(-34*sc,-58*sc-br,30*sc,-16*sc-br);
+    bdG.addColorStop(0,e.fl>0?'#fff':'#f0b868');bdG.addColorStop(.52,e.fl>0?'#fff':'#b86f2c');bdG.addColorStop(1,'#54280e');
+    ctx.fillStyle=bdG;ctx.strokeStyle=eInk;ctx.lineWidth=1.8*sc;
+    ctx.beginPath();ctx.moveTo(-32*sc,-36*sc-br);ctx.quadraticCurveTo(-30*sc,-60*sc-br,0,-58*sc-br);
+    ctx.quadraticCurveTo(32*sc,-62*sc-br,32*sc,-38*sc-br);ctx.quadraticCurveTo(22*sc,-18*sc-br,0,-20*sc-br);
+    ctx.quadraticCurveTo(-24*sc,-16*sc-br,-32*sc,-36*sc-br);ctx.closePath();ctx.fill();ctx.stroke();
+    // Ornate golden shoulder harness strap
+    ctx.strokeStyle='#ffd466';ctx.lineWidth=3.2*sc;
+    ctx.beginPath();ctx.moveTo(4*sc,-56*sc-br);ctx.quadraticCurveTo(16*sc,-40*sc-br,6*sc,-22*sc-br);ctx.stroke();
+    ctx.fillStyle='#ff8a3d';ctx.beginPath();ctx.arc(10*sc,-41*sc-br,4.2*sc,0,6.283);ctx.fill();
+    // Foreground muscular lion legs + spread ivory claws
+    const lgG=ctx.createLinearGradient(0,-34*sc,0,2*sc);lgG.addColorStop(0,'#d99344');lgG.addColorStop(1,'#6e3816');
+    for(const [lx,sw] of [[-18,stL],[18,-stL]]){
+      ctx.fillStyle=e.fl>0?'#fff':lgG;ctx.strokeStyle=eInk;ctx.lineWidth=1.5*sc;
+      ctx.beginPath();ctx.roundRect(lx*sc-6*sc,-28*sc+sw*.7,13*sc,30*sc,5*sc);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fff2d6';
+      for(const cx of[-4,0,4]){ctx.beginPath();ctx.arc((lx+cx)*sc,2*sc+sw*.7,1.9*sc,0,6.283);ctx.fill();}
+    }
+    // Blazing layered lion mane collar crowning the serpent neck base!
+    const mX=18*sc,mY=-56*sc-br;
+    for(let ring=0;ring<2;ring++){
+      const cnt=ring===0?14:10,rad=(ring===0?31:22)*sc;
+      ctx.fillStyle=ring===0?(cast?'#ff6e30':'#7d2814'):(cast?'#ffbe4d':'#d97a29');
+      ctx.beginPath();
+      for(let k=0;k<cnt*2;k++){
+        const a=k*(Math.PI/cnt)+Math.sin(now*2.8+k)*.04,rr=k%2?rad*.68:rad*(1+Math.sin(k*2+now*3)*.08);
+        const px=mX+Math.cos(a)*rr,py=mY+Math.sin(a)*rr*.86;
+        if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.closePath();ctx.fill();
+      if(ring===0){ctx.strokeStyle='#2e0c06';ctx.lineWidth=1.2*sc;ctx.stroke()}
+    }
+    // S-CURVED SCALED EMERALD & GOLD SERPENT NECK + COBRA HOOD rising right out of the lion mane!
+    const swN=Math.sin(now*3.1)*6*sc+(cast?8:0)*sc;
+    const shX=mX+10*sc+swN*.55,shY=-104*sc-br;
+    ctx.strokeStyle='#102418';ctx.lineWidth=18*sc;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(mX,mY+2*sc);ctx.bezierCurveTo(mX-16*sc,-76*sc-br,mX+24*sc,-86*sc-br,shX,shY+6*sc);ctx.stroke();
+    ctx.strokeStyle=e.fl>0?'#fff':'#2b8a57';ctx.lineWidth=13.5*sc;ctx.stroke();
+    ctx.strokeStyle='#f2d06b';ctx.lineWidth=4.6*sc;
+    ctx.beginPath();ctx.moveTo(mX+3*sc,mY+2*sc);ctx.bezierCurveTo(mX-11*sc,-76*sc-br,mX+27*sc,-86*sc-br,shX+3*sc,shY+8*sc);ctx.stroke();
+    // Flared cobra hood with gold ribs behind the viper head
+    ctx.fillStyle=e.fl>0?'#fff':'#1d5c3b';ctx.strokeStyle='#e8be5a';ctx.lineWidth=1.4*sc;
+    ctx.beginPath();ctx.ellipse(shX,shY+8*sc,19*sc,15*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='rgba(255,212,102,.55)';ctx.lineWidth=1.2*sc;
+    for(const rx of[-10,-5,5,10]){ctx.beginPath();ctx.moveTo(shX+rx*.3*sc,shY-2*sc);ctx.lineTo(shX+rx*1.1*sc,shY+16*sc);ctx.stroke()}
+    // Sculpted HORNED VIPER HEAD (snout forward-right, glowing slit amber eyes, recurved fangs, forked crimson tongue!)
+    const vhG=ctx.createLinearGradient(shX-16*sc,shY-14*sc,shX+24*sc,shY+10*sc);
+    vhG.addColorStop(0,e.fl>0?'#fff':'#5de08c');vhG.addColorStop(.55,e.fl>0?'#fff':'#1e6e43');vhG.addColorStop(1,'#0d331f');
+    ctx.fillStyle=vhG;ctx.strokeStyle=eInk;ctx.lineWidth=1.6*sc;
+    ctx.beginPath();ctx.moveTo(shX-14*sc,shY-4*sc);ctx.quadraticCurveTo(shX+2*sc,shY-16*sc,shX+24*sc,shY-2*sc);
+    ctx.lineTo(shX+18*sc,shY+10*sc);ctx.quadraticCurveTo(shX-2*sc,shY+13*sc,shX-14*sc,shY-4*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Swept-back golden viper crown horns
+    ctx.fillStyle='#ffd466';ctx.strokeStyle='#5c3a0d';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(shX-6*sc,shY-10*sc);ctx.lineTo(shX-20*sc,shY-24*sc);ctx.lineTo(shX+1*sc,shY-12*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(shX+2*sc,shY-11*sc);ctx.lineTo(shX-4*sc,shY-26*sc);ctx.lineTo(shX+9*sc,shY-9*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Open jaw + ivory venom fangs + flickering forked crimson tongue!
+    const jaw=(cast?7:2.5)*sc;
+    ctx.fillStyle='#5c1420';ctx.beginPath();ctx.moveTo(shX+2*sc,shY+4*sc);ctx.lineTo(shX+21*sc,shY+1*sc);ctx.lineTo(shX+16*sc,shY+8*sc+jaw);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff9e8';
+    ctx.beginPath();ctx.moveTo(shX+13*sc,shY+2*sc);ctx.lineTo(shX+15*sc,shY+10*sc);ctx.lineTo(shX+11*sc,shY+2*sc);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(shX+18*sc,shY+1*sc);ctx.lineTo(shX+19.5*sc,shY+9*sc);ctx.lineTo(shX+16*sc,shY+1.5*sc);ctx.closePath();ctx.fill();
+    if(Math.sin(now*11)>-.25||cast){
+      const tf=Math.sin(now*26)*2.5*sc;
+      ctx.strokeStyle='#ff3b5c';ctx.lineWidth=1.8*sc;
+      ctx.beginPath();ctx.moveTo(shX+19*sc,shY+5*sc);ctx.lineTo(shX+33*sc,shY+7*sc+tf);
+      ctx.moveTo(shX+33*sc,shY+7*sc+tf);ctx.lineTo(shX+39*sc,shY+4*sc+tf);
+      ctx.moveTo(shX+33*sc,shY+7*sc+tf);ctx.lineTo(shX+38*sc,shY+11*sc+tf);ctx.stroke();
+    }
+    // Fierce blazing amber slit eye
+    ctx.fillStyle='#ffe252';ctx.beginPath();ctx.ellipse(shX+8*sc,shY-3*sc,4.2*sc,3*sc,-.15,0,6.283);ctx.fill();
+    ctx.fillStyle='#140a04';ctx.fillRect(shX+7.5*sc,shY-5.6*sc,1.4*sc,5.2*sc);
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(shX+6.8*sc,shY-4.2*sc,1*sc,0,6.283);ctx.fill();
+    return;
+  }
+
+  if(id==='god_hand'){
+    // VEYRA'S GAZE — Colossal floating sorcerer's hand with 5 flexing fingers & a HUGE blinking golden EYE inside its palm tracking the player!
+    const hv=Math.sin(now*2.3)*5.5*sc,splay=cast?1.18:1.0+Math.sin(now*2.1)*.045;
+    // Swirling dimensional void portal beneath the wrist
+    ctx.save();ctx.translate(0,-8*sc+hv*.25);ctx.scale(1,.32);
+    ctx.fillStyle='rgba(28,12,48,.82)';ctx.beginPath();ctx.arc(0,0,42*sc,0,6.283);ctx.fill();
+    ctx.strokeStyle=cast?'#ffe07a':'#b878ff';ctx.lineWidth=3*sc;ctx.beginPath();ctx.arc(0,0,40*sc,0,6.283);ctx.stroke();
+    ctx.strokeStyle='#e8c4ff';ctx.lineWidth=1.8*sc;ctx.beginPath();ctx.arc(0,0,28*sc,now*2,now*2+4.2);ctx.stroke();
+    ctx.restore();
+    // Floating rotating wrist rune ring
+    ctx.strokeStyle='rgba(255,220,120,.8)';ctx.lineWidth=2.2*sc;
+    ctx.beginPath();ctx.ellipse(0,-18*sc+hv*.6,26*sc,7.5*sc,Math.sin(now*1.4)*.15,0,6.283);ctx.stroke();
+    // Ornate forearm + golden rune cuff
+    const wrG=ctx.createLinearGradient(-16*sc,-30*sc+hv,16*sc,-6*sc+hv);
+    wrG.addColorStop(0,'#6e4fa3');wrG.addColorStop(.5,'#2d1c47');wrG.addColorStop(1,'#140b24');
+    ctx.fillStyle=wrG;ctx.strokeStyle='#ffd466';ctx.lineWidth=1.8*sc;
+    ctx.beginPath();ctx.moveTo(-18*sc,-8*sc+hv*.4);ctx.lineTo(-15*sc,-34*sc+hv);ctx.lineTo(15*sc,-34*sc+hv);ctx.lineTo(18*sc,-8*sc+hv*.4);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffd466';ctx.fillRect(-16*sc,-28*sc+hv,32*sc,4*sc);
+    for(const gx of[-9,0,9]){ctx.fillStyle='#c48aff';ctx.beginPath();ctx.moveTo(gx*sc,-29*sc+hv);ctx.lineTo((gx+3)*sc,-26*sc+hv);ctx.lineTo(gx*sc,-23*sc+hv);ctx.lineTo((gx-3)*sc,-26*sc+hv);ctx.closePath();ctx.fill()}
+    // 5 articulated flexing fingers with knuckles, gilded signet rings & void claws
+    const fingers=[
+      {bx:-22,by:-50,ang:-1.02*splay,l1:20,l2:16,w:9.5,ring:0},   // Thumb
+      {bx:-18,by:-82,ang:-.30*splay, l1:24,l2:20,w:8.5,ring:1},   // Index
+      {bx:-2, by:-86,ang:-.02,       l1:28,l2:23,w:9.0,ring:0},   // Middle
+      {bx:14, by:-82,ang:.24*splay,  l1:24,l2:20,w:8.4,ring:1},   // Ring
+      {bx:24, by:-72,ang:.54*splay,  l1:18,l2:15,w:7.2,ring:0},   // Pinky
+    ];
+    for(let i=0;i<fingers.length;i++){
+      const fg=fingers[i],wave=Math.sin(now*3.1+i*.75)*(cast?.09:.06);
+      const a1=fg.ang+wave,a2=a1+(cast?-.08:.12);
+      const x0=fg.bx*sc,y0=fg.by*sc+hv;
+      const x1=x0+Math.sin(a1)*fg.l1*sc,y1=y0-Math.cos(a1)*fg.l1*sc;
+      const x2=x1+Math.sin(a2)*fg.l2*sc,y2=y1-Math.cos(a2)*fg.l2*sc;
+      ctx.strokeStyle='#140a24';ctx.lineWidth=(fg.w+3.2)*sc;ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.strokeStyle=e.fl>0?'#fff':'#4d3478';ctx.lineWidth=fg.w*sc;ctx.stroke();
+      ctx.strokeStyle='rgba(206,178,255,.38)';ctx.lineWidth=(fg.w*.34)*sc;ctx.beginPath();ctx.moveTo(x0-1*sc,y0);ctx.lineTo(x1-1*sc,y1);ctx.stroke();
+      // Signet ring on index/ring fingers
+      if(fg.ring){ctx.strokeStyle='#ffd466';ctx.lineWidth=3.2*sc;ctx.beginPath();ctx.arc((x0+x1)*.5,(y0+y1)*.5,(fg.w*.58)*sc,0,6.283);ctx.stroke()}
+      // Spell-charged fingertip orb + void claw
+      ctx.fillStyle=cast?'#ffe899':'#d6a6ff';ctx.beginPath();ctx.arc(x2,y2,(cast?4.6:2.8)*sc,0,6.283);ctx.fill();
+    }
+    // Broad sculpted palm facing forward
+    const pmG=ctx.createRadialGradient(-6*sc,-64*sc+hv,6*sc,0,-58*sc+hv,34*sc);
+    pmG.addColorStop(0,e.fl>0?'#fff':'#6e509e');pmG.addColorStop(.62,e.fl>0?'#fff':'#39225e');pmG.addColorStop(1,'#180d2e');
+    ctx.fillStyle=pmG;ctx.strokeStyle=eInk;ctx.lineWidth=1.8*sc;
+    ctx.beginPath();
+    ctx.moveTo(-16*sc,-34*sc+hv);
+    ctx.quadraticCurveTo(-29*sc,-44*sc+hv,-26*sc,-64*sc+hv);
+    ctx.quadraticCurveTo(-24*sc,-86*sc+hv,0,-88*sc+hv);
+    ctx.quadraticCurveTo(26*sc,-86*sc+hv,27*sc,-64*sc+hv);
+    ctx.quadraticCurveTo(29*sc,-44*sc+hv,16*sc,-34*sc+hv);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    // Glowing arcane lifeline runes etched into palm
+    ctx.strokeStyle='rgba(255,212,102,.35)';ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.arc(0,-60*sc+hv,21*sc,Math.PI*.15,Math.PI*.85);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,-60*sc+hv,21*sc,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
+    // GIANT BLINKING GOLDEN EYE RIGHT IN THE PALM — slit pupil tracks the player in real time!
+    const ex=0,ey=-60*sc+hv,ew=17.5*sc;
+    const blinkCycle=(now*.55)%4.2;
+    const openAmt=cast?1.0:(blinkCycle>.0&&blinkCycle<.18?Math.abs(blinkCycle-.09)/.09:.96);
+    const eh=Math.max(1.2*sc,10.5*sc*openAmt);
+    ctx.fillStyle='#1a0b2e';ctx.strokeStyle='#ffd466';ctx.lineWidth=2*sc;
+    ctx.beginPath();ctx.moveTo(ex-ew,ey);ctx.quadraticCurveTo(ex,ey-eh*1.38,ex+ew,ey);ctx.quadraticCurveTo(ex,ey+eh*1.38,ex-ew,ey);ctx.closePath();ctx.fill();ctx.stroke();
+    if(openAmt>.16){
+      ctx.save();ctx.clip();
+      // Ivory-violet sclera
+      ctx.fillStyle=cast?'#fff2e0':'#efe8ff';ctx.fillRect(ex-ew,ey-eh*1.5,ew*2,eh*3);
+      // Real-time player tracking offset!
+      let tx=0,ty=0;
+      if(typeof P!=='undefined'){const dx=P.x-e.x,dz=P.z-e.z,dm=Math.hypot(dx,dz)||1;tx=(dx/dm)*4.6*sc;ty=(dz/dm)*2.4*sc}
+      const irG=ctx.createRadialGradient(ex+tx,ey+ty,1*sc,ex+tx,ey+ty,9.2*sc);
+      irG.addColorStop(0,'#fff5a8');irG.addColorStop(.45,cast?'#ff5e7a':'#f2b830');irG.addColorStop(1,'#6e2618');
+      ctx.fillStyle=irG;ctx.beginPath();ctx.arc(ex+tx,ey+ty,8.6*sc,0,6.283);ctx.fill();
+      // Vertical golden-dark slit pupil
+      ctx.fillStyle='#12061c';ctx.beginPath();ctx.ellipse(ex+tx,ey+ty,(cast?3.2:2.1)*sc,7.2*sc,0,0,6.283);ctx.fill();
+      // Bright glossy catchlight
+      ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(ex+tx-3*sc,ey+ty-3*sc,2.2*sc,0,6.283);ctx.fill();
+      ctx.restore();
+    }
+    return;
+  }
+
+  if(id==='god_book'){
+    // CODEX MORTIS, BOOK OF THE DEAD — Colossal floating iron-bound crimson-obsidian grimoire that flaps open with glowing runes & orbiting pages!
+    const hv=Math.sin(now*2.8)*6*sc,flap=cast?.92:.58+Math.sin(now*2.4)*.24;
+    const cy=-60*sc+hv;
+    // Rotating skull-seal arcane halo behind the grimoire
+    ctx.strokeStyle='rgba(198,140,255,.72)';ctx.lineWidth=2.2*sc;
+    ctx.beginPath();ctx.arc(0,cy,44*sc,0,6.283);ctx.stroke();
+    ctx.strokeStyle='rgba(255,212,102,.48)';ctx.lineWidth=1.3*sc;
+    ctx.beginPath();ctx.ellipse(0,cy,50*sc,15*sc,Math.sin(now*.9)*.22,0,6.283);ctx.stroke();
+    // 2 spiraling loose spectral parchment pages orbiting the tome
+    for(let k=0;k<2;k++){
+      const a=now*2.1+k*Math.PI,px=Math.cos(a)*46*sc,py=cy+Math.sin(a*1.4)*18*sc;
+      ctx.save();ctx.translate(px,py);ctx.rotate(Math.sin(a)*.55);
+      ctx.fillStyle='rgba(242,232,205,.86)';ctx.strokeStyle='#8c52ff';ctx.lineWidth=.9*sc;
+      ctx.fillRect(-7*sc,-9.5*sc,14*sc,19*sc);ctx.strokeRect(-7*sc,-9.5*sc,14*sc,19*sc);
+      ctx.restore();
+    }
+    // Swaying crimson velvet bookmark ribbon & iron binding chains underneath
+    const sw=Math.sin(now*3.4)*7*sc;
+    ctx.fillStyle='#a81e36';ctx.beginPath();ctx.moveTo(-4*sc,cy+22*sc);ctx.lineTo(4*sc,cy+22*sc);ctx.lineTo(6*sc+sw,cy+50*sc);ctx.lineTo(sw,cy+43*sc);ctx.lineTo(-5*sc+sw,cy+50*sc);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#8d94a0';ctx.lineWidth=2.2*sc;
+    for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(sg*18*sc,cy+20*sc);ctx.quadraticCurveTo(sg*26*sc,cy+34*sc,sg*22*sc-sw*.4,cy+46*sc);ctx.stroke()}
+    // Thick hinged left & right crimson-obsidian leather covers
+    const wCover=28*sc*(.52+flap*.48),tilt=12*sc*flap;
+    for(const sg of[-1,1]){
+      const cvG=ctx.createLinearGradient(0,cy-26*sc,sg*wCover,cy+26*sc);
+      cvG.addColorStop(0,e.fl>0?'#fff':'#6e1f33');cvG.addColorStop(.55,e.fl>0?'#fff':'#330e18');cvG.addColorStop(1,'#14060a');
+      ctx.fillStyle=cvG;ctx.strokeStyle='#d4a64a';ctx.lineWidth=2*sc;
+      ctx.beginPath();ctx.moveTo(0,cy-22*sc);ctx.lineTo(sg*wCover,cy-22*sc-tilt*.7);ctx.lineTo(sg*(wCover+3*sc),cy+24*sc-tilt*.55);ctx.lineTo(0,cy+26*sc);ctx.closePath();ctx.fill();ctx.stroke();
+      // Fluttering cream parchment pages inside
+      const pw=wCover*.88;
+      ctx.fillStyle='#f4ead0';ctx.strokeStyle='#c2ab82';ctx.lineWidth=1*sc;
+      ctx.beginPath();ctx.moveTo(sg*2*sc,cy-18*sc);ctx.quadraticCurveTo(sg*pw*.5,cy-24*sc-tilt*.8,sg*pw,cy-18*sc-tilt*.55);
+      ctx.lineTo(sg*pw,cy+20*sc-tilt*.45);ctx.quadraticCurveTo(sg*pw*.5,cy+15*sc-tilt*.4,sg*2*sc,cy+21*sc);ctx.closePath();ctx.fill();ctx.stroke();
+      // Glowing violet scrolling ink glyphs etched on open pages!
+      ctx.strokeStyle=cast?'#ff78ff':'#8a42ff';ctx.lineWidth=1.2*sc;
+      for(let l=0;l<4;l++){
+        const ly=cy+(-10+l*7.5)*sc-tilt*.35;
+        ctx.beginPath();ctx.moveTo(sg*6*sc,ly);ctx.lineTo(sg*(pw-4*sc),ly-(l%2?1.5:-1)*sc);ctx.stroke();
+      }
+      // Corner brass filigree brackets
+      ctx.fillStyle='#ffd466';ctx.fillRect(sg*(wCover-3*sc),cy-22*sc-tilt*.7,sg*5*sc,5*sc);
+    }
+    // Carved bone-ivory skull clasp centered on the spine + necromantic core
+    ctx.fillStyle='#3b2029';ctx.fillRect(-5*sc,cy-24*sc,10*sc,52*sc);
+    ctx.fillStyle='#efe6d2';ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+    ctx.beginPath();ctx.ellipse(0,cy,8.5*sc,9.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.fillRect(-5*sc,cy+5*sc,10*sc,6*sc);
+    ctx.fillStyle=cast?'#ff6eff':'#a66fff';
+    ctx.beginPath();ctx.arc(-3.2*sc,cy-1*sc,2.2*sc,0,6.283);ctx.arc(3.2*sc,cy-1*sc,2.2*sc,0,6.283);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-3.2*sc,cy-1*sc,.9*sc,0,6.283);ctx.arc(3.2*sc,cy-1*sc,.9*sc,0,6.283);ctx.fill();
+    return;
+  }
+
+  if(id==='god_celestial'){
+    // SELENE & ASTRAEL, MOON & STARS — Twin celestial gods framed by a rotating golden astrolabe, crescent throne & orbiting star-god!
+    const hv=Math.sin(now*2.0)*4.8*sc,cy=-64*sc+hv;
+    // Galaxy mirror pool shimmering underneath
+    ctx.save();ctx.translate(0,2*sc);ctx.scale(1,.3);
+    ctx.fillStyle='rgba(20,34,76,.78)';ctx.beginPath();ctx.arc(0,0,46*sc,0,6.283);ctx.fill();
+    ctx.strokeStyle='rgba(166,216,255,.7)';ctx.lineWidth=2*sc;ctx.beginPath();ctx.arc(0,0,44*sc,0,6.283);ctx.stroke();
+    for(let k=0;k<6;k++){const a=now*.6+k*1.047;ctx.fillStyle=k%2?'#ffe694':'#a6d8ff';ctx.beginPath();ctx.arc(Math.cos(a)*28*sc,Math.sin(a)*28*sc,2.2*sc,0,6.283);ctx.fill()}
+    ctx.restore();
+    // Multi-ring rotating golden Astrolabe / Orrery behind the twin gods
+    ctx.strokeStyle='rgba(255,222,128,.62)';ctx.lineWidth=2*sc;
+    ctx.beginPath();ctx.arc(0,cy,48*sc,0,6.283);ctx.stroke();
+    ctx.save();ctx.translate(0,cy);ctx.rotate(now*.32);
+    for(let k=0;k<12;k++){const a=k*.5236;ctx.beginPath();ctx.moveTo(Math.cos(a)*44*sc,Math.sin(a)*44*sc);ctx.lineTo(Math.cos(a)*50*sc,Math.sin(a)*50*sc);ctx.stroke()}
+    ctx.restore();
+    ctx.strokeStyle='rgba(157,224,255,.55)';ctx.lineWidth=1.5*sc;
+    ctx.beginPath();ctx.ellipse(0,cy,56*sc,18*sc,Math.sin(now*.7)*.28,0,6.283);ctx.stroke();
+    // Orbiting planet beads on astrolabe
+    for(let k=0;k<3;k++){const a=now*1.1+k*2.094;ctx.fillStyle=k===0?'#ffe694':k===1?'#9de8ff':'#e0b8ff';ctx.beginPath();ctx.arc(Math.cos(a)*48*sc,cy+Math.sin(a)*48*sc,3.1*sc,0,6.283);ctx.fill()}
+    // Giant pearlescent Crescent-Moon Throne cradling Selene
+    ctx.fillStyle=e.fl>0?'#fff':'#e6f2ff';ctx.strokeStyle='#88b8e6';ctx.lineWidth=1.4*sc;
+    ctx.beginPath();ctx.arc(-4*sc,cy+2*sc,34*sc,.55,Math.PI*1.65);ctx.quadraticCurveTo(-18*sc,cy+2*sc,-4*sc+Math.cos(.55)*34*sc,cy+2*sc+Math.sin(.55)*34*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Selene (Moon Goddess, center): starry midnight-indigo gown, silver hair, lunar diadem, crescent staff
+    const gnG=ctx.createLinearGradient(-16*sc,cy-12*sc,16*sc,cy+44*sc);
+    gnG.addColorStop(0,'#3b5ba8');gnG.addColorStop(.55,'#192854');gnG.addColorStop(1,'#0b1126');
+    ctx.fillStyle=e.fl>0?'#fff':gnG;ctx.strokeStyle='#b8d8ff';ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-10*sc,cy-10*sc);ctx.lineTo(10*sc,cy-10*sc);ctx.lineTo(18*sc,cy+46*sc);ctx.lineTo(-18*sc,cy+46*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Sparkling stars embroidered inside Selene's gown
+    ctx.fillStyle='#ffe899';
+    for(const [sx,sy] of [[-7,12],[5,8],[-2,26],[9,30],[-10,36],[2,40]])ctx.beginPath(),ctx.arc(sx*sc,cy+sy*sc,1.4*sc,0,6.283),ctx.fill();
+    // Silver hair + luminous face + lunar crown diadem
+    ctx.fillStyle='#dbe8ff';ctx.beginPath();ctx.ellipse(0,cy-16*sc,11*sc,15*sc,0,0,6.283);ctx.fill();
+    ctx.fillStyle='#f5ece6';ctx.beginPath();ctx.arc(0,cy-18*sc,7.5*sc,0,6.283);ctx.fill();
+    ctx.fillStyle='#3b6ec4';ctx.fillRect(-3.4*sc,cy-19*sc,2*sc,2*sc);ctx.fillRect(1.4*sc,cy-19*sc,2*sc,2*sc);
+    ctx.strokeStyle='#ffe694';ctx.lineWidth=2.2*sc;ctx.beginPath();ctx.arc(0,cy-28*sc,6.5*sc,Math.PI*.15,Math.PI*.85);ctx.stroke();
+    // Crescent moon staff held at left
+    ctx.strokeStyle='#e8c468';ctx.lineWidth=2.4*sc;ctx.beginPath();ctx.moveTo(-20*sc,cy+34*sc);ctx.lineTo(-24*sc,cy-36*sc);ctx.stroke();
+    ctx.fillStyle='#fff6d2';ctx.beginPath();ctx.arc(-24*sc,cy-40*sc,4.8*sc,0,6.283);ctx.fill();
+    // Astrael (Star God companion, orbiting right & aloft) connected by constellation thread!
+    const ax=36*sc+Math.sin(now*2.2)*5*sc,ay=cy-24*sc+Math.cos(now*2.6)*6*sc;
+    ctx.strokeStyle='rgba(255,230,148,.65)';ctx.lineWidth=1.2*sc;ctx.setLineDash([4*sc,4*sc]);
+    ctx.beginPath();ctx.moveTo(8*sc,cy-8*sc);ctx.lineTo(ax,ay);ctx.stroke();ctx.setLineDash([]);
+    // Astrael's winged star silhouette & 6-point supernova halo
+    const wg=Math.sin(now*5.2)*4*sc;
+    for(const sg of[-1,1]){
+      ctx.fillStyle='rgba(255,232,158,.78)';ctx.beginPath();ctx.moveTo(ax,ay-2*sc);ctx.quadraticCurveTo(ax+sg*20*sc,ay-16*sc-wg,ax+sg*16*sc,ay+4*sc-wg*.4);ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle='#ffe899';ctx.beginPath();
+    for(let k=0;k<12;k++){const a=k*.5236+now*.8,r=(k%2?5:12)*sc;if(k===0)ctx.moveTo(ax+Math.cos(a)*r,ay+Math.sin(a)*r);else ctx.lineTo(ax+Math.cos(a)*r,ay+Math.sin(a)*r)}
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(ax,ay,4.2*sc,0,6.283);ctx.fill();
+    return;
+  }
+
+  if(id==='god_jester'){
+    // HARLEKIN, BELL-STRING PUPPETEER — Tall checkered jester pulling taut golden strings over 2 animated dancing wooden puppets!
+    const sway=Math.sin(now*2.6)*4.5*sc,stL=Math.sin(e.wp*1.5)*4*sc;
+    const tx=sway*.35,ty=-54*sc-bob*.6;
+    // Overhead floating marionette wooden crossbar & taut golden strings to 2 dancing puppets!
+    const barY=-124*sc-bob*.4,barTilt=Math.sin(now*2.6)*.14;
+    ctx.save();ctx.translate(tx,barY);ctx.rotate(barTilt);
+    ctx.fillStyle='#593524';ctx.strokeStyle='#ffd466';ctx.lineWidth=1.6*sc;
+    ctx.fillRect(-46*sc,-4*sc,92*sc,8*sc);ctx.strokeRect(-46*sc,-4*sc,92*sc,8*sc);
+    ctx.fillRect(-4*sc,-12*sc,8*sc,24*sc);ctx.strokeRect(-4*sc,-12*sc,8*sc,24*sc);
+    ctx.restore();
+    // 2 animated wooden dancing puppets flanking Harlekin
+    for(const sg of[-1,1]){
+      const px=sg*44*sc+Math.sin(now*4.5+sg)*5*sc,py=-28*sc-Math.abs(Math.sin(now*5.2+(sg>0?1.5:0)))*12*sc;
+      // Taut golden marionette strings down from crossbar
+      ctx.strokeStyle='rgba(255,222,110,.8)';ctx.lineWidth=1.1*sc;
+      ctx.beginPath();
+      ctx.moveTo(tx+sg*42*sc,barY+3*sc);ctx.lineTo(px,py-16*sc);
+      ctx.moveTo(tx+sg*30*sc,barY+3*sc);ctx.lineTo(px-8*sc,py-4*sc);
+      ctx.moveTo(tx+sg*50*sc,barY+3*sc);ctx.lineTo(px+8*sc,py-4*sc);
+      ctx.stroke();
+      // Puppet wooden body, limbs & tiny cone hat
+      ctx.fillStyle='#b88b5a';ctx.strokeStyle='#2e1a0f';ctx.lineWidth=1*sc;
+      ctx.fillRect(px-6*sc,py-10*sc,12*sc,16*sc);ctx.strokeRect(px-6*sc,py-10*sc,12*sc,16*sc);
+      ctx.fillStyle=sg<0?'#b82c58':'#2c68b8';ctx.fillRect(px-6*sc,py-10*sc,6*sc,16*sc);
+      ctx.fillStyle='#e8d6b8';ctx.beginPath();ctx.arc(px,py-16*sc,5.6*sc,0,6.283);ctx.fill();ctx.stroke();
+      ctx.fillStyle=sg<0?'#ff7ab8':'#f2e25c';ctx.beginPath();ctx.moveTo(px-5*sc,py-20*sc);ctx.lineTo(px,py-30*sc);ctx.lineTo(px+5*sc,py-20*sc);ctx.closePath();ctx.fill();
+      if(cast){ctx.fillStyle='#f2e25c';ctx.beginPath();ctx.arc(px,py-4*sc,4*sc,0,6.283);ctx.fill()}
+    }
+    // Tall slender boots bouncing playfully
+    ctx.fillStyle='#1f1224';ctx.strokeStyle='#ffd466';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.roundRect(-12*sc,-24*sc-stL,9*sc,25*sc,3*sc);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.roundRect(3*sc,-24*sc+stL,9*sc,25*sc,3*sc);ctx.fill();ctx.stroke();
+    // Split checkered crimson & ivory harlequin doublet
+    ctx.fillStyle=e.fl>0?'#fff':'#9e1f44';ctx.strokeStyle=eInk;ctx.lineWidth=1.5*sc;
+    ctx.beginPath();ctx.moveTo(tx-18*sc,ty-22*sc);ctx.lineTo(tx+18*sc,ty-22*sc);ctx.lineTo(tx+13*sc,ty+28*sc);ctx.lineTo(tx-13*sc,ty+28*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Ivory diamond harlequin checkerboard overlay
+    ctx.fillStyle=e.fl>0?'#fff':'#f2ead8';
+    for(const [dx,dy] of [[-7,-12],[7,-12],[0,-2],[-7,8],[7,8],[0,18]]){
+      ctx.beginPath();ctx.moveTo(tx+dx*sc,ty+(dy-6)*sc);ctx.lineTo(tx+(dx+6)*sc,ty+dy*sc);ctx.lineTo(tx+dx*sc,ty+(dy+6)*sc);ctx.lineTo(tx+(dx-6)*sc,ty+dy*sc);ctx.closePath();ctx.fill();
+    }
+    // Dramatic jagged black-and-gold ruffled collar
+    ctx.fillStyle='#1c1224';ctx.strokeStyle='#ffd466';ctx.lineWidth=1.3*sc;
+    ctx.beginPath();
+    for(let k=0;k<=8;k++){const cx=tx+(-22+k*5.5)*sc,cy=ty-20*sc+(k%2?8:0)*sc;if(k===0)ctx.moveTo(cx,cy-6*sc);else ctx.lineTo(cx,cy)}
+    ctx.lineTo(tx+22*sc,ty-26*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Gloved puppeteer hands raised casting strings
+    const hxOff=(cast?32:26)*sc;
+    for(const sg of[-1,1]){
+      ctx.fillStyle='#f2ead8';ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
+      ctx.beginPath();ctx.arc(tx+sg*hxOff,ty-4*sc-Math.sin(now*4+sg)*5*sc,5.5*sc,0,6.283);ctx.fill();ctx.stroke();
+    }
+    // Split cracked porcelain mask (serene gold left / shadowed violet right!)
+    const hy=ty-34*sc;
+    ctx.fillStyle='#f7f0e2';ctx.strokeStyle=eInk;ctx.lineWidth=1.4*sc;
+    ctx.beginPath();ctx.ellipse(tx,hy,11.5*sc,13.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.save();ctx.beginPath();ctx.rect(tx,hy-15*sc,14*sc,30*sc);ctx.clip();
+    ctx.fillStyle='#4a2666';ctx.beginPath();ctx.ellipse(tx,hy,11.5*sc,13.5*sc,0,0,6.283);ctx.fill();ctx.restore();
+    // Crack line, glowing asymmetric eyes & sinister grin
+    ctx.strokeStyle='#1c0e22';ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.moveTo(tx,hy-13*sc);ctx.lineTo(tx-1.5*sc,hy-2*sc);ctx.lineTo(tx+1.5*sc,hy+13*sc);ctx.stroke();
+    ctx.fillStyle='#f2e25c';ctx.beginPath();ctx.arc(tx-4.5*sc,hy-3*sc,2.6*sc,0,6.283);ctx.fill();
+    ctx.fillStyle='#ff7ab8';ctx.beginPath();ctx.arc(tx+4.5*sc,hy-3*sc,2.6*sc,0,6.283);ctx.fill();
+    ctx.strokeStyle='#1c0e22';ctx.lineWidth=1.6*sc;ctx.beginPath();ctx.arc(tx,hy+3*sc,5.5*sc,.18,Math.PI-.18);ctx.stroke();
+    // Twin-horned jester cap w/ swinging golden bells!
+    for(const sg of[-1,1]){
+      const bl=Math.sin(now*4.8+sg)*3*sc;
+      ctx.fillStyle=sg<0?'#b8244a':'#34225c';ctx.strokeStyle='#ffd466';ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo(tx+sg*2*sc,hy-10*sc);ctx.quadraticCurveTo(tx+sg*22*sc,hy-30*sc,tx+sg*28*sc+bl,hy-12*sc);ctx.quadraticCurveTo(tx+sg*14*sc,hy-12*sc,tx+sg*9*sc,hy-6*sc);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ffd466';ctx.beginPath();ctx.arc(tx+sg*28*sc+bl,hy-12*sc,4*sc,0,6.283);ctx.fill();
+    }
+    return;
+  }
+}
+
 function drawEnemy3D(e){
   const p=proj(e.x,0,e.z),sc=p.s,sx=p.x|0,sy=p.y|0,now=frameNow;
   const bob=Math.sin(e.wp)*(e.id==='wraith'?5.5:e.boss?3.2:2.2)*sc;
@@ -5777,11 +6478,11 @@ function drawEnemy3D(e){
   // Pattern-specific telegraphs during attack wind-up (prog: 0 -> 1)
   if(e.wu>0){
     const prg=Math.max(0,Math.min(1,1-e.wu/Math.max(.1,e.wuM||.44)));
-    if(e.sp==='slam'||e.sp==='b_nova'||e.sp==='b_cleave'){
-      const rr=(e.sp==='b_nova'?112:e.sp==='b_cleave'?96:92)*sc;
-      ctx.strokeStyle='rgba(255,107,82,.9)';ctx.lineWidth=2.2;
+    if(e.sp==='slam'||e.sp==='b_nova'||e.sp==='b_cleave'||e.sp==='b_sig'){
+      const rr=(e.sp==='b_sig'?126:e.sp==='b_nova'?112:e.sp==='b_cleave'?96:92)*sc;
+      ctx.strokeStyle=e.gb?(ELEMS[e.elType]?.c||'#ffe07a'):'rgba(255,107,82,.9)';ctx.lineWidth=2.4;
       ctx.beginPath();ctx.ellipse(0,0,rr,rr*.34,0,0,6.283);ctx.stroke();
-      ctx.fillStyle='rgba(255,95,70,.24)';
+      ctx.fillStyle=e.gb?'rgba(255,224,122,.2)':'rgba(255,95,70,.24)';
       ctx.beginPath();ctx.ellipse(0,0,rr*prg,rr*.34*prg,0,0,6.283);ctx.fill();
     }else if(e.sp==='lunge'||e.sp==='sdash'){
       ctx.strokeStyle=e.sp==='sdash'?'rgba(140,224,255,.95)':'rgba(255,155,72,.92)';ctx.lineWidth=(e.sp==='sdash'?5:3.5)*sc;
@@ -5827,6 +6528,8 @@ function drawEnemy3D(e){
     ctx.fillStyle='rgba(255,255,255,.42)';ctx.beginPath();ctx.ellipse(-3*sc,-55*sc+bob,4*sc,2.5*sc,-.3,0,6.283);ctx.fill();
     ctx.strokeStyle='rgba(242,216,138,.62)';ctx.lineWidth=1.6*sc;ctx.beginPath();ctx.ellipse(0,-56*sc+bob,16*sc,4.2*sc,-.15,Math.PI,6.283);ctx.stroke();
     if(cs>-.15){ctx.fillStyle='#1d181a';ctx.fillRect(sn*3*sc-5*sc,-51*sc+bob,3.2*sc,4.2*sc);ctx.fillRect(sn*3*sc+2*sc,-51*sc+bob,3.2*sc,4.2*sc);ctx.fillStyle=rc;ctx.fillRect(sn*3*sc-4*sc,-50*sc+bob,1.5*sc,2*sc);ctx.fillRect(sn*3*sc+3*sc,-50*sc+bob,1.5*sc,2*sc)}
+  }else if(e.gb){
+    drawGodBoss3D(e,sc,now,base,hi,lo,bob,eInk);
   }else if(e.boss){
     ctx.globalAlpha=.52;ctx.drawImage(glC,-74*sc,-132*sc-bob,148*sc,148*sc);ctx.globalAlpha=1;
     // Rotating floating rune halo behind head
@@ -6354,7 +7057,7 @@ function render(){
         ctx.fillStyle='#ff9a42';ctx.beginPath();ctx.moveTo(cx+bx-6,gMid-29);ctx.quadraticCurveTo(cx+bx,gMid-46+flk,cx+bx+6,gMid-29);ctx.closePath();ctx.fill();
         ctx.fillStyle='#fff4c4';ctx.beginPath();ctx.moveTo(cx+bx-3,gMid-29);ctx.quadraticCurveTo(cx+bx,gMid-38+flk,cx+bx+3,gMid-29);ctx.closePath();ctx.fill();
       }
-      drawHero3D(0,0,0,Math.sin(now*.55)*.38,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,evil:S.al<=-20},now*.9,0,S.prU&&cutIdx===2?1:0,0,camPr.cutS,'');
+      drawHero3D(0,0,0,Math.sin(now*.55)*.38,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,grim:!!S.grimoire,evil:S.al<=-20},now*.9,0,S.prU&&cutIdx===2?1:0,0,camPr.cutS,'');
       gMid=prevG;
     }else{
       const cl=CLASSES[crCfg.cls]||CLASSES.warden,pl=PALS[crCfg.pal]||PALS[0],prevG=gMid;
@@ -6540,7 +7243,7 @@ function render(){
         if(a.moodT>0)drawMoodIcon(a.x,104,a.z,a.mood,now,.82);
       }
     }else{
-      drawHero3D(P.x,0,P.z,P.yaw,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:P.prOn?(S.al<=-20?'#ff6473':'#ffe38c'):st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,evil:S.al<=-20},P.wp,P.castT>0?1-P.castT/.25:0,P.prOn,P.hf>0,1,'');
+      drawHero3D(P.x,0,P.z,P.yaw,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:P.prOn?(S.al<=-20?'#ff6473':'#ffe38c'):st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,grim:!!S.grimoire,evil:S.al<=-20},P.wp,P.castT>0?1-P.castT/.25:0,P.prOn,P.hf>0,1,'');
       if(P.moodT>0&&P.mood)drawMoodIcon(P.x,104,P.z,P.mood,now,.9);
     }
   }
@@ -7466,6 +8169,8 @@ function openGodTalk(gd){
     const rg=140+S.mf*22;S.g+=rg;S.sh+=3;S.gods.fv[gd.id]=(S.gods.fv[gd.id]||0)+2;grantXP(120);
     sfx.pr();save();tst(`${gd.n}'s tribute: +${rg}● +3◆ +2 Favor!`);enterGodRealm();
   });
+  mk('good','Sanctum Bosses (N / H / E)','6 large specialized bosses · Book of the Dead & Galaxy',openGodBosses);
+  if(S.galaxyU)mk('','Open Galaxy Constellations',`${fmtN(S.stardust||0)} Stardust · 18 star formations`,()=>openBase('galaxy'));
   mk('','Open Divine Upgrades',`Spend ${gd.n} Favor on permanent boons`,()=>openBase('gods'));
   mk('','Enter Spires of Hell (Lv 50+)',(S.lv>=50||S.mf>=50)?`Endless tower · Best R${S.spireBest||0}`:'Requires Level 50 or Floor 50',()=>{if(S.lv>=50||S.mf>=50)startSpire();else{tst('Reach Level 50 to unseal the Spires!');enterGodRealm()}});
   mk('','Step Back','Continue walking the God Realm',()=>enterGodRealm());
@@ -7482,7 +8187,9 @@ function openExtraNpc(npc){
   if(npc.id==='sable')mk('good','Open Enemy Codex','Inspect elements, weaknesses & attack moves',()=>openBase('codex'));
   else if(npc.id==='torin')mk('good','Soul-Anvil Rite (90● 2◆)','Kindle a bespoke Anvil-Born blade or vestment',()=>{if(S.g<90||S.sh<2){tst('Need 90● 2◆');npc.realm==='gods'?enterGodRealm():enterHub();return}S.g-=90;S.sh-=2;const fg=aiForgeItem(Math.random()<.55,0,true);evTrack('aiForge',1);sfx.ch();save();tst(`Anvil-Born: ${RAR[fg.rar].n} ${fg.it.n}!`);openBase('inv')});
   else if(npc.id==='sera')mk('good','Open World Map','See Quest Pins, Side Areas & Spires',()=>openBase('map'));
-  else if(npc.id==='malak')mk('good','Enter Spires of Hell (Lv 50+)',(S.lv>=50||S.mf>=50)?`Challenge the Tower · Best R${S.spireBest||0}`:'Reach Level 50 or Floor 50 first',()=>{if(S.lv>=50||S.mf>=50)startSpire();else{tst('Locked until Level 50!');enterGodRealm()}});
+  else if(npc.id==='nyra'){mk('good','Sanctum Bosses (N / H / E)','Challenge all 6 God-Realm bosses on Normal, Hard & Egregious',openGodBosses);if(S.galaxyU)mk('','Open Galaxy Constellations',`${fmtN(S.stardust||0)} Stardust · 18 star formations`,()=>openBase('galaxy'))}
+  else if(npc.id==='malak'){mk('','Sanctum Bosses (N / H / E)','Challenge Arachne, Nemea-Vire, Veyra’s Gaze, Codex Mortis, Selene & Harlekin',openGodBosses)}
+  if(npc.id==='malak')mk('good','Enter Spires of Hell (Lv 50+)',(S.lv>=50||S.mf>=50)?`Challenge the Tower · Best R${S.spireBest||0}`:'Reach Level 50 or Floor 50 first',()=>{if(S.lv>=50||S.mf>=50)startSpire();else{tst('Locked until Level 50!');enterGodRealm()}});
   mk('','Farewell','Return to sanctuary',()=>npc.realm==='gods'?enterGodRealm():enterHub());
   $('dlg-ov').classList.add('open');
 }
@@ -7685,7 +8392,7 @@ function renderHub(){
       if(pr.emT>0&&pr.em)drawEmoteBubble(pr.x,96,pr.z,pr.em);
     }else{
       const hn=S.ac.gu?S.ac.gu.name:S.ac.name;
-      drawHero3D(P.x,0,P.z,P.yaw,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:P.prOn?(S.al<=-20?'#ff6473':'#ffe38c'):st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,evil:S.al<=-20},P.wp,0,P.prOn,0,1,S.title?`${hn} · ${S.title}`:hn);
+      drawHero3D(P.x,0,P.z,P.yaw,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:P.prOn?(S.al<=-20?'#ff6473':'#ffe38c'):st.col,wep:st.cl.wep,wepId:S.eqW,armId:S.eqA,wRar:st.wRar,aRar:st.aRar,helm:S.helm,back:S.back||'cape',aura:S.aura||'none',build:S.build||'norm',head:S.head||'round',hgt:S.hgt||'avg',hair:S.hair||'short',hairC:S.hairC|0,flair:S.flair??1,grim:!!S.grimoire,evil:S.al<=-20},P.wp,0,P.prOn,0,1,S.title?`${hn} · ${S.title}`:hn);
       if(P.moodT>0&&P.mood)drawMoodIcon(P.x,108,P.z,P.mood,now,.9);
       if(heroEm.t>0&&heroEm.tx)drawEmoteBubble(P.x,heroEm.t>0&&P.moodT>0?126:96,P.z,heroEm.tx);
     }
@@ -8020,7 +8727,7 @@ function drawItemPreview(cid='pv-cv',wOverride='',aOverride='',yawOverride=null,
     gMid=isItem?Math.round(ch*.82):Math.round(ch*.86);
     const yaw=yawOverride!=null?yawOverride:(isInv?invState.yaw:(isItem?0.65:0.45));
     const sc=isInv?(isItem?1.32:1.12):(isItem?1.22:.96);
-    drawHero3D(0,0,0,yaw,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:st.col,wep:st.cl.wep,wepId:wId,armId:aId,wRar:wR,aRar:aR,helm:S.helm,evil:S.al<=-20},0,isItem&&(isInv?invState.focus!=='a':pvItem.k==='w')?.42:0,0,0,sc,'');
+    drawHero3D(0,0,0,yaw,{arm:st.pl.arm,cape:st.pl.cape,trim:st.pl.trim,glow:st.col,wep:st.cl.wep,wepId:wId,armId:aId,wRar:wR,aRar:aR,helm:S.helm,grim:!!S.grimoire,evil:S.al<=-20},0,isItem&&(isInv?invState.focus!=='a':pvItem.k==='w')?.42:0,0,0,sc,'');
   }finally{
     ctx=sv.ctx;vw=sv.vw;vh=sv.vh;gMid=sv.gMid;camX=sv.camX;camZOff=sv.camZOff;
   }
@@ -8047,6 +8754,7 @@ const TAB_HINTS={
   map:'World Map: pulsing Quest Pins, Side Areas, Campaign Acts, God Realm & Spires of Hell.',
   codex:'Bestiary: inspect all 18 enemies & 10 bosses, elements, weaknesses, attacks & lore.',
   gods:'Play god chapters for permanent relics & spend Favor on blessings.',
+  galaxy:'Ignite 18 real star formations with Stardust (unlocked by Selene & Astrael).',
   pets:'Adopt fairytale creatures that fight beside you in 3D depth.',
   mkt:'Buy new weapons & armor eras — each visibly changes your 3D hero.',
   shrine:'100-Floor Descent Mode, 7-Bell path, oaths & permanent Sigils.',
@@ -8452,6 +9160,57 @@ function rBase(t){
     b.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>openDlg(x.dataset.st));
     b.querySelectorAll('[data-gu]').forEach(x=>x.onclick=()=>{const c=+x.dataset.c,gk=x.dataset.gk;if((S.gods.fv[gk]||0)<c)return tst('Need more Favor');S.gods.fv[gk]-=c;S.gods.u[x.dataset.gu]=(S.gods.u[x.dataset.gu]||0)+1;sfx.pr();save();rBase(t)});
     b.querySelectorAll('[data-gs]').forEach(x=>x.onclick=()=>{if(S.sg<1)return tst('Need 1✦');S.sg--;S.gods.u[x.dataset.gs]=(S.gods.u[x.dataset.gs]||0)+1;sfx.pr();save();rBase(t)});
+  }else if(t==='galaxy'){
+    if(!S.galaxyU){
+      b.innerHTML=`<div class="gal-hero">
+        <div class="kck" style="color:#a8c8ff;margin-top:0">Sealed Celestial Firmament</div>
+        <h3 style="margin:2px 0 6px;font-size:17px;color:#fff4d4">★ Galaxy Constellations</h3>
+        <div class="mut" style="font-size:11px;line-height:1.45;max-width:440px;margin:0 auto 12px">Vanquish <strong style="color:#a6d8ff">Selene &amp; Astrael, the Moon &amp; Stars</strong> in the Realm of Gods to unseal all <strong style="color:#ffe694">18 Real Star Formations</strong> (12 Zodiac + 6 Major Constellations) and ignite permanent celestial upgrades using Stardust!</div>
+        <div class="gal-grid" style="opacity:.48;pointer-events:none;margin-bottom:12px">${GALAXY_STARS.slice(0,6).map(x=>`<div class="gal-card">${starSvg(x,0)}<div style="font-size:10px;font-weight:800;color:#d6e4ff">${x.n}</div><div class="mut" style="font-size:8.5px">${x.sub}</div></div>`).join('')}</div>
+        <div class="row" style="justify-content:center;gap:8px">
+          <button class="btn p" id="gal-go-gods">✦ Enter God Realm &amp; Sanctum Bosses</button>
+        </div>
+      </div>`;
+      b.querySelector('#gal-go-gods').onclick=()=>{$('base-ov').classList.remove('open');enterGodRealm();openGodBosses()};
+      return;
+    }
+    const sd=S.stardust||0,totRk=GALAXY_STARS.reduce((a,x)=>a+((S.stars&&S.stars[x.id])||0),0),maxRk=GALAXY_STARS.length*5;
+    const gClearN=GOD_BOSSES.filter(g=>(S.godBossTier&&S.godBossTier[g.id]||0)>=1).length;
+    const gClearH=GOD_BOSSES.filter(g=>(S.godBossTier&&S.godBossTier[g.id]||0)>=2).length;
+    const gClearE=GOD_BOSSES.filter(g=>(S.godBossTier&&S.godBossTier[g.id]||0)>=3).length;
+    const mkStarGrid=grp=>`<div class="gal-grid">${GALAXY_STARS.filter(x=>x.grp===grp).map(x=>{
+      const rk=(S.stars&&S.stars[x.id])||0,cost=x.b+rk*x.s,can=rk<5&&sd>=cost;
+      return`<div class="gal-card ${rk>0?'lit':''}" style="${rk>0?`border-color:${x.c}`:''}">
+        ${starSvg(x,rk>0)}
+        <div class="sp" style="width:100%"><strong style="font-size:10.5px;color:${rk>0?x.c:'#dbe6ff'}">${x.n}</strong><span class="mn" style="font-size:8.5px;color:${rk>=5?'#ffe694':'var(--mut)'}">${rk}/5</span></div>
+        <div class="mut" style="font-size:8.5px">${x.sub}</div>
+        <div style="font-size:8.5px;color:${rk>0?'#efe6ff':'var(--mut)'};margin:2px 0 4px">${x.d}</div>
+        <button class="btn sm ${can?'p':''} fw" data-star="${x.id}" ${rk>=5||!can?'disabled':''} style="font-size:9px;padding:4px 5px">${rk>=5?'MAX ★':`${cost} Stardust`}</button>
+      </div>`;
+    }).join('')}</div>`;
+    b.innerHTML=`<div class="gal-hero">
+      <div class="sp" style="flex-wrap:wrap;gap:8px;text-align:left">
+        <div>
+          <div class="kck" style="color:#a8c8ff;margin:0">Celestial Upgrade Vault</div>
+          <div style="font-size:18px;font-weight:900;color:#fff4d4;margin-top:2px">★ ${fmtN(sd)} <span style="font-size:12px;color:#b8d4ff">Stardust</span></div>
+          <div class="mut" style="font-size:9.5px">Constellations lit: <strong>${totRk}/${maxRk}</strong> · Sanctum Clears: N ${gClearN}/6 · H ${gClearH}/6 · E ${gClearE}/6</div>
+        </div>
+        <button class="btn sm p" id="gal-boss">✦ Challenge Sanctum Bosses</button>
+      </div>
+    </div>
+    ${S.grimoire?`<div class="card acc" style="border-left-color:#b878ff;background:linear-gradient(125deg,rgba(48,22,74,.55),rgba(18,12,26,.9))"><div class="sp"><div><strong style="color:#e5c8ff;font-size:13px">📖 Book of the Dead · Bound Grimoire</strong><div class="mut" style="font-size:9.5px">+18% Spell Power · +12pp Crit · Fires homing Spectral Ink Bolts on every spell cast &amp; orbits your hero!</div></div><span class="tag r4">ACTIVE</span></div></div>`:''}
+    <div class="kck" style="color:#c8dcff">12 Zodiac Star Formations</div>
+    ${mkStarGrid('Zodiac')}
+    <div class="kck" style="color:#ffe394">6 Major Northern Constellations</div>
+    ${mkStarGrid('Major')}`;
+    b.querySelector('#gal-boss').onclick=()=>{$('base-ov').classList.remove('open');enterGodRealm();openGodBosses()};
+    b.querySelectorAll('[data-star]').forEach(x=>x.onclick=()=>{
+      const id=x.dataset.star,st=GALAXY_STARS.find(z=>z.id===id);if(!st)return;
+      if(!S.stars)S.stars={};
+      const rk=S.stars[id]||0,cost=st.b+rk*st.s;
+      if(rk>=5||((S.stardust||0)<cost))return tst('Need more Stardust');
+      S.stardust-=cost;S.stars[id]=rk+1;_sDirty=true;sfx.spire();save();tst(`${st.n} ignited → Rank ${rk+1}/5!`);rBase('galaxy');
+    });
   }else if(t==='pets'){
     const actH=activeHumanComps();
     const humanHtml=`<div class="card" style="border-color:#9ec0de"><div class="sp"><div><h3>Human Fellowship (${S.party.length}/3 Active Solo)</h3><div class="mut" style="font-size:10px">Only active followers gather by the Fellowship &amp; Pets alcove in the Hall — the rest wait here to keep base clear. Auto-yields slots to Co-Op friends (${Math.max(0,3-peers.size)} open).</div></div><span class="tag r3">${actH.length} Out</span></div></div>`+
@@ -9145,6 +9904,8 @@ _syncAppUI();
 // Chat (Global 1–5000 / Local / Friends) & Start-Up Events wiring
 $('b-chat')?.addEventListener('click',()=>openChatOv());
 $('b-ev')?.addEventListener('click',openEvOv);
+$('b-gboss')?.addEventListener('click',openGodBosses);
+$('b-gal')?.addEventListener('click',()=>openBase('galaxy'));
 $('mp-chat')?.addEventListener('click',()=>{$('mp-ov').classList.remove('open');openChatOv()});
 $('mp-ev')?.addEventListener('click',()=>{$('mp-ov').classList.remove('open');openEvOv()});
 $('chat-x')?.addEventListener('click',closeChatOv);
