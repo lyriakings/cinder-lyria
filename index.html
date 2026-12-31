@@ -330,8 +330,19 @@ body:not(.in-hub) #soc-bar{display:none!important}
 @media (max-width:640px){#set-chip{display:none!important}}
 #hud{padding:6px 10px}
 .hb .ib{padding:5px 9px;font-size:10px}
-#hub-bar{background:rgba(12,10,14,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px 6px;border-radius:12px}
-#hub-dock{padding:6px 8px;gap:6px;background:rgba(12,10,14,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#hub-bar{background:linear-gradient(180deg,rgba(16,13,18,.84),rgba(11,9,14,.92));border:1px solid rgba(255,240,210,.11);padding:5px 6px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.38)}
+#hub-dock{padding:6px 8px;gap:6px;background:linear-gradient(180deg,rgba(16,13,18,.9),rgba(10,8,12,.96));border:1px solid rgba(255,240,210,.12);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+/* v15: Easy-on-the-eyes obsidian hierarchy & live boss portrait */
+:root{--bg:#0d0b0d;--p1:#151214;--p2:#1d181a;--ln:rgba(245,228,195,.14);--ln2:rgba(245,228,195,.09);--ink:#f5efe6;--mut:#b5a795}
+#hud{background:linear-gradient(180deg,#181417,#120f12);border-bottom:1px solid rgba(245,228,195,.12)}
+.card,.m-upg,.m-item{border-color:rgba(245,228,195,.1)!important;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.dlg-box{background:linear-gradient(180deg,#1c171b,#110e12);border:1px solid rgba(235,205,130,.32);box-shadow:0 18px 48px rgba(0,0,0,.72)}
+.dlg-box .dc{min-height:42px;transition:transform .08s,border-color .14s;background:rgba(28,23,28,.88)}
+.dlg-box .dc:active{transform:scale(.98)}
+.gb-port-wrap{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,240,210,.12);margin-bottom:8px}
+#gb-port{width:96px;height:96px;border-radius:10px;flex-shrink:0;border:1px solid rgba(255,240,210,.16);background:#0c0912;display:block}
+.gb-bubble{padding:8px 11px;border-radius:10px;background:rgba(255,250,240,.04);border:1px solid rgba(255,240,210,.09);font-size:12px;line-height:1.5;color:#f4ece0}
+.gb-bubble p{margin:0 0 6px}.gb-bubble p:last-child{margin:0}
 .hd-btn{padding:6px 10px;font-size:10.5px}
 .base-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .base-cat{position:relative;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(20,16,20,.82);color:rgba(235,226,210,.76);font:800 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:.16s}
@@ -1178,30 +1189,64 @@ const RELICS={
 // 6 Specialized Large God-Realm Bosses (challenged inside the Realm of Gods!)
 const GOD_BOSSES=[
   {id:'god_spider',   n:'Arachne, the Loom-Mother',       tag:'Giant Spider',      stage:'The Broken Loom-Vault',        lv:22, c:'#4a2c4f',elType:'briar',weak:'ember',res:'briar',sig:'g_web',      r:40,h:112, dust:22,g:420,sh:8, sg:1, moves:'Venom Fan · Web Snare · Brood Leap', lore:'Eight-legged weaver of cracked fate-threads suspended beneath the marble rafters of the God Realm.',
-    banter:['"Do you hear the Seven Bells tremble, little Bell-Keeper? It was MY silk that bound Lyria’s Loom before Sorin lit the first lantern."','"Every mortal who climbed past Floor 50 thought themselves free—yet here you dangle in the same golden thread."'],
-    banterEgr:'"You dare return to my Loom on Egregious terms? Then I will spin your marrow into the rafters."',
+    banter:['"Do you hear the Seven Bells tremble, little Bell-Keeper? I am Arachne—the Loom-Mother whose silk bound Lyria’s tapestry before Sorin ever struck a match."','"Every soul that climbs above Floor 50 boasts of freedom… yet you still twitch on my golden thread."'],
+    choices:[
+      {lbl:'"I came to mend Lyria’s loom, not tear it."', al:2, rep:'"Mercy? How brittle. Every saint who walked into my vault left only silver dust for my spindle."'},
+      {lbl:'"Cut the sermon, spider. I’ll burn your web."', al:-2, rep:'"Defiant little ember! Let us see how brightly you hiss once my venom cools your throat."'}
+    ],
+    banterEgr:'"Back in my rafters on Egregious terms? Then I will spin your marrow into the Loom itself."',
     p2:'"Break my silk? I will weave your heartbeat to a halt!"'},
-  {id:'god_chimera',  n:'Nemea-Vire, the Serpent-Mane',   tag:'Lion · Snake Head', stage:'The Solar Caldera',            lv:28, c:'#8f4d24',elType:'ember',weak:'frost',res:'ember',sig:'g_chimera',  r:44,h:126, dust:30,g:640,sh:10,sg:2, moves:'Viper Fang · Solar Roar · Flame Rake', lore:'A colossal bronze-gold lion crowned with a living horned viper, forged from Solis’s wrath and Brekkan’s venom.',
-    banter:['"Two crowns could not agree on how to judge you, Bell-Keeper—so the Court welded Dawn’s lion to Eclipse’s serpent."','"Kneel in the ashes of the Caldera. My fang strikes before the first cinder hits your greaves."'],
-    banterEgr:'"You have survived normal steel and cruel fire. Now taste the eclipsed sun itself."',
+  {id:'god_chimera',  n:'Nemea-Vire, the Serpent-Mane',   tag:'Lion · Snake Head', stage:'The Solar Caldera',            lv:28, c:'#7a4b24',elType:'ember',weak:'frost',res:'ember',sig:'g_chimera',  r:44,h:126, dust:30,g:640,sh:10,sg:2, moves:'Viper Fang · Solar Roar · Flame Rake', lore:'An ancient bronze-armored lion crowned with a living horned viper, forged from Solis’s wrath and Brekkan’s venom.',
+    banter:['"I am Nemea-Vire—sovereign beast of the Caldera. Dawn forged this lion’s chest, and Eclipse grafted the basilisk’s fang to its throat."','"Two gods argued over how to end the Bell-Keeper. So they sent both crowns fused into one jaw."'],
+    choices:[
+      {lbl:'"A beast bound by two gods deserves rest."', al:2, rep:'"Rest? You mistake my fury for pain. I am the sentence Solis himself was too proud to sign."'},
+      {lbl:'"Two heads just mean twice the trophy."', al:-2, rep:'"Bold talk from soft flesh! Come—feel Dawn’s claw shatter your shield and Eclipse’s fang kiss your vein."'}
+    ],
+    banterEgr:'"You survived iron and ember. Now kneel before the eclipsed sun itself."',
     p2:'"Hear Dawn roar—and choke on the viper’s bite!"'},
   {id:'god_hand',     n:'Veyra’s Gaze, the Astral Palm',  tag:'Eye-Palm Hand',     stage:'The Astral Ocular Rift',       lv:34, c:'#3c285e',elType:'void', weak:'holy', res:'void', sig:'g_hand',     r:42,h:136, dust:38,g:880,sh:12,sg:2, moves:'Eye Beam · Spell Sigils · Void Grasp', lore:'A monumental floating sorcerer’s hand whose blinking golden palm-eye weaves forbidden void geometry.',
-    banter:['"Do not avert your eyes. This palm held the ledger when Lyria split in two, and every oath you broke is written in my creases."','"Step closer, tiny spark. Let me read whether your soul tilts toward mercy—or hunger."'],
-    banterEgr:'"Even the gods blink when the Rift widens. You will not look away alive."',
+    banter:['"Do not look away. I am Veyra’s Gaze—the ledger-hand of the Rift. When Lyria fractured, every oath you kept or broke was inked into my palm."','"My pupil sees past steel, past prayer, straight to the tremor behind your ribs."'],
+    choices:[
+      {lbl:'"Then read my vow—I carry the Bells to heal."', al:2, rep:'"A warm pulse inside cold marble… fascinating. Still, compassion shatters easily under a closed fist."'},
+      {lbl:'"Stare all you like. You’re about to blink."', al:-2, rep:'"Delicious arrogance. When my fingers curl around your shadow, we will see who closes their eyes first."'}
+    ],
+    banterEgr:'"Even the gods avert their gaze when the Rift widens. You will not look away alive."',
     p2:'"OPEN WIDE! Witness the void behind every prayer!"'},
   {id:'god_book',     n:'Codex Mortis, Book of the Dead', tag:'Grimoire · Drops!', stage:'The Ossuary Scriptorium',      lv:40, c:'#5e1f2c',elType:'gloom',weak:'holy', res:'gloom',sig:'g_book',     r:38,h:128, dust:44,g:1120,sh:14,sg:3,unlock:'book', moves:'Ink Volley · Soul Seals · Necro Nova', lore:'An ancient iron-bound grimoire that turns its own pages to resurrect echoes. Defeat it to claim it forever!',
-    banter:['"Ah… the Bell-Keeper arrives at the final chapter. The ink inside my margins is brewed from every hero who died before Floor 100."','"Turn my pages if you dare, mortal. If you survive the last line, I will bind myself to your shoulder."'],
-    banterEgr:'"Re-reading a tragedy on Egregious pages? Let the ink swallow your name."',
+    banter:['"Welcome to the final aisle, Bell-Keeper. I am Codex Mortis—written in ash and iron when the first keeper fell before Floor 100."','"Every hero who swore a grand speech now sleeps as a footnote in my margins. Best me, and I will bind myself to your shoulder."'],
+    choices:[
+      {lbl:'"Their names deserve better than a cage of ink."', al:2, rep:'"A noble epigraph! Pray your own chapter does not end in three short lines."'},
+      {lbl:'"Stop talking and hand over your pages."', al:-2, rep:'"Hungry for forbidden ink? Turn my clasps yourself—if your hands survive the curse."'}
+    ],
+    banterEgr:'"Re-reading a tragedy on Egregious margins? Let the dark ink swallow your name."',
     p2:'"CHAPTER FINAL: Unseal the margins—bury the living!"'},
   {id:'god_celestial',n:'Selene & Astrael, Moon & Stars', tag:'Unlocks Galaxy!',   stage:'The Mirror of the Firmament',  lv:46, c:'#294a85',elType:'holy', weak:'void', res:'holy', sig:'g_celestial',r:46,h:146, dust:68,g:1480,sh:18,sg:4,unlock:'galaxy',moves:'Lunar Crescent · Starfall · Eclipse Halo', lore:'Twin sovereign deities of night and constellations. Vanquish them to unseal the Galaxy Upgrade Tab!',
-    banter:['"Selene: So small, to walk across our Mirror carrying borrowed dawn. The constellations remember Lyria’s weeping."','"Astrael: Prove your vow is brighter than a dying star—or be cast below the horizon with the rest."'],
+    banter:['"Selene: Peace, traveler. I am Selene of the Silver Mirror, and this winged fire beside me is Astrael, keeper of the eighteen charts."','"Astrael: Lyria wept before our moon was split. Show us you are worthy to unseal the constellations above."'],
+    choices:[
+      {lbl:'"Trust me with the stars—I will light the dark."', al:2, rep:'"Selene: Gentle words echo loudly on still water. Show us your resolve beneath falling starlight!"'},
+      {lbl:'"Keep your blessing. I’ll take the sky by force."', al:-2, rep:'"Astrael: Then steel yourself against the whole Firmament—no mortal steals a star unscarred!"'}
+    ],
     banterEgr:'"Together: You challenge the Firmament at its zenith? Then witness an eternal eclipse!"',
     p2:'"By Moon and Star—SHATTER THE SKY!"'},
   {id:'god_jester',   n:'Harlekin, Bell-String Puppeteer',tag:'Jester Puppeteer',  stage:'The Gilded Marionette Theater',lv:52, c:'#7a2248',elType:'volt', weak:'briar',res:'volt', sig:'g_jester',   r:40,h:138, dust:60,g:1850,sh:22,sg:4, moves:'Puppet Dance · String Snare · Laughing Orbs', lore:'A grinning porcelain jester pulling golden strings over miniature wooden effigies that leap and crackle.',
-    banter:['"Encore, encore! The Seventh Bell rang and nobody noticed I was pulling Sorin’s sleeve AND Brekkan’s jaw the whole time!"','"Smile for the balcony, Bell-Keeper! Let’s see how gracefully you dance when I tie your ankles to lightning!"'],
+    banter:['"Bravo, bravo! Enter our hero—late for Act Three! Call me Harlekin, humblest stagehand of the Bell-Keepers’ Tragedy."','"Funny secret: Sorin’s prayers and Brekkan’s fury? Same wooden crossbar! I’ve been rehearsing your entrance all century!"'],
+    choices:[
+      {lbl:'"Your theater ends tonight—no one pulls my strings."', al:2, rep:'"Ooh, sharp lines! The balcony loves a rebel—right up until the thunder drops the curtain!"'},
+      {lbl:'"Then dance faster, fool. I’m taking the stage."', al:-2, rep:'"A rival director! Delicious! Try dodging my lightning while your boots learn the waltz!"'}
+    ],
     banterEgr:'"Curtain call on Egregious strings! No net, no mercy—only applause!"',
     p2:'"FINALE! Dance, my little wooden kings—BREAK THEM!"'},
 ];
+const GOD_BOSS_MAP=Object.create(null),GOD_BOSS_IDX=Object.create(null);
+for(let i=0;i<GOD_BOSSES.length;i++){GOD_BOSS_MAP[GOD_BOSSES[i].id]=GOD_BOSSES[i];GOD_BOSS_IDX[GOD_BOSSES[i].id]=i}
+const GOD_STAGE_PALS={
+  god_spider:   {fl:'#191622',hi:'#2f2a42',ln:'#78c896',ac:'#94e8ad'},
+  god_chimera:  {fl:'#26130c',hi:'#522514',ln:'#e09848',ac:'#ffc864'},
+  god_hand:     {fl:'#18102a',hi:'#341f5e',ln:'#b890f0',ac:'#ffe08a'},
+  god_book:     {fl:'#1f111c',hi:'#3d1f38',ln:'#b082e8',ac:'#e5ccff'},
+  god_celestial:{fl:'#0d1c3d',hi:'#1d366b',ln:'#9ad0ff',ac:'#ffe89e'},
+  god_jester:   {fl:'#21101a',hi:'#451c31',ln:'#e8be5a',ac:'#ff86c4'},
+};
 // 18 Real Star Formations (12 Zodiac + 6 Major Northern Constellations) for the Galaxy Upgrade Tab!
 const GALAXY_STARS=[
   // 12 Zodiac
@@ -2600,19 +2645,22 @@ function bakeGodStageBg(gb){
     for(let x=vw;x>=0;x-=42)g.quadraticCurveTo(x-21,54,x-42,26);
     g.closePath();g.fill();g.strokeStyle='#ffd466';g.lineWidth=2;g.stroke();
   }
+  // Baked diagonal atmospheric god-rays & subtle edge vignette (ZERO per-frame GPU cost!)
+  const rayC=GOD_STAGE_PALS[gb.id]?.ac||'#ffe694';
+  g.save();g.globalAlpha=.06;g.fillStyle=rayC;
+  for(const ox of[-120,0,120]){
+    g.beginPath();g.moveTo(cx+ox-24,0);g.lineTo(cx+ox+28,0);g.lineTo(cx+ox+140,hor+60);g.lineTo(cx+ox+40,hor+60);g.closePath();g.fill();
+  }
+  g.restore();
+  const vg=g.createRadialGradient(cx,vh*.45,Math.min(vw,vh)*.22,cx,vh*.5,Math.max(vw,vh)*.72);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.46)');
+  g.fillStyle=vg;g.fillRect(0,0,vw,vh);
 }
 
 function drawGodArenaFloor(gb,now){
   const p0=proj(-AW,0,-AZ,{x:0,y:0,s:1}),p1=proj(AW,0,-AZ,{x:0,y:0,s:1}),p2=proj(AW,0,AZ,{x:0,y:0,s:1}),p3=proj(-AW,0,AZ,{x:0,y:0,s:1});
   const fc=proj(0,0,0,{x:0,y:0,s:1});
-  const pal={
-    god_spider:   {fl:'#1d1926',hi:'#342c44',ln:'#78e08a',ac:'#8ef08a'},
-    god_chimera:  {fl:'#2b140d',hi:'#592514',ln:'#ff9a38',ac:'#ffbe4d'},
-    god_hand:     {fl:'#1b1130',hi:'#3a2266',ln:'#d49eff',ac:'#ffe07a'},
-    god_book:     {fl:'#231320',hi:'#45213d',ln:'#b878ff',ac:'#e8c8ff'},
-    god_celestial:{fl:'#0f1f44',hi:'#213c78',ln:'#a6d8ff',ac:'#ffe694'},
-    god_jester:   {fl:'#24111c',hi:'#4a1e34',ln:'#ffd466',ac:'#ff7ab8'},
-  }[gb.id]||{fl:'#1f1a28',hi:'#382e48',ln:'#ffd466',ac:'#ffe899'};
+  const pal=GOD_STAGE_PALS[gb.id]||GOD_STAGE_PALS.god_spider;
 
   ctx.fillStyle=shadeHex(pal.fl,-34);
   ctx.beginPath();ctx.moveTo(p3.x,p3.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p2.x,p2.y+20);ctx.lineTo(p3.x,p3.y+20);ctx.closePath();ctx.fill();
@@ -2692,7 +2740,7 @@ function drawGodArenaFloor(gb,now){
 }
 
 function bakeBg(){
-  const _gbBg=S.godBossActive?GOD_BOSSES.find(x=>x.id===S.godBossActive):null;
+  const _gbBg=S.godBossActive?GOD_BOSS_MAP[S.godBossActive]:null;
   if(_gbBg){bakeGodStageBg(_gbBg);return;}
   const bi=(S.fl-1)%BIOMES.length,b=BIOMES[bi],alt=S.fl%2,k=`${vw}x${vh}_${S.fl}`;
   if(k===bgKey)return;bgKey=k;bgC.width=vw;bgC.height=vh;
@@ -2805,7 +2853,7 @@ function bakeBg(){
   g.fillStyle=gbg;g.fillRect(0,hor,vw,vh-hor);
 }
 function drawArenaFloor(){
-  const _gbFl=S.godBossActive?GOD_BOSSES.find(x=>x.id===S.godBossActive):null;
+  const _gbFl=S.godBossActive?GOD_BOSS_MAP[S.godBossActive]:null;
   if(_gbFl){drawGodArenaFloor(_gbFl,frameNow);return;}
   const bi=(S.fl-1)%BIOMES.length,b=BIOMES[bi],pat=(S.fl-1)%4;
   const p0=proj(-AW,0,-AZ,{x:0,y:0,s:1}),p1=proj(AW,0,-AZ,{x:0,y:0,s:1}),p2=proj(AW,0,AZ,{x:0,y:0,s:1}),p3=proj(-AW,0,AZ,{x:0,y:0,s:1});
@@ -3807,7 +3855,7 @@ function syncHUD(){
     sT('obj-q',`Floor ${S.fl}`);
     sCl('boss-bar','');
   }else{
-    const _gbH=S.godBossActive?GOD_BOSSES.find(x=>x.id===S.godBossActive):null;
+    const _gbH=S.godBossActive?GOD_BOSS_MAP[S.godBossActive]:null;
     sT('fl-t',_gbH?`${_gbH.stage||'SANCTUM'} · ${(S.godDiff||'norm').toUpperCase()}`:`FL ${S.fl}${dfTag} · ${b.n}`);sT('al-t',al.l);sCl('al-t','ac '+al.c);
     sT('obj-p',mode==='play'&&!cleared&&enemies.length?`${rg.n} · W${wave}/${maxW} · ${enemies.length} left`:`${rg.n} · ${rg.bell} (${S.fl<=100?S.fl+'/100':'FL '+S.fl})`);
     const bs=mode==='play'?enemies.find(e=>e.boss&&e.hp>0):null;
@@ -3818,20 +3866,20 @@ function syncHUD(){
   }
   sT('g-t',fmtN(S.g));sT('s-t',fmtN(S.sh));sT('l-t',fmtN(S.sg));sT('cls-chip',`${st.cl.short} L${S.lv||1}`);sT('set-chip',S.spireOn?`Spire ${S.spireR}`:(st.syn?st.syn.n:st.setChip));
   sCl('b-base',canUp()||(S.sp||0)>0?'ib up':'ib');
-  const sb=document.getElementById('b-snd');if(sb){const on=S.pf.bgm||S.pf.sfx;sb.textContent=on?'♪':'✕';sb.style.opacity=on?'1':'.55'}
+  const _on=S.pf.bgm||S.pf.sfx,_sbT=_on?'♪':'✕',_sbO=_on?'1':'.55';
+  if(!syncHUD._sb)syncHUD._sb=document.getElementById('b-snd');
+  if(syncHUD._sb&&syncHUD._sbT!==_sbT){syncHUD._sbT=_sbT;syncHUD._sb.textContent=_sbT;syncHUD._sb.style.opacity=_sbO}
   sCl('hp-vig',lowHp?'on':'');
   sCl('c-fl',lowHp&&P.fl>0?'cb fl low':'cb fl');
   sT('fl-c',P.fl);
-  const eqS=S.eqSc?SCROLLS.find(x=>x.id===S.eqSc):null;
+  const eqS=S.eqSc?SCROLLS.find(x=>x.id===S.eqSc):null,_eqC=eqS?eqS.c:'';
   sT('ca-s',eqS&&eqS.cast?eqS.cast:st.cl.cast);
-  const caBtn=document.getElementById('c-cast');if(caBtn)caBtn.style.borderColor=eqS?eqS.c:'';
+  if(!syncHUD._ca){syncHUD._ca=document.getElementById('c-cast');syncHUD._s1=document.getElementById('c-s1');syncHUD._s2=document.getElementById('c-s2')}
+  if(syncHUD._eqC!==_eqC){syncHUD._eqC=_eqC;if(syncHUD._ca)syncHUD._ca.style.borderColor=_eqC;if(syncHUD._s1)syncHUD._s1.style.borderColor=_eqC;if(syncHUD._s2)syncHUD._s2.style.borderColor=_eqC}
   const s1Mp=eqS?eqS.mp:16,s1Max=P.s1Max||(eqS?eqS.cd:2.8);
   const s1No=P.mp<s1Mp,s2No=P.mp<28;
   sCl('c-s1',s1No?'cb s1 nop':'cb s1');
-  const s1Btn=document.getElementById('c-s1');
-  if(s1Btn)s1Btn.style.borderColor=eqS?eqS.c:'';
   sT('s1-s',P.s1Cd>.05?`${P.s1Cd.toFixed(1)}s`:s1No?`${s1Mp} MP`:(eqS?eqS.n.split(' ')[0].toUpperCase():st.cl.s1));
-  const s2Btn=document.getElementById('c-s2');if(s2Btn)s2Btn.style.borderColor=eqS?eqS.c:'';
   sCl('c-s2',s2No?'cb s2 nop':'cb s2');sT('s2-s',P.s2Cd>.05?`${P.s2Cd.toFixed(1)}s`:s2No?'28 MP':(eqS&&eqS.s2?eqS.s2:st.cl.s2));
   sT('bl-s',P.blCd>.05?`${P.blCd.toFixed(1)}s`:'SHIFT');
   const isEv=S.al<=-20,evCls=isEv?' evil':'',tag=isEv?'EVIL':'PURE';
@@ -4120,7 +4168,7 @@ function startFl(fl){
     const cap=coopFloorCap();
     if((fl|0)>cap){fl=cap;tst(`Co-Op Sync: Playing FL ${cap} (lowest friend's unlock)`)}
   }
-  const gbObj=S.godBossActive?GOD_BOSSES.find(x=>x.id===S.godBossActive):null;
+  const gbObj=S.godBossActive?GOD_BOSS_MAP[S.godBossActive]:null;
   const sideObj=!gbObj&&S.sideActive?SIDE_AREAS.find(a=>a.id===S.sideActive):null;
   S.fl=gbObj?gbObj.lv:sideObj?sideObj.lv:Math.max(1,fl|0);
   if(!S.spireOn&&!sideObj&&!gbObj&&S.fl>S.mf){S.mf=S.fl;if(typeof evCheckReady==='function')evCheckReady()}
@@ -4191,13 +4239,13 @@ function spawnEnemyUnit(t,hpSc,atkSc,x,z,ePool,el=0){
 }
 function spawnWave(){
   const st=stats(),df=diffObj(),isEnd=!S.spireOn&&S.fl>100;
-  const gbObj=S.godBossActive?GOD_BOSSES.find(x=>x.id===S.godBossActive):null;
+  const gbObj=S.godBossActive?GOD_BOSS_MAP[S.godBossActive]:null;
   if(gbObj){
     const gdK=S.godDiff||'norm',gDM=gdK==='egr'?{t:'EGREGIOUS',hp:3.85,atk:2.05,spd:1.32,cd:.72,defB:32,g:2.8,d:3.5}:gdK==='hard'?{t:'HARD',hp:2.15,atk:1.48,spd:1.18,cd:.84,defB:16,g:1.75,d:2.0}:{t:'NORMAL',hp:1,atk:1,spd:1,cd:1,defB:0,g:1,d:1};
     const gl=Math.max(gbObj.lv,Math.round((S.lv||1)*.96)),pw=Math.max(1,st.pwr/26);
     const lHp=1+(gl-1)*0.21+Math.pow(Math.max(0,gl-1),1.36)*0.036;
     const lAtk=1+(gl-1)*0.125+Math.pow(Math.max(0,gl-1),1.22)*0.017;
-    const gbIdx=Math.max(0,GOD_BOSSES.findIndex(x=>x.id===gbObj.id)),gbTierM=0.78+gbIdx*0.18;
+    const gbIdx=(GOD_BOSS_IDX[gbObj.id]||0),gbTierM=0.78+gbIdx*0.18;
     const mh=Math.round(980*lHp*Math.pow(pw,.42)*gDM.hp*gbTierM);
     const atk=Math.round(31*lAtk*Math.pow(pw,.26)*gDM.atk*(0.88+gbIdx*0.09));
     const bn=gbObj.n+(gdK!=='norm'?` [${gDM.t}]`:'');
@@ -4291,36 +4339,85 @@ function openSpireBlessing(){
   w.appendChild(ex);
   $('dlg-ov').classList.add('open');sfx.spire();
 }
-function openGodBanter(id){
-  const gb=GOD_BOSSES.find(x=>x.id===id);if(!gb)return;
-  mode='paused';pause();clearInputs();
+let _gbPortRaf=0;
+function stopGbPort(){if(_gbPortRaf){cancelAnimationFrame(_gbPortRaf);_gbPortRaf=0}}
+function startGbPort(gb){
+  stopGbPort();
+  const cv=$('gb-port');if(!cv||!cv.getContext)return;
+  const pctx=cv.getContext('2d');if(!pctx)return;
+  const pal=GOD_STAGE_PALS[gb.id]||GOD_STAGE_PALS.god_spider;
+  const fakeE={bId:gb.id,gb:1,gDiff:S.godDiff||'norm',elType:gb.elType,r:gb.r,h:gb.h,c:gb.c,x:0,z:0,fl:0,wu:0,ph:1,wp:0};
+  const drawFrame=()=>{
+    if(!$('dlg-ov').classList.contains('open')||!$('gb-port')){stopGbPort();return}
+    const sv={ctx,vw,vh,gMid,camX,camZOff,frameNow};
+    try{
+      const now=performance.now()*.001;
+      frameNow=now;fakeE.wp=now*2.2;
+      const g=pctx;
+      const bg=g.createRadialGradient(48,38,6,48,48,68);
+      bg.addColorStop(0,pal.hi);bg.addColorStop(1,pal.fl);
+      g.fillStyle=bg;g.fillRect(0,0,96,96);
+      ctx=g;vw=96;vh=96;gMid=86;camX=0;camZOff=0;
+      g.save();g.translate(48,86);
+      drawGodBoss3D(fakeE,.54,now,gb.c,shadeHex(gb.c,36),shadeHex(gb.c,-38),Math.sin(now*2.2)*1.5,'#120a0e');
+      g.restore();
+    }finally{ctx=sv.ctx;vw=sv.vw;vh=sv.vh;gMid=sv.gMid;camX=sv.camX;camZOff=sv.camZOff;frameNow=sv.frameNow}
+    _gbPortRaf=requestAnimationFrame(drawFrame);
+  };
+  drawFrame();
+}
+function openGodBanter(id,replyObj=null){
+  const gb=GOD_BOSS_MAP[id];if(!gb)return;
+  mode='paused';pause();clearInputs();stopGbPort();
   const gd=S.godDiff||'norm',el=ELEMS[gb.elType]||ELEMS.phys,wk=ELEMS[gb.weak]||ELEMS.ember;
   const gLbl=gd==='egr'?'EGREGIOUS':gd==='hard'?'HARD':'NORMAL';
-  const lines=(gb.banter||[]).slice();
-  if(gd==='egr'&&gb.banterEgr)lines.push(gb.banterEgr);
+  const pal=GOD_STAGE_PALS[gb.id]||GOD_STAGE_PALS.god_spider;
   const tr=S.godBossTier&&S.godBossTier[gb.id]||0;
   $('dr').textContent=`${(gb.stage||'GOD REALM SANCTUM').toUpperCase()} · ${gLbl}`;
   $('ds').textContent=gb.n;
-  $('dt').innerHTML=`<div style="border-left:3px solid ${el.c};padding:6px 10px;background:rgba(12,10,18,.68);border-radius:6px;margin-bottom:8px;line-height:1.45;font-size:11.5px;color:#f4ead8">${lines.map(l=>`<p style="margin:0 0 6px;font-style:italic">${l}</p>`).join('')}<div class="mut" style="font-size:9.5px;font-style:normal;margin-top:4px">${gb.lore}</div></div>
-    <div class="row" style="gap:6px;flex-wrap:wrap;font-size:9.5px">
-      <span class="tag" style="color:${el.c};border-color:${el.c}">${el.ic} ${el.n}</span>
-      <span class="tag" style="color:${wk.c};border-color:${wk.c}">Weak: ${wk.ic} ${wk.n} (1.35×)</span>
-      <span class="tag ${gd==='egr'?'r4':gd==='hard'?'r3':'r1'}">${gLbl} · Tier ${tr}/3</span>
-      <span class="tag r0">Rec Lv ${gb.lv}+</span>
+  const bodyLines=replyObj?[replyObj.rep]:((gb.banter||[]).concat(gd==='egr'&&gb.banterEgr?[gb.banterEgr]:[]));
+  $('dt').innerHTML=`<div class="gb-port-wrap" style="background:linear-gradient(125deg,${pal.hi}55,rgba(14,11,18,.92))">
+      <canvas id="gb-port" width="96" height="96"></canvas>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:5px">
+          <span class="tag" style="color:${el.c};border-color:${el.c}">${el.ic} ${el.n}</span>
+          <span class="tag" style="color:${wk.c};border-color:${wk.c}">Weak ${wk.ic} ${wk.n}</span>
+          <span class="tag ${gd==='egr'?'r4':gd==='hard'?'r3':'r1'}">${gLbl} ${tr}/3</span>
+        </div>
+        <div class="mut" style="font-size:10px;line-height:1.4">${gb.lore}</div>
+      </div>
+    </div>
+    <div class="gb-bubble" style="border-left:3px solid ${el.c}">
+      ${bodyLines.map(l=>`<p style="font-style:italic">${l}</p>`).join('')}
     </div>`;
   const w=$('dc');w.innerHTML='';
-  const go=document.createElement('button');go.className='dc good';go.style.borderColor=gd==='egr'?'#ff4f6a':gd==='hard'?'#ffd466':el.c;
-  go.innerHTML=`<strong style="color:${gd==='egr'?'#ff98a8':gd==='hard'?'#ffe48a':'#fff4d4'}">⚔ Draw Blade · Enter ${gb.stage||'Arena'}</strong><span class="mut">${gb.moves}</span>`;
-  go.onclick=()=>startGodBoss(gb.id);
-  w.appendChild(go);
+  if(!replyObj&&gb.choices&&gb.choices.length){
+    gb.choices.forEach(ch=>{
+      const cb=document.createElement('button');cb.className='dc';cb.style.borderColor=ch.al>0?'rgba(245,220,140,.42)':'rgba(230,105,120,.42)';
+      cb.innerHTML=`<strong style="color:${ch.al>0?'#ffe8a3':'#ff9cab'}">${ch.lbl}</strong><span class="mut">${ch.al>0?'Dawn Oath (+2 Pure)':'Eclipse Oath (+2 Dark)'}</span>`;
+      cb.onclick=()=>{S.al=Math.max(-100,Math.min(100,(S.al||0)+ch.al));sfx.ch();openGodBanter(gb.id,ch)};
+      w.appendChild(cb);
+    });
+    const sk=document.createElement('button');sk.className='dc';sk.style.opacity='.84';
+    sk.innerHTML=`<strong>Skip to Battle →</strong><span class="mut">Draw blade immediately inside ${gb.stage||'Arena'}</span>`;
+    sk.onclick=()=>{stopGbPort();startGodBoss(gb.id)};
+    w.appendChild(sk);
+  }else{
+    const go=document.createElement('button');go.className='dc good';go.style.borderColor=gd==='egr'?'#ff4f6a':gd==='hard'?'#ffd466':el.c;
+    go.innerHTML=`<strong style="color:${gd==='egr'?'#ff98a8':gd==='hard'?'#ffe48a':'#fff4d4'}">⚔ Draw Blade · Enter ${gb.stage||'Arena'}</strong><span class="mut">${gb.moves}</span>`;
+    go.onclick=()=>{stopGbPort();startGodBoss(gb.id)};
+    w.appendChild(go);
+  }
   const bk=document.createElement('button');bk.className='dc';
   bk.innerHTML=`<strong>← Step Back</strong><span class="mut">Return to Sanctum Boss selection</span>`;
-  bk.onclick=()=>openGodBosses();
+  bk.onclick=()=>{stopGbPort();openGodBosses()};
   w.appendChild(bk);
   $('dlg-ov').classList.add('open');sfx.ch();
+  startGbPort(gb);
 }
 function startGodBoss(id){
-  const gb=GOD_BOSSES.find(x=>x.id===id);if(!gb)return;
+  const gb=GOD_BOSS_MAP[id];if(!gb)return;
+  stopGbPort();
   ['camp-ov','base-ov','edit-ov','loot-ov','mp-ov','cfg-ov','dlg-ov','scene-ov','chat-ov','ev-ov'].forEach(k=>$(k)?.classList.remove('open'));
   S.spireOn=0;S.sideActive='';S.godBossActive=id;
   document.body.classList.remove('in-hub');mode='play';sfx.spire();resize();startFl(gb.lv);runLoop();
@@ -4410,7 +4507,7 @@ function spawnProps(){
   cleared=1;props=[];
   for(const d of P_DROP)if(d.a)collectDrop(d);
   if(S.godBossActive){
-    const gb=GOD_BOSSES.find(x=>x.id===S.godBossActive);
+    const gb=GOD_BOSS_MAP[S.godBossActive];
     S.godBossActive='';
     if(gb){openGodBossVictory(gb);return}
   }
@@ -5537,16 +5634,18 @@ const _chatShareUrl=r=>{
   const base=/^https?:/i.test(location.protocol)?(location.origin+location.pathname):'https://lyriakings.github.io/cinder-lyria/';
   return base+'?room='+encodeURIComponent(r);
 };
+const _socC={};
 function syncSocialBadges(){
-  const cl=$('chat-lbl'),cd=$('chat-dot'),ed=$('ev-dot');
-  if(cl)cl.textContent=`G·${(S.chat&&S.chat.room)||1}`;
-  if(cd){cd.textContent=chatUnread>9?'9+':String(chatUnread);cd.className=chatUnread>0?'sdot on':'sdot'}
-  const evC=typeof evClaimableCount==='function'?evClaimableCount():0;
-  if(ed){ed.textContent=evC>9?'9+':String(evC);ed.className=evC>0?'sdot gold on':'sdot gold'}
-  const inGods=mode==='hub'&&hubRealm==='gods';
-  const gbBtn=$('b-gboss'),glBtn=$('b-gal');
-  if(gbBtn)gbBtn.style.display=inGods?'':'none';
-  if(glBtn)glBtn.style.display=(inGods&&S.galaxyU)?'':'none';
+  if(!_socC.cl){_socC.cl=$('chat-lbl');_socC.cd=$('chat-dot');_socC.ed=$('ev-dot');_socC.gb=$('b-gboss');_socC.gl=$('b-gal')}
+  const rmT=`G·${(S.chat&&S.chat.room)||1}`;
+  if(_socC.cl&&_socC.rmT!==rmT){_socC.rmT=rmT;_socC.cl.textContent=rmT}
+  const cdT=chatUnread>9?'9+':String(chatUnread),cdC=chatUnread>0?'sdot on':'sdot';
+  if(_socC.cd&&(_socC.cdT!==cdT||_socC.cdC!==cdC)){_socC.cdT=cdT;_socC.cdC=cdC;_socC.cd.textContent=cdT;_socC.cd.className=cdC}
+  const evC=typeof evClaimableCount==='function'?evClaimableCount():0,evT=evC>9?'9+':String(evC),evCl=evC>0?'sdot gold on':'sdot gold';
+  if(_socC.ed&&(_socC.evT!==evT||_socC.evCl!==evCl)){_socC.evT=evT;_socC.evCl=evCl;_socC.ed.textContent=evT;_socC.ed.className=evCl}
+  const inGods=mode==='hub'&&hubRealm==='gods',gD=inGods?'':'none',lD=(inGods&&S.galaxyU)?'':'none';
+  if(_socC.gb&&_socC.gD!==gD){_socC.gD=gD;_socC.gb.style.display=gD}
+  if(_socC.gl&&_socC.lD!==lD){_socC.lD=lD;_socC.gl.style.display=lD}
 }
 function addChatMsg(ch,msg){
   const arr=ch==='global'?gChatLog:lChatLog;
@@ -6024,7 +6123,7 @@ function step(dt){
     // Boss Phase II Enrage at <= 50% HP (FIXED: passes both hpSc & atkSc!)
     if(e.boss&&e.ph===1&&e.hp/e.mh<=.5){
       e.ph=2;e.cd*=.82;e.spd*=1.12;shake=Math.max(shake,6);
-      const _gbP=e.gb?GOD_BOSSES.find(x=>x.id===e.bId):null;
+      const _gbP=e.gb?GOD_BOSS_MAP[e.bId]:null;
       ban(_gbP&&_gbP.p2?`${e.n} — ${_gbP.p2}`:`${e.n} · PHASE II ENRAGED!`,2.8);sBst(e.x,44,e.z,'#ff6b52',22,220);sPil(e.x,e.z,138,0,'#ff6b52',1,.7);
       if(!e.sum&&enemies.length<3){
         e.sum=1;const ePool=['crimson','iron','frost','ember'];
@@ -6454,168 +6553,193 @@ function drawGodBoss3D(e,scRaw,now,base,hi,lo,bob,eInk){
   }
 
   if(id==='god_chimera'){
-    // NEMEA-VIRE, THE SERPENT-MANE — TOTAL MASTERPIECE OVERHAUL!
-    // Heroic 3/4 muscular bronze-gold sphinx-lion body w/ molten magma fissures, 16-lock blazing solar mane,
-    // thick S-curved armored emerald-gold python neck, flared Eye-of-the-Sun cobra hood, roaring horned viper skull & serpent-tip tail!
-    const br=Math.sin(now*3.1)*3.0*sc,stL=Math.sin(e.wp*1.12)*6.8*sc;
+    // NEMEA-VIRE — 100% OVERHAULED ANATOMICAL DARK-FANTASY CHIMERA!
+    // Cohesive antique-bronze / obsidian / charred-gold / deep-jade-iridescent palette.
+    // Front-3/4 prowling predatory lion body + shaggy swept-back dark-crimson/gold mane +
+    // LOW coiled striking serpent neck + razor-sharp armored horned viper-basilisk skull (NO cartoon frisbee hood, NO swan tube!).
+    const br=Math.sin(now*2.8)*2.4*sc,gait=e.wp||now*2.4,stL=Math.sin(gait*1.1)*4.5*sc;
+    const lunge=(cast?10:0)*sc;
 
-    // 1. COILED VIPER-TIPPED WHIP TAIL arcing behind the haunches
-    const tw=Math.sin(now*3.9)*12*sc;
-    ctx.lineCap='round';
-    ctx.strokeStyle='#140804';ctx.lineWidth=11*sc;
-    ctx.beginPath();ctx.moveTo(-28*sc,-38*sc-br);ctx.bezierCurveTo(-66*sc,-44*sc+tw,-68*sc,-86*sc,-42*sc,-102*sc-br);ctx.stroke();
-    ctx.strokeStyle=e.fl>0?'#fff':'#c97d2e';ctx.lineWidth=6.8*sc;ctx.stroke();
-    ctx.strokeStyle='#2b8a57';ctx.lineWidth=3.6*sc;ctx.beginPath();ctx.moveTo(-58*sc,-74*sc+tw*.4);ctx.quadraticCurveTo(-56*sc,-92*sc,-42*sc,-102*sc-br);ctx.stroke();
-    // Snapping fiery mini-serpent tail head!
-    ctx.fillStyle=cast?'#ff9e38':'#206e42';ctx.strokeStyle='#ffd466';ctx.lineWidth=1.4*sc;
-    ctx.beginPath();ctx.moveTo(-46*sc,-98*sc-br);ctx.lineTo(-34*sc,-114*sc-br);ctx.lineTo(-33*sc,-100*sc-br);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#ffe252';ctx.beginPath();ctx.arc(-38*sc,-104*sc-br,2.2*sc,0,6.283);ctx.fill();
+    // 1. Sinuous lion-serpent whip tail arching behind haunches with obsidian-bronze barbed stinger crest
+    const tw=Math.sin(now*3.3)*9*sc;
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle='#140a06';ctx.lineWidth=9.2*sc;
+    ctx.beginPath();ctx.moveTo(-26*sc,-30*sc-br);ctx.bezierCurveTo(-56*sc,-42*sc+tw*.5,-64*sc,-78*sc,-38*sc,-92*sc-br);ctx.stroke();
+    const tg=ctx.createLinearGradient(-56*sc,-44*sc,-38*sc,-92*sc);
+    tg.addColorStop(0,'#422414');tg.addColorStop(.55,'#9c6430');tg.addColorStop(1,'#294a3c');
+    ctx.strokeStyle=e.fl>0?'#fff':tg;ctx.lineWidth=5.2*sc;ctx.stroke();
+    // Barbed antique-gold ember tail-blade
+    ctx.fillStyle='#1c120c';ctx.strokeStyle='#d4a652';ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-43*sc,-86*sc-br);ctx.lineTo(-27*sc,-104*sc-br);ctx.lineTo(-32*sc,-86*sc-br);ctx.lineTo(-36*sc,-82*sc-br);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle=cast||p2?'#ff8f3a':'#e8be5a';ctx.beginPath();ctx.arc(-34*sc,-93*sc-br,2.1*sc,0,6.283);ctx.fill();
 
-    // 2. FAR SHADOWED LEGS (deep 3D overlap behind torso)
-    for(const [lx,sw,w] of [[-26,-stL,13],[10,stL,14]]){
-      const lgB=ctx.createLinearGradient(0,-34*sc,0,4*sc);lgB.addColorStop(0,'#783918');lgB.addColorStop(1,'#291106');
-      ctx.fillStyle=e.fl>0?'#fff':lgB;ctx.strokeStyle='#140804';ctx.lineWidth=1.6*sc;
-      ctx.beginPath();ctx.roundRect(lx*sc,-34*sc+sw*.65,w*sc,36*sc,5*sc);ctx.fill();ctx.stroke();
-      ctx.fillStyle='#ffe8b8';for(const cx2 of[3,7,11])ctx.beginPath(),ctx.arc((lx+cx2)*sc,2*sc+sw*.65,2.1*sc,0,6.283),ctx.fill();
+    // 2. Recessed hind haunches & rear claws (true 3/4 depth separation)
+    for(const [hx,hw,off] of [[-29,16,-stL],[12,14,stL]]){
+      const hg=ctx.createLinearGradient(hx*sc,-40*sc,(hx+hw)*sc,2*sc);
+      hg.addColorStop(0,'#3b1e10');hg.addColorStop(.55,'#211008');hg.addColorStop(1,'#100704');
+      ctx.fillStyle=e.fl>0?'#fff':hg;ctx.strokeStyle='#0e0604';ctx.lineWidth=1.4*sc;
+      ctx.beginPath();
+      ctx.moveTo(hx*sc,-34*sc-br*.5);
+      ctx.quadraticCurveTo((hx-4)*sc,-16*sc,(hx+2)*sc,2*sc+off*.5);
+      ctx.lineTo((hx+hw)*sc,2*sc+off*.5);
+      ctx.quadraticCurveTo((hx+hw+4)*sc,-16*sc,(hx+hw)*sc,-36*sc-br*.5);
+      ctx.closePath();ctx.fill();ctx.stroke();
     }
 
-    // 3. MASSIVE SCULPTED 3/4 LION TORSO — deep muscular haunch, ribcage contour & molten lava armor seams!
-    const bdG=ctx.createRadialGradient(12*sc,-48*sc-br,6*sc,-2*sc,-38*sc-br,48*sc);
-    bdG.addColorStop(0,e.fl>0?'#fff':'#ffd27a');bdG.addColorStop(.35,e.fl>0?'#fff':'#d47f2a');bdG.addColorStop(.72,'#7d3914');bdG.addColorStop(1,'#2e1006');
-    ctx.fillStyle=bdG;ctx.strokeStyle='#180804';ctx.lineWidth=2.2*sc;
+    // 3. Heavy sculpted 3/4 prowling LION TORSO (dark antique-bronze pelt, recessed ribs & glowing ember fissures)
+    const bdG=ctx.createRadialGradient(-4*sc,-46*sc-br,6*sc,0,-34*sc-br,48*sc);
+    bdG.addColorStop(0,e.fl>0?'#fff':'#c98c46');bdG.addColorStop(.42,e.fl>0?'#fff':'#6e3b1c');bdG.addColorStop(.82,'#2a140a');bdG.addColorStop(1,'#120804');
+    ctx.fillStyle=bdG;ctx.strokeStyle='#0d0503';ctx.lineWidth=2.0*sc;
     ctx.beginPath();
-    ctx.moveTo(-36*sc,-38*sc-br);
-    ctx.bezierCurveTo(-36*sc,-62*sc-br,-14*sc,-64*sc-br,4*sc,-58*sc-br);
-    ctx.bezierCurveTo(24*sc,-72*sc-br,42*sc,-58*sc-br,36*sc,-32*sc-br);
-    ctx.bezierCurveTo(26*sc,-16*sc-br,6*sc,-20*sc-br,-8*sc,-24*sc-br);
-    ctx.bezierCurveTo(-24*sc,-18*sc-br,-36*sc,-22*sc-br,-36*sc,-38*sc-br);
+    ctx.moveTo(-34*sc,-34*sc-br);
+    ctx.bezierCurveTo(-36*sc,-58*sc-br,-16*sc,-62*sc-br,2*sc,-58*sc-br);
+    ctx.bezierCurveTo(22*sc,-66*sc-br,40*sc,-54*sc-br,38*sc,-32*sc-br);
+    ctx.bezierCurveTo(28*sc,-16*sc-br,4*sc,-20*sc-br,-12*sc,-24*sc-br);
+    ctx.bezierCurveTo(-28*sc,-18*sc-br,-34*sc,-22*sc-br,-34*sc,-34*sc-br);
     ctx.closePath();ctx.fill();ctx.stroke();
-    // Ribcage chiaroscuro shadow folds & golden anatomical muscle highlights
-    ctx.strokeStyle='rgba(44,14,4,.48)';ctx.lineWidth=2.2*sc;
-    for(const rx of[-12,-4,4]){ctx.beginPath();ctx.moveTo(rx*sc,-52*sc-br);ctx.quadraticCurveTo((rx-5)*sc,-36*sc-br,(rx-1)*sc,-26*sc-br);ctx.stroke()}
-    ctx.strokeStyle='rgba(255,228,150,.36)';ctx.lineWidth=1.8*sc;
-    ctx.beginPath();ctx.moveTo(-26*sc,-52*sc-br);ctx.quadraticCurveTo(-8*sc,-60*sc-br,12*sc,-54*sc-br);ctx.stroke();
-    // Glowing volcanic armor harness & molten chest sun-seal
-    ctx.strokeStyle='#ffd466';ctx.lineWidth=4*sc;
-    ctx.beginPath();ctx.moveTo(4*sc,-58*sc-br);ctx.quadraticCurveTo(20*sc,-44*sc-br,10*sc,-21*sc-br);ctx.stroke();
-    ctx.fillStyle=cast||p2?'#ff7830':'#ff4f38';ctx.beginPath();ctx.arc(14*sc,-41*sc-br,6.2*sc,0,6.283);ctx.fill();
-    ctx.fillStyle='#fff6b8';ctx.beginPath();ctx.arc(14*sc,-41*sc-br,2.8*sc,0,6.283);ctx.fill();
+    // Subtle anatomical ribcage shadows + faint molten bronze seams
+    ctx.strokeStyle='rgba(18,6,2,.55)';ctx.lineWidth=1.8*sc;
+    for(const rx of[-16,-8,0]){ctx.beginPath();ctx.moveTo(rx*sc,-50*sc-br);ctx.quadraticCurveTo((rx-5)*sc,-36*sc-br,(rx-1)*sc,-27*sc-br);ctx.stroke()}
+    ctx.strokeStyle=cast||p2?'rgba(255,168,72,.58)':'rgba(218,162,74,.28)';ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-26*sc,-44*sc-br);ctx.quadraticCurveTo(-8*sc,-52*sc-br,14*sc,-46*sc-br);ctx.stroke();
 
-    // 4. FOREGROUND SCULPTED MUSCULAR LION PAWS — massive shoulder deltoid, bronze bracer & spread ivory claws!
-    for(const [lx,sw,w,isFront] of [[-24,stL,14.5,0],[18,-stL,16.5,1]]){
-      const fgG=ctx.createLinearGradient(lx*sc-8*sc,-44*sc,lx*sc+8*sc,4*sc);
-      fgG.addColorStop(0,e.fl>0?'#fff':'#f5be66');fgG.addColorStop(.48,e.fl>0?'#fff':'#b56522');fgG.addColorStop(1,'#3b1808');
-      ctx.fillStyle=fgG;ctx.strokeStyle='#180804';ctx.lineWidth=2*sc;
+    // 4. Tapered anatomical foreground LION LEGS — broad sloped deltoid shoulders, muscular forearms, splayed paws & gleaming obsidian-ivory claws!
+    const drawLionLeg=(bx,sw,isFront)=>{
+      const gL=ctx.createLinearGradient((bx-10)*sc,-52*sc,(bx+10)*sc,6*sc);
+      gL.addColorStop(0,e.fl>0?'#fff':'#e0a252');gL.addColorStop(.45,e.fl>0?'#fff':'#7d4320');gL.addColorStop(1,'#210f06');
+      ctx.fillStyle=gL;ctx.strokeStyle='#0d0503';ctx.lineWidth=1.8*sc;
       ctx.beginPath();
-      ctx.roundRect(lx*sc-w*.5*sc,-36*sc+sw*.72,w*sc,38*sc,6*sc);ctx.fill();ctx.stroke();
-      // Gold lion war-bracer cuff above paw
+      ctx.moveTo((bx-10)*sc,-44*sc-br*.6);
+      ctx.quadraticCurveTo((bx-13)*sc,-24*sc,(bx-9)*sc,-2*sc+sw*.6);
+      ctx.lineTo((bx-11)*sc,4*sc+sw*.6);
+      ctx.quadraticCurveTo(bx*sc,8*sc+sw*.6,(bx+11)*sc,4*sc+sw*.6);
+      ctx.lineTo((bx+8)*sc,-4*sc+sw*.6);
+      ctx.quadraticCurveTo((bx+12)*sc,-24*sc,(bx+10)*sc,-42*sc-br*.6);
+      ctx.closePath();ctx.fill();ctx.stroke();
+      // Burnished bronze war-armor shoulder plate & shin greave
       if(isFront){
-        ctx.fillStyle='#e8b84a';ctx.strokeStyle='#3d2408';ctx.lineWidth=1.2*sc;
-        ctx.fillRect(lx*sc-w*.52*sc,-12*sc+sw*.72,w*1.04*sc,5.5*sc);ctx.strokeRect(lx*sc-w*.52*sc,-12*sc+sw*.72,w*1.04*sc,5.5*sc);
+        ctx.fillStyle='#241812';ctx.strokeStyle='#d9aa52';ctx.lineWidth=1.3*sc;
+        ctx.beginPath();ctx.moveTo((bx-11)*sc,-44*sc-br*.6);ctx.lineTo((bx+11)*sc,-48*sc-br*.6);ctx.lineTo((bx+12)*sc,-32*sc-br*.5);ctx.lineTo((bx-10)*sc,-30*sc-br*.5);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle='#e0a84c';ctx.fillRect((bx-8)*sc,-12*sc+sw*.6,16*sc,4.5*sc);
       }
-      // Sculpted paw toes & gleaming curved ivory claws
-      ctx.fillStyle='#fff4d6';ctx.strokeStyle='#2b1408';ctx.lineWidth=.9*sc;
-      for(const ox of[-4.5,0,4.5]){
-        ctx.beginPath();ctx.moveTo((lx+ox-1.8)*sc,2*sc+sw*.72);ctx.lineTo((lx+ox+1.8)*sc,7.5*sc+sw*.72);ctx.lineTo((lx+ox+2.4)*sc,1*sc+sw*.72);ctx.closePath();ctx.fill();ctx.stroke();
+      // Subtle specular fur sheen + 3 splayed sharp claws
+      ctx.strokeStyle='rgba(255,228,168,.32)';ctx.lineWidth=1.4*sc;ctx.beginPath();ctx.moveTo((bx-5)*sc,-34*sc-br*.4);ctx.lineTo((bx-4)*sc,-10*sc+sw*.5);ctx.stroke();
+      ctx.fillStyle='#efe2c6';ctx.strokeStyle='#1c0e06';ctx.lineWidth=.8*sc;
+      for(const ox of[-5.5,0,5.5]){
+        ctx.beginPath();ctx.moveTo((bx+ox-1.8)*sc,3.5*sc+sw*.6);ctx.lineTo((bx+ox+1.2)*sc,9.5*sc+sw*.6);ctx.lineTo((bx+ox+2.4)*sc,3*sc+sw*.6);ctx.closePath();ctx.fill();ctx.stroke();
       }
-    }
+    };
+    drawLionLeg(-21,stL,false);
+    drawLionLeg(20,-stL,true);
 
-    // 5. BLAZING 16-LOCK SOLAR LION MANE (3 overlapping depth layers: charred crimson → fiery amber → sunlit gold!)
-    const mX=18*sc,mY=-58*sc-br;
-    for(const [cnt,rad,col,stk] of [
-      [16,38,cast?'#992008':'#4d1208','#1a0502'],
-      [14,31,cast?'#ff6e1c':'#a83c10','#380e04'],
-      [12,23,cast?'#ffd95e':'#eb9c2d','rgba(80,26,4,.45)'],
-    ]){
-      ctx.fillStyle=col;ctx.strokeStyle=stk;ctx.lineWidth=1.2*sc;
+    // 5. SHAGGY SWEPT-BACK ROYAL LION MANE (flowing clumps draping DOWN the chest & BACK off shoulders — zero daisy ring!)
+    const maneLocks=[
+      // Back dark oxblood layer
+      {x:16,y:-66,dx:-26,dy:-18,w:12,c:'#290b08'},
+      {x:18,y:-58,dx:-34,dy:-4, w:13,c:'#2e0d08'},
+      {x:16,y:-48,dx:-30,dy:14, w:12,c:'#260a06'},
+      {x:22,y:-38,dx:-12,dy:20, w:11,c:'#2b0c08'},
+      // Mid burnt-crimson/bronze clumps
+      {x:14,y:-64,dx:-20,dy:-12,w:10,c:'#6b2412'},
+      {x:18,y:-54,dx:-26,dy:4,  w:11,c:'#7a2a14'},
+      {x:24,y:-46,dx:-8, dy:22, w:10,c:'#692310'},
+      {x:32,y:-42,dx:10, dy:18, w:9, c:'#5c1e0e'},
+      // Highlight antique-gold draped mane streaks
+      {x:16,y:-58,dx:-14,dy:-6, w:6.5,c:cast?'#ffbe55':'#c98834'},
+      {x:24,y:-50,dx:0,  dy:16, w:6,  c:cast?'#ff9d3b':'#b8732a'},
+    ];
+    for(const lk of maneLocks){
+      const flt=Math.sin(now*2.6+lk.y*.1)*1.8*sc;
+      ctx.fillStyle=e.fl>0?'#fff':lk.c;ctx.strokeStyle='#140604';ctx.lineWidth=1.0*sc;
       ctx.beginPath();
-      for(let k=0;k<cnt*2;k++){
-        const a=k*(Math.PI/cnt)+Math.sin(now*3.2+k)*.05;
-        const rr=(k%2?rad*.62:rad*(1+Math.sin(k*1.7+now*3.8)*.10))*sc;
-        const px=mX+Math.cos(a)*rr,py=mY+Math.sin(a)*rr*.88;
-        if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-      }
+      ctx.moveTo(lk.x*sc,(lk.y-lk.w*.45)*sc-br);
+      ctx.quadraticCurveTo((lk.x+lk.dx*.55)*sc,(lk.y+lk.dy*.45)*sc-br+flt,(lk.x+lk.dx)*sc,(lk.y+lk.dy)*sc-br+flt);
+      ctx.quadraticCurveTo((lk.x+lk.dx*.4)*sc,(lk.y+lk.dy*.55+lk.w*.6)*sc-br,lk.x*sc,(lk.y+lk.w*.55)*sc-br);
       ctx.closePath();ctx.fill();ctx.stroke();
     }
+    // Ornate golden Sun-Crest gorget collar binding the lion shoulders & serpent base!
+    ctx.fillStyle='#241610';ctx.strokeStyle='#e0b454';ctx.lineWidth=1.8*sc;
+    ctx.beginPath();ctx.moveTo(6*sc,-48*sc-br);ctx.quadraticCurveTo(22*sc,-34*sc-br,35*sc,-46*sc-br);ctx.lineTo(31*sc,-34*sc-br);ctx.quadraticCurveTo(20*sc,-22*sc-br,10*sc,-36*sc-br);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle=cast||p2?'#ff7830':'#e8a838';ctx.beginPath();ctx.arc(21*sc,-34*sc-br,4.2*sc,0,6.283);ctx.fill();
+    ctx.fillStyle='#fff4be';ctx.beginPath();ctx.arc(21*sc,-34*sc-br,1.9*sc,0,6.283);ctx.fill();
 
-    // 6. MASSIVE S-CURVED ARMORED EMERALD-GOLD SERPENT NECK emerging straight from the heart of the solar mane!
-    const swN=Math.sin(now*2.8)*7*sc+(cast?9:0)*sc;
-    const shX=mX+10*sc+swN*.6,shY=-112*sc-br;
-    // Outer dark outline
-    ctx.strokeStyle='#07170e';ctx.lineWidth=23*sc;ctx.lineCap='round';
-    ctx.beginPath();ctx.moveTo(mX,mY+2*sc);ctx.bezierCurveTo(mX-22*sc,-78*sc-br,mX+30*sc,-92*sc-br,shX,shY+8*sc);ctx.stroke();
-    // Emerald armored dorsal scale tube
-    const nkG=ctx.createLinearGradient(mX-16*sc,mY,shX+12*sc,shY);
-    nkG.addColorStop(0,'#0e3b24');nkG.addColorStop(.5,e.fl>0?'#fff':'#2da364');nkG.addColorStop(1,'#82f09a');
-    ctx.strokeStyle=nkG;ctx.lineWidth=17.5*sc;ctx.stroke();
-    // Ribbed golden ventral belly scutes curving up the throat!
-    ctx.strokeStyle='#f5d064';ctx.lineWidth=6.2*sc;
-    ctx.beginPath();ctx.moveTo(mX+4*sc,mY+2*sc);ctx.bezierCurveTo(mX-15*sc,-78*sc-br,mX+34*sc,-92*sc-br,shX+4*sc,shY+10*sc);ctx.stroke();
-    ctx.strokeStyle='rgba(78,42,8,.55)';ctx.lineWidth=1.2*sc;
-    for(let i=1;i<=6;i++){
-      const t=i/7,cy2=mY+(shY-mY)*t,cx2=mX+(shX-mX)*t+Math.sin(t*Math.PI*2)*8*sc;
-      ctx.beginPath();ctx.moveTo(cx2-2*sc,cy2);ctx.lineTo(cx2+9*sc,cy2-1*sc);ctx.stroke();
+    // 6. LOW, COILED, PREDATORY VIPER-BASILISK NECK (dark iridescent jade-bronze scales + segmented gold belly scutes!)
+    const swN=Math.sin(now*2.6)*4.2*sc;
+    const nx0=20*sc,ny0=-52*sc-br;
+    const shX=(34+Math.sin(now*2.4)*3)*sc+lunge,shY=-84*sc-br+Math.cos(now*2.6)*2.5*sc;
+    // Neck outer shadow silhouette
+    ctx.lineCap='round';ctx.strokeStyle='#08120f';ctx.lineWidth=22*sc;
+    ctx.beginPath();ctx.moveTo(nx0,ny0);ctx.bezierCurveTo(4*sc,-64*sc-br,28*sc,-86*sc-br+swN*.4,shX,shY);ctx.stroke();
+    // Iridescent dark-jade / obsidian-bronze dorsal muscle core
+    const nkG=ctx.createLinearGradient(nx0-8*sc,ny0,shX+10*sc,shY-10*sc);
+    nkG.addColorStop(0,'#11241e');nkG.addColorStop(.52,e.fl>0?'#fff':'#285948');nkG.addColorStop(1,'#5e967b');
+    ctx.strokeStyle=nkG;ctx.lineWidth=16.5*sc;ctx.stroke();
+    // Segmented antique-gold ventral throat plates curving along underside of S-coil
+    ctx.strokeStyle='#cfa048';ctx.lineWidth=5.2*sc;
+    ctx.beginPath();ctx.moveTo(nx0+4*sc,ny0+1*sc);ctx.bezierCurveTo(10*sc,-62*sc-br,34*sc,-82*sc-br+swN*.4,shX+3*sc,shY+4*sc);ctx.stroke();
+    // Crisp dark dorsal chevron scale ridges along the curved neck
+    ctx.strokeStyle='rgba(8,20,16,.7)';ctx.lineWidth=1.3*sc;
+    for(let i=1;i<=5;i++){
+      const t=i/6,px=nx0+(shX-nx0)*t-4*sc+Math.sin(t*Math.PI)*(-7*sc),py=ny0+(shY-ny0)*t;
+      ctx.beginPath();ctx.moveTo(px-6*sc,py-2*sc);ctx.lineTo(px+1*sc,py+3*sc);ctx.lineTo(px+7*sc,py-1*sc);ctx.stroke();
     }
 
-    // 7. WIDE FLARED COBRA HOOD embossed with twin blazing Sun-Eye ocelot markings!
-    const hG=ctx.createRadialGradient(shX,shY+10*sc,4*sc,shX,shY+10*sc,28*sc);
-    hG.addColorStop(0,'#3bc97c');hG.addColorStop(.55,'#144d2e');hG.addColorStop(1,'#092114');
-    ctx.fillStyle=e.fl>0?'#fff':hG;ctx.strokeStyle='#ffd466';ctx.lineWidth=1.9*sc;
-    ctx.beginPath();ctx.ellipse(shX,shY+12*sc,25*sc,18.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
-    for(const sg of[-1,1]){
-      ctx.fillStyle='#1f0c08';ctx.beginPath();ctx.ellipse(shX+sg*13*sc,shY+12*sc,5.5*sc,4*sc,sg*.3,0,6.283);ctx.fill();
-      ctx.fillStyle=cast||p2?'#ff7838':'#ffd466';ctx.beginPath();ctx.arc(shX+sg*13*sc,shY+12*sc,2.6*sc,0,6.283);ctx.fill();
+    // 7. SLEEK ARMORED DIAMOND-TRIANGULAR HORNED VIPER HEAD (swept-back obsidian crests & jaw spikes — ZERO cartoon round hood!)
+    // Narrow swept-back blade frills hugging the temples
+    for(const [fx,fy,tx,ty] of [[-6,-8,-24,-14],[-10,-2,-26,0],[-4,4,-18,12]]){
+      ctx.fillStyle='#19382e';ctx.strokeStyle='#cfa048';ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo(shX+fx*sc,shY+fy*sc);ctx.lineTo(shX+tx*sc,shY+ty*sc);ctx.lineTo(shX+(fx+4)*sc,shY+(fy+6)*sc);ctx.closePath();ctx.fill();ctx.stroke();
     }
-
-    // 8. COLOSSAL ROYAL HORNED VIPER HEAD — angular brow plates, ram-curved obsidian-gold horns, glowing molten throat, 4 fangs & whipping forked tongue!
-    // Swept-back curved royal crown horns
-    for(const [hx,hy,ang] of [[-8,-12,-.35],[2,-13,-.1]]){
-      ctx.fillStyle='#24140a';ctx.strokeStyle='#ffd466';ctx.lineWidth=1.6*sc;
-      ctx.beginPath();ctx.moveTo(shX+hx*sc,shY+hy*sc);
-      ctx.quadraticCurveTo(shX+(hx-18)*sc,shY+(hy-16)*sc,shX+(hx-26)*sc,shY+(hy-26)*sc);
-      ctx.quadraticCurveTo(shX+(hx-8)*sc,shY+(hy-12)*sc,shX+(hx+7)*sc,shY+(hy+2)*sc);
-      ctx.closePath();ctx.fill();ctx.stroke();
+    // Swept obsidian-and-gold basilisk crown horns framing the skull
+    ctx.fillStyle='#140d0a';ctx.strokeStyle='#e0b454';ctx.lineWidth=1.4*sc;
+    for(const [hx,hy,cx2,cy2,ex2,ey2] of [[-4,-9,-18,-22,-28,-32],[4,-10,-6,-24,-14,-35]]){
+      ctx.beginPath();ctx.moveTo(shX+hx*sc,shY+hy*sc);ctx.quadraticCurveTo(shX+cx2*sc,shY+cy2*sc,shX+ex2*sc,shY+ey2*sc);
+      ctx.quadraticCurveTo(shX+(cx2+9)*sc,shY+(cy2+6)*sc,shX+(hx+9)*sc,shY+(hy+2)*sc);ctx.closePath();ctx.fill();ctx.stroke();
     }
-    // Hinged roaring lower jaw + glowing molten gullet!
-    const jaw=(cast?10:4)*sc;
-    ctx.fillStyle='#3b0812';ctx.beginPath();ctx.moveTo(shX-4*sc,shY+4*sc);ctx.lineTo(shX+27*sc,shY+1*sc);ctx.lineTo(shX+22*sc,shY+10*sc+jaw);ctx.quadraticCurveTo(shX+4*sc,shY+14*sc+jaw,shX-8*sc,shY+6*sc);ctx.closePath();ctx.fill();
-    ctx.fillStyle=cast?'#ff9838':'#c93848';ctx.beginPath();ctx.ellipse(shX+8*sc,shY+6*sc+jaw*.4,9*sc,3.6*sc,.1,0,6.283);ctx.fill();
-    // Sculpted upper viper skull & flared nostril snout
-    const vhG=ctx.createLinearGradient(shX-18*sc,shY-18*sc,shX+30*sc,shY+8*sc);
-    vhG.addColorStop(0,e.fl>0?'#fff':'#82f09a');vhG.addColorStop(.42,e.fl>0?'#fff':'#228a52');vhG.addColorStop(1,'#0c331e');
-    ctx.fillStyle=vhG;ctx.strokeStyle='#0c1a10';ctx.lineWidth=2*sc;
+    // Hinged lower viper jaw opening MENACINGLY when winding up!
+    const jaw=(cast?9.5:3.5)*sc;
+    ctx.fillStyle='#24070d';ctx.strokeStyle='#cfa048';ctx.lineWidth=1.1*sc;
+    ctx.beginPath();ctx.moveTo(shX-6*sc,shY+3*sc);ctx.lineTo(shX+28*sc,shY+1*sc);ctx.lineTo(shX+22*sc,shY+9*sc+jaw);ctx.quadraticCurveTo(shX+4*sc,shY+12*sc+jaw,shX-10*sc,shY+6*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Glowing inner molten ember gullet breath during cast
+    if(cast||p2){ctx.fillStyle=cast?'rgba(255,136,42,.72)':'rgba(255,96,42,.4)';ctx.beginPath();ctx.ellipse(shX+10*sc,shY+5*sc+jaw*.35,10*sc,3.5*sc,.05,0,6.283);ctx.fill()}
+    // Angular sculpted upper viper skull + flared nostril bridge + dark bronze rim!
+    const skG=ctx.createLinearGradient(shX-16*sc,shY-14*sc,shX+32*sc,shY+6*sc);
+    skG.addColorStop(0,e.fl>0?'#fff':'#4d856c');skG.addColorStop(.48,e.fl>0?'#fff':'#1d4236');skG.addColorStop(1,'#0a1a14');
+    ctx.fillStyle=skG;ctx.strokeStyle='#07120e';ctx.lineWidth=1.9*sc;
     ctx.beginPath();
-    ctx.moveTo(shX-18*sc,shY-2*sc);
-    ctx.quadraticCurveTo(shX-4*sc,shY-19*sc,shX+18*sc,shY-10*sc);
-    ctx.lineTo(shX+32*sc,shY-1*sc);
-    ctx.lineTo(shX+28*sc,shY+5*sc);
-    ctx.quadraticCurveTo(shX+8*sc,shY+5*sc,shX-14*sc,shY+4*sc);
+    ctx.moveTo(shX-16*sc,shY-3*sc);
+    ctx.lineTo(shX-4*sc,shY-14*sc);
+    ctx.lineTo(shX+14*sc,shY-9*sc);
+    ctx.lineTo(shX+34*sc,shY-2*sc);
+    ctx.lineTo(shX+29*sc,shY+4*sc);
+    ctx.lineTo(shX+4*sc,shY+5*sc);
+    ctx.lineTo(shX-14*sc,shY+4*sc);
     ctx.closePath();ctx.fill();ctx.stroke();
-    // Golden ridge crest along brow & nose
-    ctx.strokeStyle='#ffd466';ctx.lineWidth=1.8*sc;
-    ctx.beginPath();ctx.moveTo(shX-8*sc,shY-10*sc);ctx.quadraticCurveTo(shX+8*sc,shY-14*sc,shX+26*sc,shY-3*sc);ctx.stroke();
-    // 4 gleaming curved ivory venom fangs + dripping molten venom!
-    ctx.fillStyle='#fff9eb';ctx.strokeStyle='#2b1a0c';ctx.lineWidth=.8*sc;
-    for(const fx of[14,20,24]){
-      const fh=(fx===20?12:8.5)*sc;
-      ctx.beginPath();ctx.moveTo(shX+(fx-2)*sc,shY+3*sc);ctx.lineTo(shX+fx*sc,shY+3*sc+fh);ctx.lineTo(shX+(fx+2)*sc,shY+2.5*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Carved antique-gold temporal & nasal scale armor ridge
+    ctx.strokeStyle='#e0b454';ctx.lineWidth=1.5*sc;
+    ctx.beginPath();ctx.moveTo(shX-4*sc,shY-12*sc);ctx.lineTo(shX+14*sc,shY-7*sc);ctx.lineTo(shX+31*sc,shY-2*sc);ctx.stroke();
+    // Heavy shadowed angry brow plate casting fierce expression over eye
+    ctx.fillStyle='#10241c';ctx.beginPath();ctx.moveTo(shX+3*sc,shY-8*sc);ctx.lineTo(shX+18*sc,shY-5*sc);ctx.lineTo(shX+15*sc,shY-1*sc);ctx.lineTo(shX+4*sc,shY-3*sc);ctx.closePath();ctx.fill();
+    // Twin long translucent ivory venom fangs + delicate lower fangs
+    ctx.fillStyle='#fff9eb';ctx.strokeStyle='#241810';ctx.lineWidth=.7*sc;
+    for(const [fx,fh] of [[18,11.5],[25,9.0]]){
+      ctx.beginPath();ctx.moveTo(shX+(fx-1.8)*sc,shY+3.5*sc);ctx.lineTo(shX+fx*sc,shY+3.5*sc+fh*sc);ctx.lineTo(shX+(fx+1.8)*sc,shY+3*sc);ctx.closePath();ctx.fill();ctx.stroke();
     }
-    // Lower jaw fangs
-    ctx.beginPath();ctx.moveTo(shX+14*sc,shY+9*sc+jaw);ctx.lineTo(shX+16*sc,shY+3*sc+jaw);ctx.lineTo(shX+18*sc,shY+9*sc+jaw);ctx.closePath();ctx.fill();
-    // Long whipping forked crimson tongue
-    const tf=Math.sin(now*28)*3.2*sc;
-    ctx.strokeStyle='#ff3358';ctx.lineWidth=2.2*sc;
-    ctx.beginPath();ctx.moveTo(shX+26*sc,shY+4*sc+jaw*.3);ctx.quadraticCurveTo(shX+36*sc,shY+8*sc+tf,shX+43*sc,shY+5*sc+tf);
-    ctx.moveTo(shX+43*sc,shY+5*sc+tf);ctx.lineTo(shX+51*sc,shY+1*sc+tf);
-    ctx.moveTo(shX+43*sc,shY+5*sc+tf);ctx.lineTo(shX+50*sc,shY+10*sc+tf);ctx.stroke();
-    // Fierce blazing vertical-slit amber dragon-viper eye + specular catchlight
-    ctx.fillStyle='#140804';ctx.beginPath();ctx.ellipse(shX+10*sc,shY-4*sc,5.6*sc,3.8*sc,-.18,0,6.283);ctx.fill();
-    ctx.fillStyle=cast?'#fff482':'#ffc830';ctx.beginPath();ctx.ellipse(shX+10*sc,shY-4*sc,4.6*sc,3.1*sc,-.18,0,6.283);ctx.fill();
-    ctx.fillStyle='#120602';ctx.fillRect(shX+9.4*sc,shY-6.8*sc,1.6*sc,5.6*sc);
-    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(shX+8.4*sc,shY-5.2*sc,1.2*sc,0,6.283);ctx.fill();
+    ctx.beginPath();ctx.moveTo(shX+15*sc,shY+8.5*sc+jaw);ctx.lineTo(shX+16.8*sc,shY+3.5*sc+jaw);ctx.lineTo(shX+18.2*sc,shY+8.5*sc+jaw);ctx.closePath();ctx.fill();
+    // Subtle flickering dark-crimson forked tongue
+    if(Math.sin(now*9.5)>-.15||cast){
+      const tf=Math.sin(now*26)*2.4*sc;
+      ctx.strokeStyle='#e03052';ctx.lineWidth=1.6*sc;
+      ctx.beginPath();ctx.moveTo(shX+29*sc,shY+4*sc+jaw*.25);ctx.lineTo(shX+41*sc,shY+6*sc+tf);
+      ctx.moveTo(shX+41*sc,shY+6*sc+tf);ctx.lineTo(shX+48*sc,shY+2.5*sc+tf);
+      ctx.moveTo(shX+41*sc,shY+6*sc+tf);ctx.lineTo(shX+47*sc,shY+9.5*sc+tf);ctx.stroke();
+    }
+    // Narrow blazing amber vertical-slit eye nestled beneath the shadow brow!
+    ctx.fillStyle=cast?'#fff482':'#f5b82e';ctx.beginPath();ctx.ellipse(shX+11*sc,shY-3.2*sc,4.6*sc,2.4*sc,-.14,0,6.283);ctx.fill();
+    ctx.fillStyle='#100602';ctx.fillRect(shX+10.5*sc,shY-5.4*sc,1.4*sc,4.4*sc);
+    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(shX+9.6*sc,shY-4*sc,1.0*sc,0,6.283);ctx.fill();
     return;
   }
-
   if(id==='god_hand'){
     // VEYRA'S GAZE — Colossal hyper-sculpted floating sorcerer's hand w/ glowing fingertip spell-arcs & REAL-TIME TRACKING EYE inside its palm!
     const hv=Math.sin(now*2.2)*5.8*sc,splay=cast?1.2:1.0+Math.sin(now*2.0)*.04;
@@ -6743,6 +6867,11 @@ function drawGodBoss3D(e,scRaw,now,base,hi,lo,bob,eInk){
     ctx.fillRect(-6*sc,cy+5*sc+jDrop,12*sc,7*sc);ctx.strokeRect(-6*sc,cy+5*sc+jDrop,12*sc,7*sc);
     ctx.beginPath();ctx.ellipse(0,cy-1*sc,10*sc,11*sc,0,0,6.283);ctx.fill();ctx.stroke();
     ctx.fillStyle='#ffd466';ctx.beginPath();ctx.moveTo(-7*sc,cy-9*sc);ctx.lineTo(-4*sc,cy-18*sc);ctx.lineTo(0,cy-12*sc);ctx.lineTo(4*sc,cy-18*sc);ctx.lineTo(7*sc,cy-9*sc);ctx.closePath();ctx.fill();
+    // Animated turning parchment leaf fluttering across the spine!
+    const pgPhase=((now*.9)%1)*Math.PI;
+    const lx=Math.cos(pgPhase)*24*sc,ly=-Math.sin(pgPhase)*12*sc;
+    ctx.fillStyle='rgba(248,240,218,.9)';ctx.strokeStyle='#a66fff';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(0,cy-18*sc);ctx.quadraticCurveTo(lx*.6,cy-24*sc+ly,lx,cy-18*sc+ly*.6);ctx.lineTo(lx,cy+18*sc+ly*.6);ctx.quadraticCurveTo(lx*.6,cy+12*sc+ly,0,cy+18*sc);ctx.closePath();ctx.fill();ctx.stroke();
     ctx.fillStyle=cast?'#ff6eff':'#a66fff';ctx.beginPath();ctx.arc(-3.6*sc,cy-1*sc,2.6*sc,0,6.283);ctx.arc(3.6*sc,cy-1*sc,2.6*sc,0,6.283);ctx.fill();
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-3.6*sc,cy-1*sc,1.1*sc,0,6.283);ctx.arc(3.6*sc,cy-1*sc,1.1*sc,0,6.283);ctx.fill();
     return;
@@ -6972,262 +7101,358 @@ function drawEnemy3D(e){
     ctx.beginPath();ctx.moveTo(-4.5*sc,-96*sc-bob);ctx.lineTo(0,-120*sc-bob);ctx.lineTo(4.5*sc,-96*sc-bob);ctx.closePath();ctx.fill();
     if(cs>-.15){ctx.fillStyle='#120a0a';ctx.fillRect(sn*4*sc-9.5*sc,-84*sc-bob,19*sc,4.4*sc);ctx.fillStyle=rc;ctx.fillRect(sn*4*sc-7.5*sc,-83*sc-bob,15*sc,2.2*sc)}
   }else if(e.id==='brute'){
-    const stL=Math.sin(e.wp)*4*sc;
-    // Twin shoulder steam chimneys + spinning brass gear
-    ctx.fillStyle='#3b3532';ctx.fillRect(-19*sc,-70*sc-bob,6*sc,16*sc);ctx.fillRect(13*sc,-70*sc-bob,6*sc,16*sc);
-    ctx.fillStyle='#ff9a42';ctx.beginPath();ctx.arc(-16*sc,-70*sc-bob,2.4*sc,0,6.283);ctx.arc(16*sc,-70*sc-bob,2.4*sc,0,6.283);ctx.fill();
-    ctx.fillStyle=lo;ctx.fillRect(-14*sc,-22*sc-stL,9*sc,22*sc);ctx.fillRect(5*sc,-22*sc+stL,9*sc,22*sc);
-    const bg=ctx.createLinearGradient(-26*sc,-62*sc-bob,26*sc,-18*sc-bob);bg.addColorStop(0,hi);bg.addColorStop(.55,base);bg.addColorStop(1,lo);
-    ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(-25*sc,-58*sc-bob);ctx.lineTo(25*sc,-58*sc-bob);ctx.lineTo(18*sc,-18*sc-bob);ctx.lineTo(-18*sc,-18*sc-bob);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;ctx.stroke();
-    // Brass clockwork shoulder cog
-    ctx.save();ctx.translate(18*sc,-48*sc-bob);ctx.rotate(now*1.8);
-    ctx.strokeStyle='#d4a64a';ctx.lineWidth=2.2*sc;ctx.beginPath();ctx.arc(0,0,7*sc,0,6.283);ctx.stroke();
-    ctx.fillStyle='#5c4520';ctx.fillRect(-2*sc,-8*sc,4*sc,16*sc);ctx.fillRect(-8*sc,-2*sc,16*sc,4*sc);
-    ctx.restore();
-    // Molten furnace grate core
-    ctx.fillStyle='#24130f';ctx.fillRect(-10*sc,-47*sc-bob,20*sc,16*sc);
-    ctx.fillStyle=e.fl>0?'#fff':'#ff8a3d';ctx.fillRect(-8*sc,-45*sc-bob,4.2*sc,12*sc);ctx.fillRect(-2.1*sc,-45*sc-bob,4.2*sc,12*sc);ctx.fillRect(3.8*sc,-45*sc-bob,4.2*sc,12*sc);
-    ctx.fillStyle='#d4a64a';ctx.fillRect(-10*sc,-47*sc-bob,20*sc,2*sc);ctx.fillRect(-10*sc,-33*sc-bob,20*sc,2*sc);
-    // Heavy piston gauntlets + riveted pauldrons
-    for(const sg of[-1,1]){
-      ctx.fillStyle=hi;ctx.beginPath();ctx.ellipse(sg*26*sc,-52*sc-bob,9.5*sc,8.2*sc,sg*.2,0,6.283);ctx.fill();ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-      ctx.fillStyle=lo;ctx.beginPath();ctx.roundRect((sg<0?-31:19)*sc,-44*sc+(sg<0?stL:-stL),12*sc,25*sc,4*sc);ctx.fill();ctx.stroke();
-      ctx.fillStyle='#d4a64a';ctx.fillRect((sg<0?-30:20)*sc,-25*sc+(sg<0?stL:-stL),10*sc,3*sc);
+    // Clockwork Forge-Brute: riveted boiler armor, belching twin smokestacks, spinning brass cog, articulated piston hammers
+    const stL=Math.sin(e.wp)*4.8*sc,br=Math.sin(now*3.2)*1.5*sc;
+    // Heavy armored sabaton legs
+    for(const [lx,sw] of [[-13,-stL],[5,stL]]){
+      ctx.fillStyle='#241d1b';ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+      ctx.beginPath();ctx.moveTo(lx*sc,-24*sc+sw*.6);ctx.lineTo((lx+10)*sc,-24*sc+sw*.6);ctx.lineTo((lx+12)*sc,0+sw*.6);ctx.lineTo((lx-2)*sc,0+sw*.6);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#d4a64a';ctx.fillRect((lx-1)*sc,-10*sc+sw*.6,12*sc,3*sc);
     }
-    const hg=ctx.createLinearGradient(-12*sc,-72*sc-bob,12*sc,-52*sc-bob);hg.addColorStop(0,hi);hg.addColorStop(1,lo);
-    ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,-62*sc-bob,11.8*sc,10.2*sc,0,0,6.283);ctx.fill();ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;ctx.stroke();
-    if(cs>-.15){ctx.fillStyle=rc;ctx.fillRect(sn*3*sc-6*sc,-63*sc-bob,12*sc,2.8*sc)}
+    // Twin shoulder steam chimneys w/ soft puff glow
+    for(const sx2 of[-17,11]){
+      ctx.fillStyle='#2d2624';ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+      ctx.fillRect(sx2*sc,-76*sc-bob-br,6.5*sc,20*sc);ctx.strokeRect(sx2*sc,-76*sc-bob-br,6.5*sc,20*sc);
+      ctx.fillStyle='#b8893c';ctx.fillRect((sx2-1)*sc,-77*sc-bob-br,8.5*sc,3.5*sc);
+      ctx.fillStyle='rgba(255,164,72,.82)';ctx.beginPath();ctx.arc((sx2+3.2)*sc,-78*sc-bob-br,2.6*sc,0,6.283);ctx.fill();
+    }
+    // Sculpted domed boiler cuirass w/ chiaroscuro shading & riveted iron belt
+    const bg=ctx.createRadialGradient(-8*sc,-48*sc-bob,4*sc,0,-38*sc-bob,32*sc);
+    bg.addColorStop(0,hi);bg.addColorStop(.5,base);bg.addColorStop(1,'#1a1210');
+    ctx.fillStyle=bg;ctx.strokeStyle=eInk;ctx.lineWidth=1.6*sc;
+    ctx.beginPath();ctx.moveTo(-24*sc,-58*sc-bob-br);ctx.quadraticCurveTo(0,-66*sc-bob-br,24*sc,-58*sc-bob-br);
+    ctx.lineTo(18*sc,-18*sc-bob);ctx.quadraticCurveTo(0,-12*sc-bob,-18*sc,-18*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    // Molten boiler furnace grate glowing behind iron bars
+    ctx.fillStyle='#1c0c08';ctx.beginPath();ctx.roundRect(-11*sc,-49*sc-bob-br,22*sc,18*sc,4*sc);ctx.fill();
+    ctx.fillStyle=e.fl>0?'#fff':'#ff8a38';ctx.fillRect(-9*sc,-47*sc-bob-br,18*sc,14*sc);
+    ctx.fillStyle='#2a1d19';for(const bx of[-5,0,5])ctx.fillRect((bx-1)*sc,-48*sc-bob-br,2*sc,16*sc);
+    ctx.strokeStyle='#d4a64a';ctx.lineWidth=1.6*sc;ctx.beginPath();ctx.roundRect(-11*sc,-49*sc-bob-br,22*sc,18*sc,4*sc);ctx.stroke();
+    // Spinning brass clockwork shoulder cog
+    ctx.save();ctx.translate(18*sc,-48*sc-bob-br);ctx.rotate(now*1.9);
+    ctx.strokeStyle='#e0b454';ctx.lineWidth=2.5*sc;ctx.beginPath();ctx.arc(0,0,7.5*sc,0,6.283);ctx.stroke();
+    ctx.fillStyle='#6e5020';ctx.fillRect(-2*sc,-9*sc,4*sc,18*sc);ctx.fillRect(-9*sc,-2*sc,18*sc,4*sc);ctx.restore();
+    // Articulated beveled pauldrons + heavy piston gauntlets
+    for(const sg of[-1,1]){
+      const py2=(sg<0?stL:-stL)*.7;
+      ctx.fillStyle=hi;ctx.strokeStyle='#d4a64a';ctx.lineWidth=1.3*sc;
+      ctx.beginPath();ctx.arc(sg*25*sc,-52*sc-bob-br,10*sc,Math.PI*.8,Math.PI*2.2);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#3b302c';ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;
+      ctx.beginPath();ctx.moveTo(sg*21*sc,-46*sc-bob-br);ctx.lineTo(sg*32*sc,-42*sc+py2);ctx.lineTo(sg*34*sc,-16*sc+py2);ctx.lineTo(sg*19*sc,-18*sc+py2);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#d4a64a';ctx.fillRect((sg<0?-33:20)*sc,-24*sc+py2,13*sc,4*sc);
+    }
+    // Iron furnace helm w/ glowing slit visor
+    const hg=ctx.createRadialGradient(-3*sc,-66*sc-bob-br,2,0,-63*sc-bob-br,13*sc);hg.addColorStop(0,hi);hg.addColorStop(1,'#1c1412');
+    ctx.fillStyle=hg;ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;ctx.beginPath();ctx.ellipse(0,-63*sc-bob-br,11.5*sc,10.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    if(cs>-.15){ctx.fillStyle='#140a08';ctx.fillRect(-7*sc,-65*sc-bob-br,14*sc,4*sc);ctx.fillStyle=rc;ctx.fillRect(-5.5*sc,-64*sc-bob-br,11*sc,2*sc)}
   }else if(e.id==='jester'){
-    const stL=Math.sin(e.wp)*5*sc,bwS=Math.sin(now*6)*2*sc;
-    ctx.fillStyle=lo;ctx.fillRect(-8*sc,-18*sc-stL,5*sc,18*sc);ctx.fillRect(3*sc,-18*sc+stL,5*sc,18*sc);
-    ctx.fillStyle=base;ctx.beginPath();ctx.moveTo(0,-48*sc-bob);ctx.lineTo(-17*sc,-42*sc-bob);ctx.lineTo(-10*sc,-16*sc-bob);ctx.lineTo(0,-20*sc-bob);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#2a2024';ctx.beginPath();ctx.moveTo(0,-48*sc-bob);ctx.lineTo(17*sc,-42*sc-bob);ctx.lineTo(10*sc,-16*sc-bob);ctx.lineTo(0,-20*sc-bob);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-    // Dual wicked crescent daggers
-    for(const sg of[-1,1]){
-      ctx.strokeStyle='#dce4ec';ctx.lineWidth=2.4*sc;ctx.beginPath();ctx.arc(sg*19*sc,-30*sc-bob+(sg*stL*.4),8*sc,sg<0?.4:-1.8,sg<0?2.6:.6);ctx.stroke();
+    // Bell-Knife Jester: agile hunched assassin w/ checkered diamond doublet, curved dirks, split mask & jingling horns
+    const stL=Math.sin(e.wp)*5.5*sc,bwS=Math.sin(now*6)*2.5*sc;
+    // Tapered acrobatic booted legs
+    for(const [lx,sw,col] of [[-10,-stL,base],[3,stL,'#261c24']]){
+      ctx.fillStyle=col;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo(lx*sc,-20*sc-bob);ctx.lineTo((lx+6.5)*sc,-20*sc-bob);ctx.lineTo((lx+5.5)*sc,0+sw*.6);ctx.lineTo((lx-2)*sc,0+sw*.6);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ffd466';ctx.beginPath();ctx.arc((lx-2)*sc,0+sw*.6,1.8*sc,0,6.283);ctx.fill();
     }
-    // Ruffled ivory collar & gold diamond trim
-    ctx.fillStyle='#e8dfd2';ctx.beginPath();ctx.ellipse(0,-43.5*sc-bob,11*sc,3.4*sc,0,0,6.283);ctx.fill();
-    ctx.fillStyle='#e2b859';ctx.beginPath();ctx.moveTo(0,-40*sc-bob);ctx.lineTo(5.2*sc,-32*sc-bob);ctx.lineTo(0,-24*sc-bob);ctx.lineTo(-5.2*sc,-32*sc-bob);ctx.closePath();ctx.fill();
-    const hg=ctx.createLinearGradient(-9*sc,-60*sc-bob,9*sc,-42*sc-bob);hg.addColorStop(0,'#fff6ea');hg.addColorStop(1,'#96867e');
-    ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,-50.5*sc-bob,8.8*sc,9.6*sc,0,0,6.283);ctx.fill();ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-    ctx.fillStyle=base;ctx.beginPath();ctx.moveTo(-4*sc,-56*sc-bob);ctx.quadraticCurveTo(-19*sc,-69*sc-bob,-16*sc,-54*sc-bob+bwS);ctx.lineTo(-6*sc,-52*sc-bob);ctx.fill();
-    ctx.fillStyle='#2a2024';ctx.beginPath();ctx.moveTo(4*sc,-56*sc-bob);ctx.quadraticCurveTo(19*sc,-69*sc-bob,16*sc,-54*sc-bob-bwS);ctx.lineTo(6*sc,-52*sc-bob);ctx.fill();
-    ctx.fillStyle='#f2cf6c';ctx.beginPath();ctx.arc(-16*sc,-54*sc-bob+bwS,2.8*sc,0,6.283);ctx.arc(16*sc,-54*sc-bob-bwS,2.8*sc,0,6.283);ctx.fill();
-    if(cs>-.15){ctx.fillStyle=rc;ctx.fillRect(sn*3*sc-5*sc,-51*sc+bob,4*sc,2.2*sc);ctx.fillRect(sn*3*sc+1*sc,-51*sc+bob,4*sc,2.2*sc)}
+    // Split checkered diamond doublet
+    ctx.fillStyle=base;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-17*sc,-44*sc-bob);ctx.lineTo(17*sc,-44*sc-bob);ctx.lineTo(11*sc,-16*sc-bob);ctx.lineTo(-11*sc,-16*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#241824';ctx.beginPath();ctx.moveTo(0,-44*sc-bob);ctx.lineTo(17*sc,-44*sc-bob);ctx.lineTo(11*sc,-16*sc-bob);ctx.lineTo(0,-16*sc-bob);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#f2e6cf';
+    for(const [dx,dy] of [[-6,-34],[6,-34],[0,-26]]){ctx.beginPath();ctx.moveTo(dx*sc,(dy-4)*sc-bob);ctx.lineTo((dx+4)*sc,dy*sc-bob);ctx.lineTo(dx*sc,(dy+4)*sc-bob);ctx.lineTo((dx-4)*sc,dy*sc-bob);ctx.closePath();ctx.fill()}
+    // Wicked curved silver dirks in outstretched gloved hands
+    for(const sg of[-1,1]){
+      ctx.strokeStyle='#241822';ctx.lineWidth=4.2*sc;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sg*13*sc,-38*sc-bob);ctx.lineTo(sg*21*sc,-27*sc-bob+sg*stL*.4);ctx.stroke();
+      ctx.fillStyle='#e2eaf2';ctx.strokeStyle='#182028';ctx.lineWidth=.9*sc;
+      ctx.beginPath();ctx.moveTo(sg*21*sc,-28*sc-bob+sg*stL*.4);ctx.quadraticCurveTo(sg*31*sc,-36*sc-bob,sg*28*sc,-18*sc-bob+sg*stL*.4);ctx.quadraticCurveTo(sg*23*sc,-26*sc-bob,sg*19*sc,-24*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    // Jagged ivory Elizabethan collar
+    ctx.fillStyle='#f2e9da';ctx.strokeStyle='#d4a64a';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(-13*sc,-42*sc-bob);ctx.lineTo(-8*sc,-37*sc-bob);ctx.lineTo(0,-42*sc-bob);ctx.lineTo(8*sc,-37*sc-bob);ctx.lineTo(13*sc,-42*sc-bob);ctx.lineTo(9*sc,-46*sc-bob);ctx.lineTo(-9*sc,-46*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    // Porcelain split mask + twin curved bell horns
+    const hg=ctx.createLinearGradient(-9*sc,-62*sc-bob,9*sc,-44*sc-bob);hg.addColorStop(0,'#fffaf0');hg.addColorStop(1,'#8c7d78');
+    ctx.fillStyle=hg;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.ellipse(0,-52*sc-bob,9*sc,10.2*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.fillStyle=base;ctx.beginPath();ctx.moveTo(-3*sc,-58*sc-bob);ctx.quadraticCurveTo(-21*sc,-73*sc-bob,-18*sc,-54*sc-bob+bwS);ctx.lineTo(-6*sc,-53*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#241824';ctx.beginPath();ctx.moveTo(3*sc,-58*sc-bob);ctx.quadraticCurveTo(21*sc,-73*sc-bob,18*sc,-54*sc-bob-bwS);ctx.lineTo(6*sc,-53*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffd466';ctx.beginPath();ctx.arc(-18*sc,-54*sc-bob+bwS,3.2*sc,0,6.283);ctx.arc(18*sc,-54*sc-bob-bwS,3.2*sc,0,6.283);ctx.fill();
+    if(cs>-.15){ctx.fillStyle=rc;ctx.fillRect(sn*2*sc-5*sc,-53*sc-bob,3.4*sc,2.2*sc);ctx.fillRect(sn*2*sc+1.6*sc,-53*sc-bob,3.4*sc,2.2*sc);ctx.strokeStyle='#1c1218';ctx.lineWidth=1.2*sc;ctx.beginPath();ctx.arc(0,-48*sc-bob,4*sc,.2,Math.PI-.2);ctx.stroke()}
   }else if(e.id==='weaver'){
-    const sw=Math.sin(now*4.5)*4*sc;
-    const rg=ctx.createLinearGradient(-15*sc,-58*sc-bob,15*sc,0);rg.addColorStop(0,hi);rg.addColorStop(.55,base);rg.addColorStop(1,'#181220');
-    ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(-11*sc,-48*sc-bob);ctx.lineTo(11*sc,-48*sc-bob);ctx.lineTo(17.5*sc,0);ctx.lineTo(-17.5*sc,0);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;ctx.stroke();
-    ctx.strokeStyle='#e8c468';ctx.lineWidth=2*sc;ctx.beginPath();ctx.moveTo(-7*sc,-46*sc-bob);ctx.lineTo(0,-20*sc-bob);ctx.lineTo(7*sc,-46*sc-bob);ctx.stroke();
-    ctx.fillStyle=lo;ctx.beginPath();ctx.moveTo(-12*sc,-44*sc-bob);ctx.quadraticCurveTo(0,-74*sc-bob,12*sc,-44*sc-bob);ctx.closePath();ctx.fill();ctx.strokeStyle='#e8c468';ctx.lineWidth=1*sc;ctx.stroke();
-    ctx.fillStyle='#140e18';ctx.beginPath();ctx.ellipse(0,-50*sc-bob,5.6*sc,6.6*sc,0,0,6.283);ctx.fill();
-    if(cs>-.15){ctx.fillStyle='#f7d87c';ctx.fillRect(sn*2*sc-3.5*sc,-51*sc-bob,2.2*sc,2.2*sc);ctx.fillRect(sn*2*sc+1.5*sc,-51*sc-bob,2.2*sc,2.2*sc)}
-    ctx.strokeStyle='#8c6f46';ctx.lineWidth=2.5*sc;ctx.beginPath();ctx.moveTo(15*sc,0);ctx.lineTo(18*sc,-52*sc-bob);ctx.stroke();
-    ctx.globalAlpha=.46;ctx.drawImage(glC,18*sc+sw-16*sc,-44*sc-bob-16*sc,32*sc,32*sc);ctx.globalAlpha=1;
-    ctx.fillStyle='#f0c95e';ctx.beginPath();ctx.moveTo(18*sc+sw,-50*sc-bob);ctx.lineTo(23.5*sc+sw,-38*sc-bob);ctx.lineTo(12.5*sc+sw,-38*sc-bob);ctx.closePath();ctx.fill();
-    ctx.strokeStyle='#7a581c';ctx.lineWidth=.9*sc;ctx.stroke();
-    ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.arc(18*sc+sw,-38*sc-bob,2*sc,0,6.283);ctx.fill();
+    // Bell-Weaver: ornate gothic mage in draped vestments, gilded stole & swinging glowing bell-lantern crozier
+    const sw=Math.sin(now*4.2)*4.5*sc,hv=Math.sin(now*2.8)*2.5*sc;
+    const rg=ctx.createLinearGradient(-18*sc,-56*sc-bob,18*sc,0);rg.addColorStop(0,hi);rg.addColorStop(.5,base);rg.addColorStop(1,'#140e1c');
+    ctx.fillStyle=rg;ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;
+    ctx.beginPath();ctx.moveTo(-12*sc,-49*sc-bob-hv);ctx.lineTo(12*sc,-49*sc-bob-hv);ctx.lineTo(20*sc,-2*sc);ctx.lineTo(9*sc,-6*sc);ctx.lineTo(0,0);ctx.lineTo(-9*sc,-6*sc);ctx.lineTo(-20*sc,-2*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Draped golden liturgical stole & mantle sleeves
+    ctx.strokeStyle='#e8c468';ctx.lineWidth=2.4*sc;ctx.beginPath();ctx.moveTo(-8*sc,-46*sc-bob-hv);ctx.lineTo(-4*sc,-8*sc);ctx.moveTo(8*sc,-46*sc-bob-hv);ctx.lineTo(4*sc,-8*sc);ctx.stroke();
+    ctx.fillStyle=lo;ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(-11*sc,-44*sc-bob-hv);ctx.lineTo(-21*sc,-28*sc-bob);ctx.lineTo(-14*sc,-22*sc-bob);ctx.lineTo(-8*sc,-34*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    // Tall pointed gothic cowl framing shadowed glowing eyes
+    ctx.fillStyle=lo;ctx.strokeStyle='#d9ae58';ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-13*sc,-44*sc-bob-hv);ctx.quadraticCurveTo(0,-78*sc-bob-hv,13*sc,-44*sc-bob-hv);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#100a14';ctx.beginPath();ctx.ellipse(0,-51*sc-bob-hv,6.2*sc,7.2*sc,0,0,6.283);ctx.fill();
+    if(cs>-.15){ctx.fillStyle='#ffe282';ctx.beginPath();ctx.arc(-2.6*sc,-52*sc-bob-hv,1.6*sc,0,6.283);ctx.arc(2.6*sc,-52*sc-bob-hv,1.6*sc,0,6.283);ctx.fill()}
+    // Gnarled crozier staff + swinging golden bell-lantern!
+    ctx.strokeStyle='#8c6f46';ctx.lineWidth=2.8*sc;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(15*sc,0);ctx.quadraticCurveTo(22*sc,-30*sc,18*sc,-58*sc-bob-hv);ctx.stroke();
+    ctx.globalAlpha=.52;ctx.drawImage(glC,18*sc+sw-18*sc,-44*sc-bob-18*sc,36*sc,36*sc);ctx.globalAlpha=1;
+    ctx.fillStyle='#f0c95e';ctx.strokeStyle='#6e4e18';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(18*sc+sw,-52*sc-bob);ctx.lineTo(25*sc+sw,-36*sc-bob);ctx.lineTo(11*sc+sw,-36*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fffbe0';ctx.beginPath();ctx.arc(18*sc+sw,-36*sc-bob,2.4*sc,0,6.283);ctx.fill();
   }else if(e.id==='mortar'){
-    ctx.fillStyle=lo;ctx.beginPath();ctx.moveTo(-15*sc,0);ctx.lineTo(-11.5*sc,-44*sc-bob);ctx.lineTo(11.5*sc,-44*sc-bob);ctx.lineTo(15*sc,0);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;ctx.stroke();
-    ctx.fillStyle=base;ctx.beginPath();ctx.moveTo(-9*sc,-44*sc-bob);ctx.lineTo(9*sc,-44*sc-bob);ctx.lineTo(12.5*sc,-8*sc);ctx.lineTo(-12.5*sc,-8*sc);ctx.closePath();ctx.fill();
-    // Banded brass siege mortar + glowing ember core
-    ctx.fillStyle='#b88b3d';ctx.beginPath();ctx.roundRect(7*sc,-60*sc-bob,10*sc,26*sc,2.5*sc);ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-    ctx.fillStyle='#4a3a22';ctx.fillRect(6.5*sc,-52*sc-bob,11*sc,2.5*sc);ctx.fillRect(6.5*sc,-42*sc-bob,11*sc,2.5*sc);
-    ctx.fillStyle='#ff8a3d';ctx.beginPath();ctx.arc(12*sc,-61*sc-bob,4.4*sc+Math.sin(now*8)*1.1*sc,0,6.283);ctx.fill();
-    ctx.fillStyle='#fff4cc';ctx.beginPath();ctx.arc(12*sc,-61*sc-bob,2*sc,0,6.283);ctx.fill();
-    ctx.fillStyle='#241512';ctx.beginPath();ctx.ellipse(0,-49*sc-bob,9.4*sc,10.2*sc,0,0,6.283);ctx.fill();
-    ctx.fillStyle='#ff9a47';if(cs>-.15){ctx.fillRect(sn*2*sc-5*sc,-50*sc-bob,4*sc,2.2*sc);ctx.fillRect(sn*2*sc+1*sc,-50*sc-bob,4*sc,2.2*sc)}
+    // Siege Mortar-Bear: armored artillery sentinel w/ layered blast coat, dome helm & banded brass shoulder cannon
+    const stL=Math.sin(e.wp)*3*sc;
+    // Heavy iron boots
+    ctx.fillStyle='#241c1a';ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+    ctx.beginPath();ctx.roundRect(-13*sc,-16*sc-stL,9*sc,16*sc,2*sc);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.roundRect(4*sc,-16*sc+stL,9*sc,16*sc,2*sc);ctx.fill();ctx.stroke();
+    // Layered blast-apron coat w/ leather cross-belts
+    const cg=ctx.createLinearGradient(-17*sc,-48*sc-bob,17*sc,0);cg.addColorStop(0,hi);cg.addColorStop(.55,base);cg.addColorStop(1,'#18100f');
+    ctx.fillStyle=cg;ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;
+    ctx.beginPath();ctx.moveTo(-14*sc,-46*sc-bob);ctx.lineTo(14*sc,-46*sc-bob);ctx.lineTo(18*sc,-6*sc);ctx.lineTo(-18*sc,-6*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#7a5832';ctx.lineWidth=3*sc;ctx.beginPath();ctx.moveTo(-11*sc,-44*sc-bob);ctx.lineTo(11*sc,-16*sc-bob);ctx.moveTo(11*sc,-44*sc-bob);ctx.lineTo(-11*sc,-16*sc-bob);ctx.stroke();
+    // Banded brass siege cannon resting atop armored shoulder cradle
+    ctx.fillStyle='#b88a3c';ctx.strokeStyle='#241608';ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(6*sc,-36*sc-bob);ctx.lineTo(19*sc,-38*sc-bob);ctx.lineTo(17*sc,-66*sc-bob);ctx.lineTo(8*sc,-66*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#3d2d18';ctx.fillRect(6.5*sc,-54*sc-bob,12.5*sc,3*sc);ctx.fillRect(7.5*sc,-44*sc-bob,11.5*sc,3*sc);
+    ctx.fillStyle='#ff8c38';ctx.beginPath();ctx.arc(12.5*sc,-67*sc-bob,4.8*sc+Math.sin(now*9)*1.2*sc,0,6.283);ctx.fill();
+    ctx.fillStyle='#fff6d2';ctx.beginPath();ctx.arc(12.5*sc,-67*sc-bob,2.2*sc,0,6.283);ctx.fill();
+    // Riveted iron blast dome helm w/ glowing slit visor
+    const hg=ctx.createRadialGradient(-3*sc,-54*sc-bob,2,0,-50*sc-bob,12*sc);hg.addColorStop(0,'#5e524e');hg.addColorStop(1,'#181110');
+    ctx.fillStyle=hg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;ctx.beginPath();ctx.ellipse(0,-50*sc-bob,10.2*sc,10.6*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#d4a64a';ctx.fillRect(-10*sc,-46*sc-bob,20*sc,2.5*sc);
+    if(cs>-.15){ctx.fillStyle='#ff9a47';ctx.fillRect(sn*2*sc-5.5*sc,-51.5*sc-bob,4.2*sc,2.4*sc);ctx.fillRect(sn*2*sc+1.3*sc,-51.5*sc-bob,4.2*sc,2.4*sc)}
   }else if(e.id==='knight'){
-    const stL=Math.sin(e.wp)*3.5*sc;
-    ctx.fillStyle=lo;ctx.fillRect(-10*sc,-20*sc-stL,7*sc,20*sc);ctx.fillRect(3*sc,-20*sc+stL,7*sc,20*sc);
-    const kg=ctx.createLinearGradient(-17*sc,-56*sc-bob,17*sc,-20*sc-bob);kg.addColorStop(0,lo);kg.addColorStop(.5,base);kg.addColorStop(1,hi);
-    ctx.fillStyle=kg;ctx.beginPath();ctx.moveTo(-18*sc,-56*sc-bob);ctx.lineTo(18*sc,-56*sc-bob);ctx.lineTo(12.5*sc,-20*sc-bob);ctx.lineTo(-12.5*sc,-20*sc-bob);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;ctx.stroke();
-    ctx.fillStyle=hi;ctx.fillRect(-11*sc,-52*sc-bob,22*sc,6*sc);
-    // Steel halberd in right hand
-    ctx.strokeStyle='#b8c6d4';ctx.lineWidth=2*sc;ctx.beginPath();ctx.moveTo(16*sc,-6*sc);ctx.lineTo(19*sc,-72*sc-bob);ctx.stroke();
-    ctx.fillStyle='#d4e8f5';ctx.beginPath();ctx.moveTo(19*sc,-66*sc-bob);ctx.quadraticCurveTo(28*sc,-60*sc-bob,22*sc,-48*sc-bob);ctx.lineTo(18*sc,-52*sc-bob);ctx.closePath();ctx.fill();
-    ctx.fillStyle=hi;ctx.beginPath();ctx.ellipse(0,-64*sc-bob,9.4*sc,10.2*sc,0,0,6.283);ctx.fill();ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-    ctx.fillStyle='#79d4ff';ctx.beginPath();ctx.moveTo(0,-82*sc-bob);ctx.lineTo(4.5*sc,-69*sc-bob);ctx.lineTo(-4.5*sc,-69*sc-bob);ctx.closePath();ctx.fill();
-    if(cs>-.15){ctx.fillStyle='#0c1a24';ctx.fillRect(sn*2*sc-6*sc,-64*sc-bob,12*sc,2.6*sc)}
-    // Faceted crystal tower shield w/ diagonal specular sheen
-    ctx.fillStyle='#9be0ff';ctx.globalAlpha=.78;ctx.beginPath();ctx.roundRect(-25*sc,-55*sc-bob,12*sc,38*sc,3*sc);ctx.fill();ctx.globalAlpha=1;
-    ctx.strokeStyle='#eefaff';ctx.lineWidth=1.6*sc;ctx.stroke();
-    ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.moveTo(-23*sc,-48*sc-bob);ctx.lineTo(-15*sc,-53*sc-bob);ctx.lineTo(-15*sc,-46*sc-bob);ctx.lineTo(-23*sc,-41*sc-bob);ctx.closePath();ctx.fill();
-    if(e.shd>0){ctx.strokeStyle='rgba(140,224,255,.82)';ctx.lineWidth=2.4*sc;ctx.beginPath();ctx.ellipse(0,-38*sc-bob,29*sc,43*sc,0,0,6.283);ctx.stroke()}
-  }else if(e.id==='spider'){
-    const lg=Math.sin(e.wp*1.5)*5*sc;
-    for(const sg of[-1,1]){
-      ctx.strokeStyle='#151f18';ctx.lineWidth=3.4*sc;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(sg*8*sc,-16*sc);ctx.lineTo(sg*22*sc,-28*sc+lg*sg);ctx.lineTo(sg*28*sc,-2*sc-lg*.4);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(sg*10*sc,-14*sc);ctx.lineTo(sg*27*sc,-19*sc-lg*sg);ctx.lineTo(sg*32*sc,-1*sc+lg*.4);ctx.stroke();
-      ctx.strokeStyle='rgba(140,224,132,.35)';ctx.lineWidth=1.1*sc;
-      ctx.beginPath();ctx.moveTo(sg*8*sc,-17*sc);ctx.lineTo(sg*22*sc,-28*sc+lg*sg);ctx.stroke();
+    // Glass Sentinel: fluted steel cuirass, billowing tabard, plumed sallet helm, halberd & faceted diamond tower shield!
+    const stL=Math.sin(e.wp)*4*sc;
+    // Armored greaves & sabatons
+    for(const [lx,sw] of [[-11,-stL],[4,stL]]){
+      ctx.fillStyle='#2a333d';ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo(lx*sc,-22*sc-bob);ctx.lineTo((lx+7.5)*sc,-22*sc-bob);ctx.lineTo((lx+8.5)*sc,0+sw*.6);ctx.lineTo((lx-1)*sc,0+sw*.6);ctx.closePath();ctx.fill();ctx.stroke();
     }
-    const ag=ctx.createRadialGradient(-4*sc,-26*sc-bob*.4,2,0,-21*sc-bob*.4,16*sc);ag.addColorStop(0,'#5d8066');ag.addColorStop(.55,base);ag.addColorStop(1,'#18241c');
-    ctx.fillStyle=ag;ctx.beginPath();ctx.ellipse(0,-20*sc-bob*.4,16*sc,12.5*sc,0,0,6.283);ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;ctx.stroke();
-    // Luminous crimson hourglass abdomen mark + mandibles
-    ctx.fillStyle='#ff5c6c';ctx.beginPath();ctx.moveTo(0,-22*sc-bob*.4);ctx.lineTo(-4.2*sc,-27*sc-bob*.4);ctx.lineTo(4.2*sc,-27*sc-bob*.4);ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.moveTo(0,-22*sc-bob*.4);ctx.lineTo(-4.2*sc,-17*sc-bob*.4);ctx.lineTo(4.2*sc,-17*sc-bob*.4);ctx.closePath();ctx.fill();
+    // Fluted cuirass + hanging cloth tabard + pauldrons
+    const kg=ctx.createLinearGradient(-18*sc,-58*sc-bob,18*sc,-18*sc-bob);kg.addColorStop(0,lo);kg.addColorStop(.45,hi);kg.addColorStop(1,lo);
+    ctx.fillStyle=kg;ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;
+    ctx.beginPath();ctx.moveTo(-18*sc,-56*sc-bob);ctx.lineTo(18*sc,-56*sc-bob);ctx.lineTo(12*sc,-18*sc-bob);ctx.lineTo(-12*sc,-18*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#263a52';ctx.beginPath();ctx.moveTo(-6*sc,-26*sc-bob);ctx.lineTo(6*sc,-26*sc-bob);ctx.lineTo(8*sc,-8*sc);ctx.lineTo(0,-4*sc);ctx.lineTo(-8*sc,-8*sc);ctx.closePath();ctx.fill();
+    for(const sg of[-1,1]){ctx.fillStyle=hi;ctx.strokeStyle='#d4e8f5';ctx.lineWidth=1*sc;ctx.beginPath();ctx.arc(sg*18*sc,-52*sc-bob,6.8*sc,Math.PI*.7,Math.PI*2.3);ctx.closePath();ctx.fill();ctx.stroke()}
+    // Ornate steel halberd
+    ctx.strokeStyle='#9cb0c2';ctx.lineWidth=2.3*sc;ctx.beginPath();ctx.moveTo(17*sc,-4*sc);ctx.lineTo(20*sc,-78*sc-bob);ctx.stroke();
+    ctx.fillStyle='#e2f2ff';ctx.strokeStyle='#1d2e3d';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(20*sc,-70*sc-bob);ctx.quadraticCurveTo(31*sc,-62*sc-bob,23*sc,-46*sc-bob);ctx.lineTo(18*sc,-52*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    // Sallet helm w/ crest plume
+    ctx.fillStyle=hi;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.ellipse(0,-65*sc-bob,9.5*sc,10.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#79d4ff';ctx.beginPath();ctx.moveTo(0,-86*sc-bob);ctx.quadraticCurveTo(6*sc,-76*sc-bob,4*sc,-70*sc-bob);ctx.lineTo(-4*sc,-70*sc-bob);ctx.closePath();ctx.fill();
+    if(cs>-.15){ctx.fillStyle='#0a1822';ctx.fillRect(sn*2*sc-6.5*sc,-65*sc-bob,13*sc,2.8*sc);ctx.fillStyle='#79d4ff';ctx.fillRect(sn*2*sc-4*sc,-64.2*sc-bob,8*sc,1.2*sc)}
+    // Faceted beveled crystal tower shield
+    const shG=ctx.createLinearGradient(-28*sc,-56*sc-bob,-11*sc,-14*sc-bob);shG.addColorStop(0,'#d4f2ff');shG.addColorStop(.5,'#6cbce8');shG.addColorStop(1,'#2d5e8a');
+    ctx.fillStyle=shG;ctx.strokeStyle='#f0fbff';ctx.lineWidth=1.6*sc;
+    ctx.beginPath();ctx.moveTo(-28*sc,-54*sc-bob);ctx.lineTo(-12*sc,-54*sc-bob);ctx.lineTo(-11*sc,-26*sc-bob);ctx.lineTo(-20*sc,-10*sc-bob);ctx.lineTo(-29*sc,-26*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.moveTo(-20*sc,-52*sc-bob);ctx.lineTo(-20*sc,-13*sc-bob);ctx.stroke();
+    if(e.shd>0){ctx.strokeStyle='rgba(140,224,255,.85)';ctx.lineWidth=2.4*sc;ctx.beginPath();ctx.ellipse(0,-38*sc-bob,31*sc,44*sc,0,0,6.283);ctx.stroke()}
+  }else if(e.id==='spider'){
+    // Briar Arachnid: 8 jointed 3-segment legs w/ chitin sheen, velvety abdomen, hourglass sigil, 6 jewel eyes & serrated fangs!
+    const gait=e.wp*1.5;
+    for(const [oy,kx,ky,fx,fy,ph] of [[-24,18,-36,27,0,0],[-20,24,-30,33,4,1.6],[-16,22,-22,30,8,3.1],[-12,16,-15,23,12,4.7]]){
+      for(const sg of[-1,1]){
+        const lift=Math.max(0,Math.sin(gait+ph+(sg<0?Math.PI:0)))*4.5*sc;
+        ctx.strokeStyle='#0d1610';ctx.lineWidth=4.6*sc;ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.beginPath();ctx.moveTo(sg*7*sc,oy*sc);ctx.lineTo(sg*kx*sc,ky*sc-lift);ctx.lineTo(sg*fx*sc,fy*sc-lift*.4);ctx.stroke();
+        ctx.strokeStyle='#395941';ctx.lineWidth=2.4*sc;ctx.stroke();
+        ctx.fillStyle='#8ce079';ctx.beginPath();ctx.arc(sg*kx*sc,ky*sc-lift,1.3*sc,0,6.283);ctx.fill();
+      }
+    }
+    const ag=ctx.createRadialGradient(-5*sc,-30*sc-bob*.4,2,0,-23*sc-bob*.4,18*sc);ag.addColorStop(0,'#6e9978');ag.addColorStop(.52,base);ag.addColorStop(1,'#111c14');
+    ctx.fillStyle=ag;ctx.strokeStyle='#0b120e';ctx.lineWidth=1.4*sc;ctx.beginPath();ctx.ellipse(0,-23*sc-bob*.4,17*sc,13.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ff5c6c';ctx.beginPath();ctx.moveTo(0,-24*sc-bob*.4);ctx.lineTo(-4.8*sc,-30*sc-bob*.4);ctx.lineTo(4.8*sc,-30*sc-bob*.4);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,-24*sc-bob*.4);ctx.lineTo(-4.4*sc,-18*sc-bob*.4);ctx.lineTo(4.4*sc,-18*sc-bob*.4);ctx.closePath();ctx.fill();
+    // Armored cephalothorax + 6 jewel eyes + curved fangs
+    ctx.fillStyle=lo;ctx.beginPath();ctx.ellipse(0,-14*sc-bob*.4,10.5*sc,8*sc,0,0,6.283);ctx.fill();ctx.stroke();
     if(cs>-.15){
-      ctx.fillStyle='#8ce079';
-      for(const ex of[-5,-2,2,5])ctx.beginPath(),ctx.arc(ex*sc,-15*sc-bob*.4,(Math.abs(ex)===2?2.1:1.3)*sc,0,6.283),ctx.fill();
-      ctx.fillStyle='#e0e8d8';ctx.beginPath();ctx.moveTo(-4*sc,-12*sc);ctx.lineTo(-2*sc,-7*sc);ctx.lineTo(-1*sc,-12*sc);ctx.moveTo(4*sc,-12*sc);ctx.lineTo(2*sc,-7*sc);ctx.lineTo(1*sc,-12*sc);ctx.fill();
+      ctx.fillStyle='#96f286';for(const [ex,er] of [[-5.5,1.5],[-2.5,2.2],[2.5,2.2],[5.5,1.5]]){ctx.beginPath();ctx.arc(ex*sc,-14*sc-bob*.4,er*sc,0,6.283);ctx.fill()}
+      ctx.fillStyle='#f2ead8';ctx.beginPath();ctx.moveTo(-5*sc,-10*sc);ctx.lineTo(-2.5*sc,-3*sc);ctx.lineTo(-1*sc,-10*sc);ctx.moveTo(5*sc,-10*sc);ctx.lineTo(2.5*sc,-3*sc);ctx.lineTo(1*sc,-10*sc);ctx.fill();
     }
   }else if(e.id==='lancer'){
-    const wb=Math.sin(now*6.5)*6*sc,hv=Math.sin(now*3.5)*5*sc;
-    ctx.globalAlpha=.44;ctx.drawImage(glC,-32*sc,-80*sc+hv,64*sc,64*sc);ctx.globalAlpha=1;
-    // Layered storm-feathered Valkyrie wings
+    // Storm Valkyrie: 4 layered metallic-silver storm wings, armored flared tassets, winged helm & crackling sky-lance!
+    const wb=Math.sin(now*6.2)*6*sc,hv=Math.sin(now*3.4)*5*sc;
+    ctx.globalAlpha=.46;ctx.drawImage(glC,-34*sc,-82*sc+hv,68*sc,68*sc);ctx.globalAlpha=1;
     for(const sg of[-1,1]){
-      ctx.fillStyle='rgba(195,180,255,.78)';
-      ctx.beginPath();ctx.moveTo(sg*5*sc,-44*sc+hv);ctx.lineTo(sg*30*sc,-64*sc+hv-wb);ctx.lineTo(sg*22*sc,-44*sc+hv-wb*.4);ctx.lineTo(sg*26*sc,-34*sc+hv);ctx.lineTo(sg*12*sc,-32*sc+hv);ctx.closePath();ctx.fill();
-      ctx.strokeStyle='#e8e0ff';ctx.lineWidth=1*sc;ctx.stroke();
+      ctx.fillStyle='rgba(205,192,255,.86)';ctx.strokeStyle='#f2ecff';ctx.lineWidth=1*sc;
+      ctx.beginPath();ctx.moveTo(sg*5*sc,-46*sc+hv);ctx.lineTo(sg*34*sc,-68*sc+hv-wb);ctx.lineTo(sg*25*sc,-48*sc+hv-wb*.4);ctx.lineTo(sg*30*sc,-38*sc+hv);ctx.lineTo(sg*14*sc,-32*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='rgba(242,226,92,.6)';ctx.beginPath();ctx.moveTo(sg*6*sc,-40*sc+hv);ctx.lineTo(sg*22*sc,-28*sc+hv+wb*.4);ctx.lineTo(sg*12*sc,-24*sc+hv);ctx.closePath();ctx.fill();
     }
-    const vg=ctx.createLinearGradient(-10*sc,-48*sc+hv,10*sc,-4*sc+hv);vg.addColorStop(0,hi);vg.addColorStop(.55,base);vg.addColorStop(1,lo);
-    ctx.fillStyle=vg;ctx.beginPath();ctx.moveTo(-10.5*sc,-48*sc+hv);ctx.lineTo(10.5*sc,-48*sc+hv);ctx.lineTo(6.5*sc,-14*sc+hv);ctx.lineTo(0,-4*sc+hv);ctx.lineTo(-6.5*sc,-14*sc+hv);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-    ctx.fillStyle=hi;ctx.beginPath();ctx.ellipse(0,-54*sc+hv,7.8*sc,8.8*sc,0,0,6.283);ctx.fill();ctx.stroke();
-    ctx.fillStyle='#f2e25c';ctx.beginPath();ctx.moveTo(-7*sc,-58*sc+hv);ctx.lineTo(0,-74*sc+hv);ctx.lineTo(7*sc,-58*sc+hv);ctx.closePath();ctx.fill();
-    ctx.strokeStyle='#f2e25c';ctx.lineWidth=2.8*sc;ctx.beginPath();ctx.moveTo(12*sc,-12*sc+hv);ctx.lineTo(19*sc,-70*sc+hv);ctx.stroke();
-    ctx.fillStyle='#fffbe0';ctx.beginPath();ctx.arc(19*sc,-70*sc+hv,3.2*sc,0,6.283);ctx.fill();
+    const vg=ctx.createLinearGradient(-12*sc,-52*sc+hv,12*sc,-6*sc+hv);vg.addColorStop(0,'#f2ecff');vg.addColorStop(.5,base);vg.addColorStop(1,'#1e1a36');
+    ctx.fillStyle=vg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-12*sc,-48*sc+hv);ctx.lineTo(12*sc,-48*sc+hv);ctx.lineTo(8*sc,-24*sc+hv);ctx.lineTo(14*sc,-8*sc+hv);ctx.lineTo(0,-2*sc+hv);ctx.lineTo(-14*sc,-8*sc+hv);ctx.lineTo(-8*sc,-24*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#f2e25c';ctx.beginPath();ctx.moveTo(-6*sc,-44*sc+hv);ctx.lineTo(0,-26*sc+hv);ctx.lineTo(6*sc,-44*sc+hv);ctx.stroke();
+    ctx.fillStyle=hi;ctx.beginPath();ctx.ellipse(0,-56*sc+hv,8.2*sc,9.4*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#f2e25c';ctx.beginPath();ctx.moveTo(-9*sc,-58*sc+hv);ctx.lineTo(0,-78*sc+hv);ctx.lineTo(9*sc,-58*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#f2e25c';ctx.lineWidth=3*sc;ctx.beginPath();ctx.moveTo(13*sc,-10*sc+hv);ctx.lineTo(20*sc,-78*sc+hv);ctx.stroke();
+    ctx.fillStyle='#fffbe0';ctx.beginPath();ctx.arc(20*sc,-78*sc+hv,3.8*sc,0,6.283);ctx.fill();
   }else if(e.id==='moth'){
-    // Pale Herald: airy floating celestial moth-priestess w/ translucent wings & healing halo
-    const hv=Math.sin(now*3.4+e.x*.05)*5*sc,wb=Math.sin(now*8)*8*sc;
-    ctx.globalAlpha=.42;ctx.drawImage(glC,-30*sc,-76*sc+hv,60*sc,60*sc);ctx.globalAlpha=1;
+    // Pale Herald: double-pair Luna-moth wings w/ gilded eyespots, pleated silk robe, feathered antennae & golden halo
+    const hv=Math.sin(now*3.3+e.x*.05)*5*sc,wb=Math.sin(now*7.6)*8*sc;
+    ctx.globalAlpha=.44;ctx.drawImage(glC,-32*sc,-78*sc+hv,64*sc,64*sc);ctx.globalAlpha=1;
     for(const sg of[-1,1]){
-      ctx.fillStyle='rgba(220,236,248,.76)';ctx.strokeStyle='#7a9cb0';ctx.lineWidth=1*sc;
-      ctx.beginPath();ctx.moveTo(sg*4*sc,-40*sc+hv);ctx.quadraticCurveTo(sg*30*sc,-68*sc+hv-wb,sg*28*sc,-38*sc+hv-wb*.4);ctx.quadraticCurveTo(sg*18*sc,-24*sc+hv,sg*4*sc,-30*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-      ctx.fillStyle='#ffe899';ctx.beginPath();ctx.arc(sg*18*sc,-46*sc+hv-wb*.5,2.6*sc,0,6.283);ctx.fill();
+      ctx.fillStyle='rgba(224,240,252,.84)';ctx.strokeStyle='#7a9cb0';ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo(sg*4*sc,-42*sc+hv);ctx.quadraticCurveTo(sg*34*sc,-74*sc+hv-wb,sg*30*sc,-38*sc+hv-wb*.4);ctx.quadraticCurveTo(sg*18*sc,-24*sc+hv,sg*4*sc,-30*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(sg*4*sc,-30*sc+hv);ctx.quadraticCurveTo(sg*22*sc,-12*sc+hv+wb*.3,sg*12*sc,-8*sc+hv);ctx.quadraticCurveTo(sg*6*sc,-16*sc+hv,sg*4*sc,-22*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ffe899';ctx.beginPath();ctx.arc(sg*19*sc,-46*sc+hv-wb*.5,3*sc,0,6.283);ctx.fill();
     }
-    ctx.fillStyle='#e8edf2';ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
-    ctx.beginPath();ctx.moveTo(-7*sc,-46*sc+hv);ctx.lineTo(7*sc,-46*sc+hv);ctx.lineTo(10*sc,-12*sc+hv);ctx.lineTo(-10*sc,-12*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.arc(0,-54*sc+hv,7*sc,0,6.283);ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#ffe38c';ctx.lineWidth=1.5*sc;ctx.beginPath();ctx.ellipse(0,-66*sc+hv,10*sc,2.6*sc,0,0,6.283);ctx.stroke();
+    const mg=ctx.createLinearGradient(-10*sc,-48*sc+hv,10*sc,-6*sc+hv);mg.addColorStop(0,'#f7f9fc');mg.addColorStop(.6,'#c8d8e6');mg.addColorStop(1,'#4d6478');
+    ctx.fillStyle=mg;ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(-8*sc,-46*sc+hv);ctx.lineTo(8*sc,-46*sc+hv);ctx.lineTo(13*sc,-10*sc+hv);ctx.lineTo(0,-3*sc+hv);ctx.lineTo(-13*sc,-10*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.arc(0,-54*sc+hv,7.5*sc,0,6.283);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#d4a64a';ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.moveTo(-3*sc,-60*sc+hv);ctx.quadraticCurveTo(-10*sc,-72*sc+hv,-14*sc,-68*sc+hv);ctx.moveTo(3*sc,-60*sc+hv);ctx.quadraticCurveTo(10*sc,-72*sc+hv,14*sc,-68*sc+hv);ctx.stroke();
+    ctx.strokeStyle='#ffe38c';ctx.lineWidth=1.6*sc;ctx.beginPath();ctx.ellipse(0,-69*sc+hv,11*sc,2.8*sc,0,0,6.283);ctx.stroke();
   }else if(e.id==='hound'){
-    // Ash Hound: fast prowling quadrupedal beast w/ glowing ember spine spikes
-    const lg=Math.sin(e.wp*1.8)*6*sc,fl=sn>=0?1:-1;
+    // Ash Hound: sculpted anatomical wolf-beast w/ arched ribcage, tapered striding legs, snarling jaw, ember spines & fiery tail!
+    const lg=Math.sin(e.wp*1.9)*6.5*sc,fl=sn>=0?1:-1,br=Math.sin(now*4.5)*1.6*sc;
     ctx.save();ctx.scale(fl,1);
-    ctx.fillStyle=lo;ctx.fillRect(-15*sc,-14*sc-lg,5*sc,14*sc);ctx.fillRect(10*sc,-14*sc+lg,5*sc,14*sc);
-    const hg=ctx.createLinearGradient(-18*sc,-30*sc,18*sc,-10*sc);hg.addColorStop(0,hi);hg.addColorStop(1,lo);
-    ctx.fillStyle=hg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
-    ctx.beginPath();ctx.roundRect(-19*sc,-28*sc-bob*.4,36*sc,16*sc,7*sc);ctx.fill();ctx.stroke();
-    // Dorsal glowing cinder spines
-    ctx.fillStyle='#ff7a42';
-    for(const bx of[-10,-2,6]){ctx.beginPath();ctx.moveTo((bx-3)*sc,-27*sc-bob*.4);ctx.lineTo(bx*sc,-36*sc-bob*.4);ctx.lineTo((bx+3)*sc,-27*sc-bob*.4);ctx.closePath();ctx.fill()}
-    // Wolf snout & glowing amber eye
-    ctx.fillStyle=base;ctx.beginPath();ctx.moveTo(12*sc,-30*sc-bob*.4);ctx.lineTo(25*sc,-22*sc-bob*.4);ctx.lineTo(14*sc,-14*sc-bob*.4);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#ffe066';ctx.beginPath();ctx.arc(17*sc,-24*sc-bob*.4,2*sc,0,6.283);ctx.fill();
+    // Fiery sweeping wolf tail
+    ctx.strokeStyle='#3d1a14';ctx.lineWidth=5*sc;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-18*sc,-24*sc-br);ctx.quadraticCurveTo(-30*sc,-34*sc,-26*sc,-44*sc-br);ctx.stroke();
+    ctx.strokeStyle='#ff8a38';ctx.lineWidth=2.6*sc;ctx.stroke();
+    // Tapered hind + fore legs (back shadowed)
+    for(const [lx,sw,col] of [[-16,-lg,'#261412'],[8,lg,'#261412'],[-12,lg,lo],[12,-lg,base]]){
+      ctx.fillStyle=col;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo((lx-3.5)*sc,-20*sc);ctx.lineTo((lx+3.5)*sc,-20*sc);ctx.lineTo((lx+2)*sc,0+sw*.5);ctx.lineTo((lx-3)*sc,0+sw*.5);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    // Muscular arched wolf torso (tapered waist to deep chest!)
+    const hg=ctx.createLinearGradient(-22*sc,-34*sc,22*sc,-12*sc);hg.addColorStop(0,hi);hg.addColorStop(.55,base);hg.addColorStop(1,'#1e0d0b');
+    ctx.fillStyle=hg;ctx.strokeStyle=eInk;ctx.lineWidth=1.4*sc;
+    ctx.beginPath();ctx.moveTo(-21*sc,-20*sc-br);ctx.quadraticCurveTo(-18*sc,-33*sc-br,-2*sc,-28*sc-br);ctx.quadraticCurveTo(14*sc,-36*sc-br,20*sc,-24*sc-br);ctx.quadraticCurveTo(18*sc,-12*sc-br,4*sc,-14*sc-br);ctx.quadraticCurveTo(-10*sc,-16*sc-br,-21*sc,-20*sc-br);ctx.closePath();ctx.fill();ctx.stroke();
+    // Glowing dorsal ember mane spines
+    ctx.fillStyle='#ff7a38';
+    for(const [bx,bh] of [[-11,8],[-3,10],[5,11],[12,9]]){ctx.beginPath();ctx.moveTo((bx-3)*sc,-27*sc-br);ctx.lineTo((bx-1)*sc,(-27-bh)*sc-br);ctx.lineTo((bx+3)*sc,-26*sc-br);ctx.closePath();ctx.fill()}
+    // Angular wolf head, swept ears, open snarling jaw & blazing eye
+    ctx.fillStyle=base;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(12*sc,-30*sc-br);ctx.lineTo(17*sc,-38*sc-br);ctx.lineTo(20*sc,-30*sc-br);ctx.lineTo(31*sc,-23*sc-br);ctx.lineTo(22*sc,-18*sc-br);ctx.lineTo(28*sc,-14*sc-br);ctx.lineTo(14*sc,-14*sc-br);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffe252';ctx.beginPath();ctx.arc(20*sc,-25*sc-br,2.2*sc,0,6.283);ctx.fill();
     ctx.restore();
   }else if(e.id==='reaper'){
-    // Bell Revenant: tall cloaked shroud wielding a massive crescent bell-scythe
-    const hv=Math.sin(now*2.6+e.z)*3.5*sc;
-    const rg=ctx.createLinearGradient(-14*sc,-62*sc+hv,14*sc,0);rg.addColorStop(0,hi);rg.addColorStop(.55,base);rg.addColorStop(1,'#0f0d16');
-    ctx.fillStyle=rg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
-    ctx.beginPath();ctx.moveTo(-12*sc,-52*sc+hv);ctx.lineTo(12*sc,-52*sc+hv);ctx.lineTo(17*sc,-4*sc);ctx.lineTo(8*sc,-10*sc);ctx.lineTo(0,-2*sc);ctx.lineTo(-8*sc,-10*sc);ctx.lineTo(-17*sc,-4*sc);ctx.closePath();ctx.fill();ctx.stroke();
-    // Pointed hood & glowing pale eyes
-    ctx.fillStyle='#1f1a29';ctx.beginPath();ctx.moveTo(-10*sc,-50*sc+hv);ctx.quadraticCurveTo(0,-74*sc+hv,10*sc,-50*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    if(cs>-.15){ctx.fillStyle='#ff8fa3';ctx.fillRect(-4.5*sc,-56*sc+hv,2.6*sc,2*sc);ctx.fillRect(1.9*sc,-56*sc+hv,2.6*sc,2*sc)}
-    // Colossal crescent scythe
-    ctx.strokeStyle='#7a6a58';ctx.lineWidth=2.6*sc;ctx.beginPath();ctx.moveTo(-14*sc,-2*sc);ctx.lineTo(18*sc,-72*sc+hv);ctx.stroke();
-    ctx.fillStyle='#d4e2ee';ctx.strokeStyle='#141820';ctx.lineWidth=1*sc;
-    ctx.beginPath();ctx.moveTo(18*sc,-72*sc+hv);ctx.quadraticCurveTo(-8*sc,-76*sc+hv,-18*sc,-52*sc+hv);ctx.quadraticCurveTo(-2*sc,-62*sc+hv,16*sc,-64*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    // Bell Revenant: flowing tattered shroud, glowing spectral ribs, pointed hood & massive crescent bell-scythe
+    const hv=Math.sin(now*2.6+e.z)*4*sc;
+    const rg=ctx.createLinearGradient(-16*sc,-64*sc+hv,16*sc,0);rg.addColorStop(0,hi);rg.addColorStop(.48,base);rg.addColorStop(1,'#0c0a12');
+    ctx.fillStyle=rg;ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;
+    ctx.beginPath();ctx.moveTo(-13*sc,-54*sc+hv);ctx.lineTo(13*sc,-54*sc+hv);ctx.lineTo(19*sc,-4*sc);ctx.lineTo(10*sc,-11*sc);ctx.lineTo(3*sc,-1*sc);ctx.lineTo(-4*sc,-12*sc);ctx.lineTo(-11*sc,-2*sc);ctx.lineTo(-19*sc,-6*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Faint glowing spectral ribs peeking inside cloak opening
+    ctx.strokeStyle='rgba(255,152,174,.52)';ctx.lineWidth=1.4*sc;
+    for(const ry of[-42,-36,-30]){ctx.beginPath();ctx.moveTo(-5*sc,ry*sc+hv);ctx.quadraticCurveTo(0,(ry+2)*sc+hv,5*sc,ry*sc+hv);ctx.stroke()}
+    ctx.fillStyle='#191424';ctx.beginPath();ctx.moveTo(-11*sc,-50*sc+hv);ctx.quadraticCurveTo(0,-78*sc+hv,11*sc,-50*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    if(cs>-.15){ctx.fillStyle='#ff8fa3';ctx.fillRect(-4.5*sc,-57*sc+hv,2.6*sc,2.2*sc);ctx.fillRect(1.9*sc,-57*sc+hv,2.6*sc,2.2*sc)}
+    // Colossal crescent scythe + hanging bronze bell at the heel!
+    ctx.strokeStyle='#8c7862';ctx.lineWidth=2.8*sc;ctx.beginPath();ctx.moveTo(-15*sc,-2*sc);ctx.lineTo(20*sc,-76*sc+hv);ctx.stroke();
+    ctx.fillStyle='#d8e6f2';ctx.strokeStyle='#141822';ctx.lineWidth=1.1*sc;
+    ctx.beginPath();ctx.moveTo(20*sc,-76*sc+hv);ctx.quadraticCurveTo(-10*sc,-80*sc+hv,-20*sc,-52*sc+hv);ctx.quadraticCurveTo(-2*sc,-64*sc+hv,18*sc,-66*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#e8be5a';ctx.beginPath();ctx.arc(17*sc,-60*sc+hv,3*sc,0,6.283);ctx.fill();
   }else if(e.id==='golem'){
-    // Thorn Colossus: towering moss-and-stone giant with glowing amber heart & boulder fists
-    const stL=Math.sin(e.wp)*4*sc;
-    ctx.fillStyle='#2e382d';ctx.fillRect(-17*sc,-20*sc-stL,12*sc,20*sc);ctx.fillRect(5*sc,-20*sc+stL,12*sc,20*sc);
-    const gg=ctx.createLinearGradient(-26*sc,-68*sc,26*sc,-14*sc);gg.addColorStop(0,'#6c7d66');gg.addColorStop(.55,base);gg.addColorStop(1,'#222b20');
-    ctx.fillStyle=gg;ctx.strokeStyle=eInk;ctx.lineWidth=1.5*sc;
-    ctx.beginPath();ctx.moveTo(-22*sc,-16*sc-bob);ctx.lineTo(-27*sc,-54*sc-bob);ctx.lineTo(-10*sc,-68*sc-bob);ctx.lineTo(10*sc,-68*sc-bob);ctx.lineTo(27*sc,-54*sc-bob);ctx.lineTo(22*sc,-16*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
-    // Moss shoulder cap + glowing living heart core
-    ctx.fillStyle='#6ab06e';ctx.beginPath();ctx.ellipse(-12*sc,-60*sc-bob,12*sc,5*sc,-.2,0,6.283);ctx.fill();
-    ctx.fillStyle='#ffbf59';ctx.beginPath();ctx.moveTo(0,-49*sc-bob);ctx.lineTo(7*sc,-38*sc-bob);ctx.lineTo(0,-27*sc-bob);ctx.lineTo(-7*sc,-38*sc-bob);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#fff6d2';ctx.beginPath();ctx.arc(0,-38*sc-bob,3*sc,0,6.283);ctx.fill();
-    // Heavy stone boulder fists
-    ctx.fillStyle='#4a5448';ctx.beginPath();ctx.roundRect(-34*sc,-36*sc+stL,13*sc,22*sc,4*sc);ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.roundRect(21*sc,-36*sc-stL,13*sc,22*sc,4*sc);ctx.fill();ctx.stroke();
+    // Thorn Colossus: asymmetrical faceted boulder-titan, moss mantle, rune-cracked amber heart & heavy articulated stone fists!
+    const stL=Math.sin(e.wp)*4*sc,br=Math.sin(now*2.1)*1.8*sc;
+    for(const [lx,sw] of [[-17,-stL],[5,stL]]){
+      ctx.fillStyle='#2a3329';ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;
+      ctx.beginPath();ctx.moveTo(lx*sc,-22*sc);ctx.lineTo((lx+12)*sc,-22*sc);ctx.lineTo((lx+14)*sc,0+sw*.5);ctx.lineTo((lx-2)*sc,0+sw*.5);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    const gg=ctx.createLinearGradient(-28*sc,-70*sc,28*sc,-14*sc);gg.addColorStop(0,'#7b8f74');gg.addColorStop(.5,base);gg.addColorStop(1,'#1c241b');
+    ctx.fillStyle=gg;ctx.strokeStyle=eInk;ctx.lineWidth=1.6*sc;
+    ctx.beginPath();ctx.moveTo(-22*sc,-16*sc-br);ctx.lineTo(-29*sc,-54*sc-br);ctx.lineTo(-14*sc,-70*sc-br);ctx.lineTo(12*sc,-68*sc-br);ctx.lineTo(29*sc,-52*sc-br);ctx.lineTo(22*sc,-16*sc-br);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#5ba862';ctx.beginPath();ctx.ellipse(-12*sc,-62*sc-br,14*sc,5.5*sc,-.22,0,6.283);ctx.fill();
+    ctx.fillStyle='#8cf59b';ctx.beginPath();ctx.arc(-18*sc,-66*sc-br,2.2*sc,0,6.283);ctx.arc(-6*sc,-68*sc-br,1.8*sc,0,6.283);ctx.fill();
+    // Glowing cracked amber living heart core
+    ctx.fillStyle='#ffbf59';ctx.beginPath();ctx.moveTo(0,-50*sc-br);ctx.lineTo(8*sc,-38*sc-br);ctx.lineTo(0,-26*sc-br);ctx.lineTo(-8*sc,-38*sc-br);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff6d2';ctx.beginPath();ctx.arc(0,-38*sc-br,3.4*sc,0,6.283);ctx.fill();
+    // Faceted rock boulder fists
+    for(const [fx,sw] of [[-36,stL],[22,-stL]]){
+      ctx.fillStyle='#465244';ctx.strokeStyle=eInk;ctx.lineWidth=1.4*sc;
+      ctx.beginPath();ctx.moveTo(fx*sc,-38*sc+sw*.7);ctx.lineTo((fx+14)*sc,-40*sc+sw*.7);ctx.lineTo((fx+16)*sc,-16*sc+sw*.7);ctx.lineTo((fx-2)*sc,-14*sc+sw*.7);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.strokeStyle='rgba(255,191,89,.45)';ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.moveTo((fx+4)*sc,-32*sc+sw*.7);ctx.lineTo((fx+10)*sc,-22*sc+sw*.7);ctx.stroke();
+    }
   }else if(e.id==='siren'){
-    // Glass Siren: floating porcelain & sapphire choir spirit with crystal harp
+    // Glass Siren: floating porcelain choir spirit w/ layered sapphire wave skirts, crystal tiara & golden winged harp
     const hv=Math.sin(now*3.8+e.x*.04)*4.5*sc;
-    ctx.globalAlpha=.40;ctx.drawImage(glC,-28*sc,-76*sc+hv,56*sc,56*sc);ctx.globalAlpha=1;
-    const sg2=ctx.createLinearGradient(-10*sc,-50*sc+hv,10*sc,-4*sc+hv);sg2.addColorStop(0,'#a2dcf5');sg2.addColorStop(.55,base);sg2.addColorStop(1,'#1c3248');
-    ctx.fillStyle=sg2;ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
-    ctx.beginPath();ctx.moveTo(-8*sc,-48*sc+hv);ctx.lineTo(8*sc,-48*sc+hv);ctx.lineTo(13*sc,-10*sc+hv);ctx.lineTo(0,-2*sc+hv);ctx.lineTo(-13*sc,-10*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#f0ece6';ctx.beginPath();ctx.arc(0,-56*sc+hv,7.5*sc,0,6.283);ctx.fill();ctx.stroke();
-    if(cs>-.15){ctx.fillStyle='#8ce2ff';ctx.fillRect(-3.5*sc,-57*sc+hv,2*sc,2*sc);ctx.fillRect(1.5*sc,-57*sc+hv,2*sc,2*sc)}
-    ctx.strokeStyle='#b8f0ff';ctx.lineWidth=2*sc;
-    ctx.beginPath();ctx.arc(17*sc,-38*sc+hv,10*sc,Math.PI*.35,Math.PI*1.65);ctx.stroke();
-    ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=.8*sc;
-    ctx.beginPath();ctx.moveTo(14*sc,-46*sc+hv);ctx.lineTo(14*sc,-30*sc+hv);ctx.moveTo(18*sc,-47*sc+hv);ctx.lineTo(18*sc,-29*sc+hv);ctx.stroke();
+    ctx.globalAlpha=.42;ctx.drawImage(glC,-30*sc,-78*sc+hv,60*sc,60*sc);ctx.globalAlpha=1;
+    const sg2=ctx.createLinearGradient(-12*sc,-50*sc+hv,12*sc,-2*sc+hv);sg2.addColorStop(0,'#b8ecff');sg2.addColorStop(.52,base);sg2.addColorStop(1,'#182d42');
+    ctx.fillStyle=sg2;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+    ctx.beginPath();ctx.moveTo(-8*sc,-48*sc+hv);ctx.lineTo(8*sc,-48*sc+hv);ctx.lineTo(16*sc,-12*sc+hv);ctx.lineTo(6*sc,-4*sc+hv);ctx.lineTo(0,0+hv);ctx.lineTo(-6*sc,-4*sc+hv);ctx.lineTo(-16*sc,-12*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#f5efe8';ctx.beginPath();ctx.arc(0,-56*sc+hv,7.8*sc,0,6.283);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#b8f0ff';ctx.beginPath();ctx.moveTo(-6*sc,-62*sc+hv);ctx.lineTo(0,-72*sc+hv);ctx.lineTo(6*sc,-62*sc+hv);ctx.closePath();ctx.fill();
+    if(cs>-.15){ctx.fillStyle='#8ce2ff';ctx.fillRect(-3.5*sc,-57*sc+hv,2*sc,2.2*sc);ctx.fillRect(1.5*sc,-57*sc+hv,2*sc,2.2*sc)}
+    ctx.strokeStyle='#ffe28a';ctx.lineWidth=2.2*sc;ctx.beginPath();ctx.arc(18*sc,-38*sc+hv,11*sc,Math.PI*.35,Math.PI*1.65);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.78)';ctx.lineWidth=.9*sc;ctx.beginPath();ctx.moveTo(14*sc,-47*sc+hv);ctx.lineTo(14*sc,-29*sc+hv);ctx.moveTo(19*sc,-48*sc+hv);ctx.lineTo(19*sc,-28*sc+hv);ctx.stroke();
   }else if(e.id==='prism'){
-    // Prism Chimera: floating crystalline diamond torso + 3 orbiting storm shards
-    const hv=Math.sin(now*4.6+e.x*.05)*5*sc;
-    ctx.globalAlpha=.46;ctx.drawImage(glC,-30*sc,-72*sc+hv,60*sc,60*sc);ctx.globalAlpha=1;
-    const pg=ctx.createLinearGradient(-15*sc,-62*sc+hv,15*sc,-12*sc+hv);pg.addColorStop(0,'#e8f8ff');pg.addColorStop(.5,'#7bc8f5');pg.addColorStop(1,'#3a5d8f');
-    ctx.fillStyle=pg;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
-    ctx.beginPath();ctx.moveTo(0,-66*sc+hv);ctx.lineTo(16*sc,-38*sc+hv);ctx.lineTo(0,-10*sc+hv);ctx.lineTo(-16*sc,-38*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.2*sc;
-    ctx.beginPath();ctx.moveTo(0,-64*sc+hv);ctx.lineTo(0,-12*sc+hv);ctx.moveTo(-14*sc,-38*sc+hv);ctx.lineTo(14*sc,-38*sc+hv);ctx.stroke();
+    // Prism Chimera: faceted octahedron crystal core w/ brass gimbal ring & 3 orbiting storm shards
+    const hv=Math.sin(now*4.2+e.x*.05)*5*sc;
+    ctx.globalAlpha=.48;ctx.drawImage(glC,-32*sc,-74*sc+hv,64*sc,64*sc);ctx.globalAlpha=1;
+    ctx.strokeStyle='#ffd466';ctx.lineWidth=1.8*sc;ctx.beginPath();ctx.ellipse(0,-38*sc+hv,22*sc,8*sc,Math.sin(now*1.5)*.35,0,6.283);ctx.stroke();
+    const pg=ctx.createLinearGradient(-16*sc,-66*sc+hv,16*sc,-10*sc+hv);pg.addColorStop(0,'#f2fbff');pg.addColorStop(.45,'#7bc8f5');pg.addColorStop(1,'#2c4e82');
+    ctx.fillStyle=pg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(0,-68*sc+hv);ctx.lineTo(17*sc,-38*sc+hv);ctx.lineTo(0,-8*sc+hv);ctx.lineTo(-17*sc,-38*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.28)';ctx.beginPath();ctx.moveTo(0,-68*sc+hv);ctx.lineTo(-17*sc,-38*sc+hv);ctx.lineTo(0,-34*sc+hv);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fffbe8';ctx.beginPath();ctx.arc(0,-38*sc+hv,3.6*sc,0,6.283);ctx.fill();
     for(let k=0;k<3;k++){
-      const a=now*2.8+k*2.094,ox=Math.cos(a)*22*sc,oy=-40*sc+hv+Math.sin(a*1.4)*10*sc;
-      ctx.fillStyle=k%2?'#f2e25c':'#9ef7ff';
-      ctx.beginPath();ctx.moveTo(ox,oy-6*sc);ctx.lineTo(ox+4*sc,oy);ctx.lineTo(ox,oy+6*sc);ctx.lineTo(ox-4*sc,oy);ctx.closePath();ctx.fill();
+      const a=now*2.8+k*2.094,ox=Math.cos(a)*25*sc,oy=-40*sc+hv+Math.sin(a*1.4)*11*sc;
+      ctx.fillStyle=k%2?'#f2e25c':'#9ef7ff';ctx.strokeStyle='#182838';ctx.lineWidth=.8*sc;
+      ctx.beginPath();ctx.moveTo(ox,oy-7*sc);ctx.lineTo(ox+4.5*sc,oy);ctx.lineTo(ox,oy+7*sc);ctx.lineTo(ox-4.5*sc,oy);ctx.closePath();ctx.fill();ctx.stroke();
     }
   }else if(e.id==='cens'){
-    // Hollow Censer: gilded domed cathedral penitent swinging blazing sun-censer
-    const sw=Math.sin(now*3.4+e.z*.05)*6*sc;
-    const rg=ctx.createLinearGradient(-15*sc,-62*sc,15*sc,0);rg.addColorStop(0,'#f2d68a');rg.addColorStop(.55,base);rg.addColorStop(1,'#4d381e');
-    ctx.fillStyle=rg;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
-    ctx.beginPath();ctx.moveTo(-12*sc,-48*sc);ctx.lineTo(12*sc,-48*sc);ctx.lineTo(18*sc,-2*sc);ctx.lineTo(-18*sc,-2*sc);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#f7e9c2';ctx.beginPath();ctx.arc(0,-56*sc,8*sc,0,6.283);ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#ffd46b';ctx.lineWidth=1.8*sc;ctx.beginPath();ctx.ellipse(0,-66*sc,13*sc,3.5*sc,0,0,6.283);ctx.stroke();
-    ctx.strokeStyle='#c99a49';ctx.lineWidth=1.4*sc;ctx.beginPath();ctx.moveTo(12*sc,-42*sc);ctx.lineTo(22*sc+sw,-24*sc);ctx.stroke();
-    ctx.globalAlpha=.55;ctx.drawImage(glC,10*sc+sw,-36*sc,24*sc,24*sc);ctx.globalAlpha=1;
-    ctx.fillStyle='#ffe899';ctx.beginPath();ctx.arc(22*sc+sw,-22*sc,5.5*sc,0,6.283);ctx.fill();
+    // Hollow Censer: hooded damask penitent w/ domed bronze censer helm & swinging chained sun-censer
+    const sw=Math.sin(now*3.4+e.z*.05)*7*sc;
+    const rg=ctx.createLinearGradient(-16*sc,-62*sc,16*sc,0);rg.addColorStop(0,'#f2d68a');rg.addColorStop(.52,base);rg.addColorStop(1,'#382614');
+    ctx.fillStyle=rg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-12*sc,-49*sc);ctx.lineTo(12*sc,-49*sc);ctx.lineTo(19*sc,-2*sc);ctx.lineTo(0,0);ctx.lineTo(-19*sc,-2*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#ffd46b';ctx.lineWidth=1.8*sc;ctx.beginPath();ctx.moveTo(0,-48*sc);ctx.lineTo(0,-4*sc);ctx.stroke();
+    ctx.fillStyle='#f5e6bf';ctx.beginPath();ctx.ellipse(0,-58*sc,8.5*sc,9.5*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#ffd46b';ctx.lineWidth=1.9*sc;ctx.beginPath();ctx.ellipse(0,-68*sc,14*sc,3.8*sc,0,0,6.283);ctx.stroke();
+    ctx.strokeStyle='#cfa048';ctx.lineWidth=1.5*sc;ctx.beginPath();ctx.moveTo(12*sc,-42*sc);ctx.lineTo(24*sc+sw,-22*sc);ctx.stroke();
+    ctx.globalAlpha=.58;ctx.drawImage(glC,10*sc+sw,-36*sc,28*sc,28*sc);ctx.globalAlpha=1;
+    ctx.fillStyle='#ffe899';ctx.strokeStyle='#7a5214';ctx.lineWidth=1*sc;ctx.beginPath();ctx.arc(24*sc+sw,-20*sc,6*sc,0,6.283);ctx.fill();ctx.stroke();
   }else if(e.id==='lichen'){
-    // Lichen-Lord: towering mossy bark sovereign with glowing spore antlers
+    // Lichen-Lord: ancient tapered bark-armored forest sovereign w/ root legs, mossy shoulders & branching spore antlers!
     const br=Math.sin(now*2.2+e.x*.04)*2*sc;
-    const lg=ctx.createLinearGradient(-22*sc,-64*sc,22*sc,0);lg.addColorStop(0,'#76c982');lg.addColorStop(.5,base);lg.addColorStop(1,'#18291d');
-    ctx.fillStyle=lg;ctx.strokeStyle=eInk;ctx.lineWidth=1.3*sc;
-    ctx.beginPath();ctx.roundRect(-21*sc,-54*sc-br,42*sc,48*sc,10*sc);ctx.fill();ctx.stroke();
-    ctx.fillStyle='#243b29';ctx.beginPath();ctx.ellipse(0,-58*sc-br,12*sc,10*sc,0,0,6.283);ctx.fill();ctx.stroke();
-    for(const sg of[-1,1]){
-      ctx.strokeStyle='#d6cfa8';ctx.lineWidth=2.6*sc;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(sg*7*sc,-64*sc-br);ctx.quadraticCurveTo(sg*22*sc,-78*sc-br,sg*26*sc,-92*sc-br);ctx.stroke();
-      ctx.fillStyle='#8ef59d';ctx.beginPath();ctx.arc(sg*26*sc,-92*sc-br,3.4*sc,0,6.283);ctx.fill();
+    for(const lx of[-13,5]){
+      ctx.fillStyle='#213022';ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo(lx*sc,-16*sc);ctx.lineTo((lx+8)*sc,-16*sc);ctx.lineTo((lx+10)*sc,0);ctx.lineTo((lx-3)*sc,0);ctx.closePath();ctx.fill();ctx.stroke();
     }
-    if(cs>-.15){ctx.fillStyle='#a8ff9e';ctx.beginPath();ctx.arc(-4.5*sc,-59*sc-br,2.4*sc,0,6.283);ctx.arc(4.5*sc,-59*sc-br,2.4*sc,0,6.283);ctx.fill()}
+    const lg=ctx.createLinearGradient(-22*sc,-64*sc,22*sc,-8*sc);lg.addColorStop(0,'#76c982');lg.addColorStop(.48,base);lg.addColorStop(1,'#142418');
+    ctx.fillStyle=lg;ctx.strokeStyle=eInk;ctx.lineWidth=1.4*sc;
+    ctx.beginPath();ctx.moveTo(-18*sc,-12*sc);ctx.lineTo(-24*sc,-46*sc-br);ctx.quadraticCurveTo(0,-58*sc-br,24*sc,-46*sc-br);ctx.lineTo(18*sc,-12*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    // Carved bark druid mask + glowing emerald eyes
+    ctx.fillStyle='#2a3e2d';ctx.beginPath();ctx.ellipse(0,-58*sc-br,11*sc,12*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    for(const sg of[-1,1]){
+      ctx.strokeStyle='#ded6b0';ctx.lineWidth=3*sc;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(sg*7*sc,-64*sc-br);ctx.quadraticCurveTo(sg*22*sc,-78*sc-br,sg*28*sc,-94*sc-br);ctx.moveTo(sg*18*sc,-76*sc-br);ctx.lineTo(sg*28*sc,-78*sc-br);ctx.stroke();
+      ctx.fillStyle='#8ef59d';ctx.beginPath();ctx.arc(sg*28*sc,-94*sc-br,3.6*sc,0,6.283);ctx.arc(sg*28*sc,-78*sc-br,2.4*sc,0,6.283);ctx.fill();
+    }
+    if(cs>-.15){ctx.fillStyle='#a8ff9e';ctx.beginPath();ctx.arc(-4.2*sc,-59*sc-br,2.5*sc,0,6.283);ctx.arc(4.2*sc,-59*sc-br,2.5*sc,0,6.283);ctx.fill()}
   }else if(e.id==='nullw'){
-    // Null-Weaver: hovering void-rift cloak with orbiting eclipse halo
+    // Null-Weaver: hovering abyssal void sorcerer w/ black-hole accretion halo head, tattered eclipse sleeves & orbiting shards
     const hv=Math.sin(now*3.1+e.z*.05)*5*sc;
-    const vg=ctx.createLinearGradient(-13*sc,-62*sc+hv,13*sc,-2*sc+hv);vg.addColorStop(0,'#8c52c9');vg.addColorStop(.5,'#2a163d');vg.addColorStop(1,'#0e0717');
-    ctx.fillStyle=vg;ctx.strokeStyle='#d08cff';ctx.lineWidth=1.1*sc;
-    ctx.beginPath();ctx.moveTo(-10*sc,-52*sc+hv);ctx.lineTo(10*sc,-52*sc+hv);ctx.lineTo(18*sc,-6*sc+hv);ctx.lineTo(6*sc,-12*sc+hv);ctx.lineTo(0,-2*sc+hv);ctx.lineTo(-6*sc,-12*sc+hv);ctx.lineTo(-18*sc,-6*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#08040f';ctx.beginPath();ctx.arc(0,-58*sc+hv,8.5*sc,0,6.283);ctx.fill();
-    ctx.strokeStyle='#d08cff';ctx.lineWidth=1.7*sc;ctx.beginPath();ctx.ellipse(0,-42*sc+hv,22*sc,6*sc,Math.sin(now*1.5)*.3,0,6.283);ctx.stroke();
-    if(cs>-.15){ctx.fillStyle='#ff94f0';ctx.beginPath();ctx.arc(0,-58*sc+hv,2.8*sc,0,6.283);ctx.fill()}
+    const vg=ctx.createLinearGradient(-15*sc,-62*sc+hv,15*sc,-2*sc+hv);vg.addColorStop(0,'#9858db');vg.addColorStop(.48,'#28143b');vg.addColorStop(1,'#0b0514');
+    ctx.fillStyle=vg;ctx.strokeStyle='#d08cff';ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-11*sc,-52*sc+hv);ctx.lineTo(11*sc,-52*sc+hv);ctx.lineTo(20*sc,-6*sc+hv);ctx.lineTo(7*sc,-12*sc+hv);ctx.lineTo(0,-1*sc+hv);ctx.lineTo(-7*sc,-12*sc+hv);ctx.lineTo(-20*sc,-6*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    // Black-hole head w/ bright violet-pink accretion disk
+    ctx.strokeStyle='#e0a8ff';ctx.lineWidth=2.2*sc;ctx.beginPath();ctx.ellipse(0,-60*sc+hv,17*sc,4.5*sc,Math.sin(now*1.6)*.24,0,6.283);ctx.stroke();
+    ctx.fillStyle='#06020a';ctx.strokeStyle='#d08cff';ctx.lineWidth=1.3*sc;ctx.beginPath();ctx.arc(0,-60*sc+hv,8.8*sc,0,6.283);ctx.fill();ctx.stroke();
+    if(cs>-.15){ctx.fillStyle='#ff94f0';ctx.beginPath();ctx.arc(0,-60*sc+hv,2.8*sc,0,6.283);ctx.fill()}
   }else{
-    // Briar Imp: bark-plated stalker, dorsal thorns, clawed limbs & glowing rune eyes
-    const stL=Math.sin(e.wp)*5*sc;
-    ctx.fillStyle=lo;ctx.fillRect(-9*sc,-15*sc-stL,5*sc,15*sc);ctx.fillRect(4*sc,-15*sc+stL,5*sc,15*sc);
-    const tg=ctx.createLinearGradient(-14*sc,-42*sc-bob,14*sc,-12*sc-bob);tg.addColorStop(0,hi);tg.addColorStop(.55,base);tg.addColorStop(1,lo);
-    ctx.fillStyle=tg;ctx.beginPath();ctx.moveTo(-13.5*sc,-36*sc-bob);ctx.lineTo(13.5*sc,-36*sc-bob);ctx.lineTo(9.5*sc,-12*sc-bob);ctx.lineTo(-9.5*sc,-12*sc-bob);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-    ctx.fillStyle='rgba(245,220,175,.18)';ctx.beginPath();ctx.ellipse(-6*sc,-35*sc-bob,6*sc,2.5*sc,-.2,0,6.283);ctx.fill();
-    ctx.fillStyle=lo;ctx.beginPath();ctx.moveTo(-12*sc,-32*sc-bob);ctx.lineTo(-19*sc,-17*sc+stL);ctx.lineTo(-13*sc,-15*sc+stL);ctx.lineTo(-9*sc,-28*sc-bob);ctx.fill();
-    ctx.beginPath();ctx.moveTo(12*sc,-32*sc-bob);ctx.lineTo(19*sc,-17*sc-stL);ctx.lineTo(13*sc,-15*sc-stL);ctx.lineTo(9*sc,-28*sc-bob);ctx.fill();
-    ctx.fillStyle='#e8dfc8';ctx.fillRect(-19*sc,-16*sc+stL,2.5*sc,3.5*sc);ctx.fillRect(16.5*sc,-16*sc-stL,2.5*sc,3.5*sc);
-    const hg=ctx.createLinearGradient(-9*sc,-52*sc-bob,9*sc,-34*sc-bob);hg.addColorStop(0,hi);hg.addColorStop(1,lo);
-    ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,-42*sc-bob,8.8*sc,8.2*sc,0,0,6.283);ctx.fill();ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;ctx.stroke();
-    ctx.fillStyle=lo;ctx.beginPath();ctx.moveTo(-5*sc,-47*sc-bob);ctx.lineTo(-14*sc,-60*sc-bob);ctx.lineTo(-2*sc,-49*sc-bob);ctx.fill();
-    ctx.beginPath();ctx.moveTo(5*sc,-47*sc-bob);ctx.lineTo(14*sc,-60*sc-bob);ctx.lineTo(2*sc,-49*sc-bob);ctx.fill();
-    if(cs>-.15){ctx.fillStyle=rc;ctx.beginPath();ctx.arc(sn*3*sc-3*sc,-43*sc-bob,2.1*sc,0,6.283);ctx.arc(sn*3*sc+3*sc,-43*sc-bob,2.1*sc,0,6.283);ctx.fill()}
+    // Briar Imp: muscular hunched bark-and-iron stalker w/ digitigrade legs, dorsal spines, swept ram-horns & clawed gauntlets!
+    const stL=Math.sin(e.wp)*5.2*sc;
+    for(const [lx,sw] of [[-9,-stL],[4,stL]]){
+      ctx.fillStyle=lo;ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
+      ctx.beginPath();ctx.moveTo(lx*sc,-16*sc-bob);ctx.lineTo((lx+5)*sc,-16*sc-bob);ctx.lineTo((lx+6)*sc,-8*sc+sw*.4);ctx.lineTo((lx+3.5)*sc,0+sw*.6);ctx.lineTo((lx-1)*sc,0+sw*.6);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    const tg=ctx.createLinearGradient(-15*sc,-42*sc-bob,15*sc,-12*sc-bob);tg.addColorStop(0,hi);tg.addColorStop(.52,base);tg.addColorStop(1,'#161210');
+    ctx.fillStyle=tg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
+    ctx.beginPath();ctx.moveTo(-14*sc,-38*sc-bob);ctx.quadraticCurveTo(0,-44*sc-bob,14*sc,-38*sc-bob);ctx.lineTo(10*sc,-13*sc-bob);ctx.lineTo(-10*sc,-13*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+    // Glowing rune chest scar
+    ctx.fillStyle=rc;ctx.beginPath();ctx.moveTo(0,-34*sc-bob);ctx.lineTo(3.5*sc,-26*sc-bob);ctx.lineTo(0,-18*sc-bob);ctx.lineTo(-3.5*sc,-26*sc-bob);ctx.closePath();ctx.fill();
+    for(const sg of[-1,1]){
+      ctx.fillStyle=lo;ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
+      ctx.beginPath();ctx.moveTo(sg*12*sc,-35*sc-bob);ctx.lineTo(sg*21*sc,-18*sc+sg*stL);ctx.lineTo(sg*14*sc,-15*sc+sg*stL);ctx.lineTo(sg*9*sc,-29*sc-bob);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#efe6d2';ctx.beginPath();ctx.moveTo(sg*18*sc,-15*sc+sg*stL);ctx.lineTo(sg*21*sc,-9*sc+sg*stL);ctx.lineTo(sg*15*sc,-13*sc+sg*stL);ctx.closePath();ctx.fill();
+    }
+    const hg=ctx.createRadialGradient(-3*sc,-46*sc-bob,2,0,-43*sc-bob,10*sc);hg.addColorStop(0,hi);hg.addColorStop(1,lo);
+    ctx.fillStyle=hg;ctx.strokeStyle=eInk;ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.ellipse(0,-43*sc-bob,9.2*sc,8.6*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    // Swept ram-horns
+    ctx.fillStyle='#241a16';ctx.strokeStyle='#d9c8a8';ctx.lineWidth=.9*sc;
+    for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(sg*5*sc,-49*sc-bob);ctx.quadraticCurveTo(sg*16*sc,-62*sc-bob,sg*18*sc,-49*sc-bob);ctx.quadraticCurveTo(sg*10*sc,-54*sc-bob,sg*2*sc,-47*sc-bob);ctx.closePath();ctx.fill();ctx.stroke()}
+    if(cs>-.15){ctx.fillStyle=rc;ctx.beginPath();ctx.arc(sn*3*sc-3*sc,-43.5*sc-bob,2.2*sc,0,6.283);ctx.arc(sn*3*sc+3*sc,-43.5*sc-bob,2.2*sc,0,6.283);ctx.fill()}
   }
   // Elemental Affinity Ground Ring (instant visual read in combat!)
   if(e.elType&&ELEMS[e.elType]){
@@ -8752,7 +8977,7 @@ function renderHub(){
       drawHero3D(en.hx,0,en.hz,Math.atan2(P.x-en.hx,P.z-en.hz),{arm:pl.arm,cape:pl.cape,trim:pl.trim,glow:en.col,wep:'staff',helm:en.helm,flair:1,evil:0},now*.8,0,0,0,.94,`${en.n} · ${en.role}`);
       drawMoodIcon(en.hx,106,en.hz,en.mood,now,.8);
     }else if(it.k===15){
-      const gp=GOD_PORTALS[it.o],gb=GOD_BOSSES.find(x=>x.id===gp.id);if(!gb)continue;
+      const gp=GOD_PORTALS[it.o],gb=GOD_BOSS_MAP[gp.id];if(!gb)continue;
       const pr=proj(gp.x,0,gp.z),sc=pr.s,near=np&&np.t==='god_portal'&&np.gp===gp;
       const elC=ELEMS[gb.elType]?.c||'#98c8ff',tr=S.godBossTier&&S.godBossTier[gb.id]||0;
       const pul=Math.sin(now*3.2+it.o)*2.5*sc;
