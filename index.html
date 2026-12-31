@@ -7526,7 +7526,7 @@ _syncAppUI();
 
 if(!_probeLS()){_saveStatus=_wnWrite(curSlot,JSON.stringify(S))?'temp':'err';_saveStore=_saveStatus==='temp'?'Tab Session Only':'Memory Only'}
 if('serviceWorker' in navigator&&/^https?:/i.test(location.protocol)){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 resize();syncHUD();showCut(0);
 // Auto-join friend's Co-op room if opened from an invite link (?join=CODE)!
