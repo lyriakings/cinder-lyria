@@ -1230,8 +1230,8 @@ const ETYPES=[
   {id:'mortar',n:'Brother Slag',    hp:60, atk:14, spd:46, rng:215, cd:2.55,r:17,h:58,c:'#5a352e',role:'artillery',g:20, elType:'ember', weak:'frost', res:'ember', moves:'Siege Mortar (telegraphed delayed bomb)', lore:'Silent furnace-bearer strapped to a riveted brass siege barrel, lobbing white-hot chapel slag.'},
   {id:'knight',n:'Ser Glace',       hp:112,atk:14, spd:56, rng:74,  cd:1.85,r:22,h:72,c:'#5a7891',role:'heavy',    g:23, elType:'frost', weak:'volt',  res:'frost', moves:'Crystal Barrier + Shield Bash', lore:'Vow-frozen cathedral guard whose hollow visor bleeds icy mist behind a faceted prism shield.'},
   {id:'spider',n:'Skela',           hp:66, atk:11, spd:88, rng:145, cd:1.65,r:19,h:38,c:'#384d3f',role:'skirmish', g:20, elType:'briar', weak:'ember', res:'briar', moves:'Venom Web (slowing 3-bolt spread)', lore:'Pale-backed thorn widow that drops soundlessly from the rafters to numb leather boots with cold sap.'},
-  {id:'lancer',n:'Aurelia',         hp:74, atk:16, spd:78, rng:195, cd:2.25,r:17,h:66,c:'#7b6ba8',role:'flanker',  g:25, elType:'volt',  weak:'briar', res:'volt',  moves:'Arc Lance (instant line-lightning + strafe)', lore:'Winged belfry executioner pinned upright by storm-iron feathers and a lance of captive thunder.'},
-  {id:'moth',  n:'Sera Pale',       hp:64, atk:12, spd:66, rng:178, cd:2.35,r:16,h:62,c:'#cfd8e0',role:'support',  g:22, elType:'holy',  weak:'gloom', res:'holy',  moves:'Guiding Notes (homing soul bolts)', lore:'Hushed silk-winged herald carrying faded dawn prayers in hollow ivory ribs down into the nave.'},
+  {id:'lancer',n:'Aurelia',         hp:74, atk:16, spd:78, rng:195, cd:2.25,r:17,h:66,c:'#381b28',role:'flanker',  g:25, elType:'volt',  weak:'briar', res:'volt',  moves:'Arc Lance (crimson-gold sky lance + strafe)', lore:'An Angel of Death wearing a cracked marble mask. Beneath her gilded seraphim feathers molt obsidian demon wings and hell-forged horns.'},
+  {id:'moth',  n:'Sera Pale',       hp:64, atk:12, spd:66, rng:178, cd:2.35,r:16,h:62,c:'#452f59',role:'support',  g:22, elType:'holy',  weak:'gloom', res:'holy',  moves:'Guiding Notes (homing shadow-fae bolts)', lore:'A twilight dark elf drifting on smoked-violet gossamer wings, silver hair streaming as twin moon-blades orbit her palm.'},
   {id:'hound', n:'Sootfang',        hp:58, atk:14, spd:104,rng:56,  cd:1.18,r:17,h:34,c:'#4a3630',role:'melee',    g:18, elType:'ember', weak:'frost', res:'ember', moves:'Pack Snap (rapid pursuit bite)', lore:'Starved kennel hound whose cracked chest ribs glow like banked coals whenever it smells blood.'},
   {id:'reaper',n:'Toll-Keeper',     hp:88, atk:18, spd:68, rng:82,  cd:1.80,r:19,h:72,c:'#2f2c3c',role:'flanker',  g:28, elType:'gloom', weak:'holy',  res:'gloom', moves:'Scythe Rend (sweeping cleave)', lore:'Nameless former Bell-Keeper whose gaunt jaw hangs loose beneath a tattered shroud, ringing a blade-scythe.'},
   {id:'golem', n:'Bramble-Oakh',    hp:136,atk:18, spd:44, rng:76,  cd:2.10,r:26,h:76,c:'#485746',role:'heavy',    g:32, elType:'briar', weak:'ember', res:'phys',  moves:'Root Crush (armor-shaking slam)', lore:'A tomb-pillar pulled upright by hungry chapel roots; amber sap still weeps from its splintered heart.'},
@@ -6447,8 +6447,9 @@ function step(dt){
           if(d<155)P.slw=Math.max(P.slw,1.1);
           e.sc=3.2;e.at=e.cd/sm;
         }else if(sp==='lance'){
-          // Storm Valkyrie crackling line-lance
-          sBlt(e.x,e.h*.58,e.z,e.x+ux*240,36,e.z+uz*190,'#f2e25c');
+          // Aurelia (Angel of Death) crimson-gold falling lance
+          sBlt(e.x,e.h*.58,e.z,e.x+ux*240,36,e.z+uz*190,'#ff4f66');
+          sBlt(e.x,e.h*.58,e.z,e.x+ux*225,36,e.z+uz*178,'#ffe38c');
           const px=P.x-e.x,pz=P.z-e.z,projD=px*ux+pz*uz;
           const perp=Math.abs(px*uz-pz*ux);
           if(projD>0&&projD<255&&perp<26)hitP(e,e.atk*1.15);
@@ -7464,38 +7465,193 @@ function drawEnemy3D(e){
       ctx.fillStyle='#f2ead8';ctx.beginPath();ctx.moveTo(-5*sc,-10*sc);ctx.lineTo(-2.5*sc,-3*sc);ctx.lineTo(-1*sc,-10*sc);ctx.moveTo(5*sc,-10*sc);ctx.lineTo(2.5*sc,-3*sc);ctx.lineTo(1*sc,-10*sc);ctx.fill();
     }
   }else if(e.id==='lancer'){
-    // Storm Valkyrie: 4 layered metallic-silver storm wings, armored flared tassets, winged helm & crackling sky-lance!
-    const wb=Math.sin(now*6.2)*6*sc,hv=Math.sin(now*3.4)*5*sc;
-    ctx.globalAlpha=.46;ctx.drawImage(glC,-34*sc,-82*sc+hv,68*sc,68*sc);ctx.globalAlpha=1;
+    // Aurelia (Angel of Death): Demon disguised as a weeping seraph — cracked ivory mask, shattered halo pierced by obsidian horns, dual angel/demon molting wings & Fallen Halo-Lance!
+    const cast=e.wu>0?1:0,hv=Math.sin(now*3.1+e.x*.04)*5*sc,wb=Math.sin(now*5.2)*6.5*sc,flW=cast?6*sc:0;
+    const flsh=e.fl>0;
+    // Deep crimson-gold aura behind silhouette
+    ctx.globalAlpha=cast?.68:.44;ctx.drawImage(glC,-42*sc,-92*sc+hv,84*sc,84*sc);ctx.globalAlpha=1;
+    // 1. Lower/hidden DEMON PINIONS (blackened bone spars + torn crimson membrane + talons)
     for(const sg of[-1,1]){
-      ctx.fillStyle='rgba(205,192,255,.86)';ctx.strokeStyle='#f2ecff';ctx.lineWidth=1*sc;
-      ctx.beginPath();ctx.moveTo(sg*5*sc,-46*sc+hv);ctx.lineTo(sg*34*sc,-68*sc+hv-wb);ctx.lineTo(sg*25*sc,-48*sc+hv-wb*.4);ctx.lineTo(sg*30*sc,-38*sc+hv);ctx.lineTo(sg*14*sc,-32*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-      ctx.fillStyle='rgba(242,226,92,.6)';ctx.beginPath();ctx.moveTo(sg*6*sc,-40*sc+hv);ctx.lineTo(sg*22*sc,-28*sc+hv+wb*.4);ctx.lineTo(sg*12*sc,-24*sc+hv);ctx.closePath();ctx.fill();
+      const dwG=ctx.createLinearGradient(sg*4*sc,-44*sc+hv,sg*42*sc,-18*sc+hv);
+      dwG.addColorStop(0,flsh?'#fff':'#1a0910');dwG.addColorStop(.55,flsh?'#fff':'#691426');dwG.addColorStop(1,'#240812');
+      ctx.fillStyle=dwG;ctx.strokeStyle='#0d0407';ctx.lineWidth=1.4*sc;
+      ctx.beginPath();
+      ctx.moveTo(sg*5*sc,-40*sc+hv);
+      ctx.quadraticCurveTo(sg*(24+flW)*sc,-48*sc+hv-wb*.4,sg*(41+flW)*sc,-32*sc+hv+wb*.6);
+      ctx.quadraticCurveTo(sg*31*sc,-22*sc+hv+wb*.5,sg*28*sc,-14*sc+hv+wb*.4);
+      ctx.quadraticCurveTo(sg*19*sc,-22*sc+hv,sg*15*sc,-16*sc+hv+wb*.2);
+      ctx.quadraticCurveTo(sg*10*sc,-26*sc+hv,sg*5*sc,-28*sc+hv);
+      ctx.closePath();ctx.fill();ctx.stroke();
+      // Glowing crimson demonic wing veins + bone wrist-spur
+      ctx.strokeStyle=cast?'#ff8ea0':'rgba(255,74,98,.62)';ctx.lineWidth=1*sc;
+      ctx.beginPath();ctx.moveTo(sg*8*sc,-37*sc+hv);ctx.lineTo(sg*(36+flW)*sc,-31*sc+hv+wb*.5);ctx.moveTo(sg*15*sc,-36*sc+hv);ctx.lineTo(sg*27*sc,-17*sc+hv+wb*.35);ctx.stroke();
+      // Upper ANGELIC SERAPHIM DISGUISE WINGS (ivory feathers charring to soot/crimson at tips!)
+      const awG=ctx.createLinearGradient(sg*4*sc,-54*sc+hv,sg*40*sc,-78*sc+hv-wb);
+      awG.addColorStop(0,flsh?'#fff':'#f6f0e6');awG.addColorStop(.52,flsh?'#fff':'#cdc0b4');awG.addColorStop(.82,'#4a2230');awG.addColorStop(1,'#18090f');
+      ctx.fillStyle=awG;ctx.strokeStyle='#d9b25f';ctx.lineWidth=1.15*sc;
+      ctx.beginPath();
+      ctx.moveTo(sg*5*sc,-50*sc+hv);
+      ctx.bezierCurveTo(sg*(18+flW)*sc,-78*sc+hv-wb,sg*(36+flW)*sc,-82*sc+hv-wb*.9,sg*(43+flW)*sc,-62*sc+hv-wb*.5);
+      ctx.lineTo(sg*(34+flW)*sc,-56*sc+hv-wb*.35);ctx.lineTo(sg*(37+flW)*sc,-48*sc+hv-wb*.2);
+      ctx.lineTo(sg*(25+flW)*sc,-46*sc+hv);ctx.lineTo(sg*(28+flW)*sc,-39*sc+hv);
+      ctx.lineTo(sg*12*sc,-38*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+      // Feather vane accents & gilded leading rim
+      ctx.strokeStyle='rgba(255,232,168,.55)';ctx.lineWidth=1.2*sc;
+      ctx.beginPath();ctx.moveTo(sg*6*sc,-50*sc+hv);ctx.quadraticCurveTo(sg*(24+flW)*sc,-74*sc+hv-wb,sg*(40+flW)*sc,-64*sc+hv-wb*.55);ctx.stroke();
+      ctx.strokeStyle='rgba(36,16,24,.55)';ctx.lineWidth=.85*sc;
+      ctx.beginPath();ctx.moveTo(sg*17*sc,-54*sc+hv-wb*.3);ctx.lineTo(sg*31*sc,-55*sc+hv-wb*.35);ctx.moveTo(sg*15*sc,-47*sc+hv);ctx.lineTo(sg*27*sc,-46*sc+hv);ctx.stroke();
+      // Drifting dark-feather / ember mote
+      const fd=((now*1.7+(sg>0?.45:0))%1);
+      ctx.fillStyle=fd>.55?'#ff5c72':'#2b121c';ctx.globalAlpha=1-fd*.75;
+      ctx.beginPath();ctx.ellipse(sg*(22+Math.sin(now*3+sg)*5)*sc,-44*sc+hv+fd*38*sc,2.2*sc,1*sc,fd*3*sg,0,6.283);ctx.fill();ctx.globalAlpha=1;
     }
-    const vg=ctx.createLinearGradient(-12*sc,-52*sc+hv,12*sc,-6*sc+hv);vg.addColorStop(0,'#f2ecff');vg.addColorStop(.5,base);vg.addColorStop(1,'#1e1a36');
-    ctx.fillStyle=vg;ctx.strokeStyle=eInk;ctx.lineWidth=1.2*sc;
-    ctx.beginPath();ctx.moveTo(-12*sc,-48*sc+hv);ctx.lineTo(12*sc,-48*sc+hv);ctx.lineTo(8*sc,-24*sc+hv);ctx.lineTo(14*sc,-8*sc+hv);ctx.lineTo(0,-2*sc+hv);ctx.lineTo(-14*sc,-8*sc+hv);ctx.lineTo(-8*sc,-24*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#f2e25c';ctx.beginPath();ctx.moveTo(-6*sc,-44*sc+hv);ctx.lineTo(0,-26*sc+hv);ctx.lineTo(6*sc,-44*sc+hv);ctx.stroke();
-    ctx.fillStyle=hi;ctx.beginPath();ctx.ellipse(0,-56*sc+hv,8.2*sc,9.4*sc,0,0,6.283);ctx.fill();ctx.stroke();
-    ctx.fillStyle='#f2e25c';ctx.beginPath();ctx.moveTo(-9*sc,-58*sc+hv);ctx.lineTo(0,-78*sc+hv);ctx.lineTo(9*sc,-58*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#f2e25c';ctx.lineWidth=3*sc;ctx.beginPath();ctx.moveTo(13*sc,-10*sc+hv);ctx.lineTo(20*sc,-78*sc+hv);ctx.stroke();
-    ctx.fillStyle='#fffbe0';ctx.beginPath();ctx.arc(20*sc,-78*sc+hv,3.8*sc,0,6.283);ctx.fill();
+    // 2. Shredded back cape / charred ceremonial train
+    ctx.fillStyle=flsh?'#fff':'#160a10';ctx.strokeStyle='#8f2838';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(-12*sc,-48*sc+hv);ctx.lineTo(12*sc,-48*sc+hv);ctx.lineTo(18*sc,-6*sc+hv*.4);ctx.lineTo(9*sc,-14*sc+hv*.6);ctx.lineTo(2*sc,-1*sc+hv*.3);ctx.lineTo(-5*sc,-13*sc+hv*.5);ctx.lineTo(-12*sc,-3*sc+hv*.3);ctx.lineTo(-18*sc,-8*sc+hv*.4);ctx.closePath();ctx.fill();ctx.stroke();
+    // 3. Ivory-and-obsidian angelic armor robe burning to crimson at hem
+    const rG=ctx.createLinearGradient(0,-50*sc+hv,0,-4*sc+hv);
+    rG.addColorStop(0,flsh?'#fff':'#f2eae0');rG.addColorStop(.32,flsh?'#fff':'#c9b8a8');rG.addColorStop(.62,'#28141e');rG.addColorStop(1,'#4d0e1c');
+    ctx.fillStyle=rG;ctx.strokeStyle=eInk;ctx.lineWidth=1.25*sc;
+    ctx.beginPath();ctx.moveTo(-10*sc,-49*sc+hv);ctx.lineTo(10*sc,-49*sc+hv);ctx.lineTo(6.5*sc,-32*sc+hv);ctx.lineTo(13*sc,-8*sc+hv);ctx.lineTo(4*sc,-15*sc+hv);ctx.lineTo(0,-4*sc+hv);ctx.lineTo(-4*sc,-15*sc+hv);ctx.lineTo(-13*sc,-8*sc+hv);ctx.lineTo(-6.5*sc,-32*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    // Gilded seraphim rib-corset & exposed crimson heart ember
+    ctx.strokeStyle='#e0b458';ctx.lineWidth=1.2*sc;
+    for(const ry of[-45,-40,-35]){ctx.beginPath();ctx.moveTo(-6*sc,ry*sc+hv);ctx.quadraticCurveTo(0,(ry+2.6)*sc+hv,6*sc,ry*sc+hv);ctx.stroke()}
+    ctx.fillStyle=cast?'#ff9eaa':'#ff3d58';ctx.beginPath();ctx.moveTo(0,-46*sc+hv);ctx.lineTo(3.2*sc,-40*sc+hv);ctx.lineTo(0,-34*sc+hv);ctx.lineTo(-3.2*sc,-40*sc+hv);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff4d6';ctx.beginPath();ctx.arc(0,-40*sc+hv,1.2*sc,0,6.283);ctx.fill();
+    // Pointed antique-gold pauldrons
+    for(const sg of[-1,1]){
+      ctx.fillStyle='#24141d';ctx.strokeStyle='#e0b458';ctx.lineWidth=1.1*sc;
+      ctx.beginPath();ctx.moveTo(sg*7*sc,-49*sc+hv);ctx.lineTo(sg*16*sc,-52*sc+hv);ctx.lineTo(sg*13*sc,-43*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    // 4. BROKEN GOLDEN HALO behind head — snapped in half, pierced by curved obsidian demon horns!
+    ctx.strokeStyle='#e6be60';ctx.lineWidth=2.1*sc;
+    ctx.beginPath();ctx.arc(0,-66*sc+hv,13*sc,Math.PI*.92,Math.PI*1.44);ctx.stroke();
+    ctx.beginPath();ctx.arc(1.5*sc,-64.5*sc+hv,13*sc,Math.PI*1.58,Math.PI*2.1);ctx.stroke();
+    ctx.fillStyle='#ff5970';ctx.beginPath();ctx.arc(0,-78*sc+hv,cast?2.6*sc:1.7*sc,0,6.283);ctx.fill();
+    // Curved ribbed obsidian-gold demon horns bursting through the broken halo
+    for(const sg of[-1,1]){
+      ctx.fillStyle='#170d14';ctx.strokeStyle='#d4a652';ctx.lineWidth=1*sc;
+      ctx.beginPath();
+      ctx.moveTo(sg*4*sc,-63*sc+hv);
+      ctx.quadraticCurveTo(sg*15*sc,-71*sc+hv,sg*12*sc,-86*sc+hv);
+      ctx.quadraticCurveTo(sg*7*sc,-74*sc+hv,sg*8*sc,-61*sc+hv);
+      ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    // 5. Half-shattered weeping marble angel mask revealing demon visage!
+    ctx.fillStyle=flsh?'#fff':'#1a0f18';ctx.strokeStyle=eInk;ctx.lineWidth=1.15*sc;
+    ctx.beginPath();ctx.ellipse(0,-58*sc+hv,7.6*sc,9.2*sc,0,0,6.283);ctx.fill();ctx.stroke();
+    // Intact LEFT half: serene ivory angel mask w/ closed gold lid & gilded tear
+    ctx.fillStyle=flsh?'#fff':'#f6efe6';ctx.strokeStyle='#b88f46';ctx.lineWidth=.9*sc;
+    ctx.beginPath();ctx.arc(0,-58*sc+hv,7.4*sc,Math.PI*.52,Math.PI*1.48);ctx.lineTo(1.5*sc,-63*sc+hv);ctx.lineTo(-1*sc,-58*sc+hv);ctx.lineTo(1.2*sc,-53*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    if(cs>-.15){
+      // Left angel closed golden lash + tear
+      ctx.strokeStyle='#b88f46';ctx.lineWidth=1*sc;ctx.beginPath();ctx.moveTo(-5*sc,-58.5*sc+hv);ctx.quadraticCurveTo(-3.2*sc,-57*sc+hv,-1.6*sc,-58.5*sc+hv);ctx.stroke();
+      ctx.strokeStyle='rgba(235,198,108,.8)';ctx.lineWidth=.9*sc;ctx.beginPath();ctx.moveTo(-3.2*sc,-56.5*sc+hv);ctx.lineTo(-3.6*sc,-51.5*sc+hv);ctx.stroke();
+      // Right shattered side: blazing slit CRIMSON demon eye!
+      ctx.fillStyle='#ff2e4c';ctx.beginPath();ctx.ellipse(3.6*sc,-58*sc+hv,2.4*sc,1.4*sc,-.2,0,6.283);ctx.fill();
+      ctx.fillStyle='#fff6d6';ctx.beginPath();ctx.ellipse(3.6*sc,-58*sc+hv,0.7*sc,1.6*sc,-.2,0,6.283);ctx.fill();
+    }
+    // 6. FALLEN HALO-LANCE (obsidian/gold executioner spear tipped with broken crimson crescent blade!)
+    ctx.save();ctx.translate(16*sc,-34*sc+hv);ctx.rotate(cast?.18:-.08);
+    ctx.strokeStyle='#3a241f';ctx.lineWidth=3.6*sc;ctx.beginPath();ctx.moveTo(-2*sc,32*sc);ctx.lineTo(5*sc,-44*sc);ctx.stroke();
+    ctx.strokeStyle='#e0b458';ctx.lineWidth=1.5*sc;ctx.beginPath();ctx.moveTo(-2*sc,32*sc);ctx.lineTo(5*sc,-44*sc);ctx.stroke();
+    // Broken halo crossguard & jagged crimson-edged spear/scythe head
+    ctx.strokeStyle='#e6be60';ctx.lineWidth=1.6*sc;ctx.beginPath();ctx.arc(4.5*sc,-34*sc,7.5*sc,Math.PI*.15,Math.PI*1.15);ctx.stroke();
+    ctx.fillStyle=flsh?'#fff':'#1a1019';ctx.strokeStyle=cast?'#ff98a6':'#ff3d58';ctx.lineWidth=1.4*sc;
+    ctx.beginPath();ctx.moveTo(5*sc,-58*sc);ctx.quadraticCurveTo(15*sc,-44*sc,5*sc,-34*sc);ctx.lineTo(-1*sc,-43*sc);ctx.lineTo(5*sc,-58*sc);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle=cast?'#fff4c2':'#ff8a9b';ctx.beginPath();ctx.arc(5*sc,-56*sc,cast?3.6*sc:2.1*sc,0,6.283);ctx.fill();
+    ctx.restore();
   }else if(e.id==='moth'){
-    // Pale Herald: double-pair Luna-moth wings w/ gilded eyespots, pleated silk robe, feathered antennae & golden halo
-    const hv=Math.sin(now*3.3+e.x*.05)*5*sc,wb=Math.sin(now*7.6)*8*sc;
-    ctx.globalAlpha=.44;ctx.drawImage(glC,-32*sc,-78*sc+hv,64*sc,64*sc);ctx.globalAlpha=1;
+    // Sera Pale: sleek FLYING DARK ELF — smoked-violet gossamer fae wings, long sweeping pointed ears w/ silver cuffs, flowing silver-white hair, obsidian-slate skin & orbiting shadow moon-blades!
+    const cast=e.wu>0?1:0,hv=Math.sin(now*3.8+e.x*.05)*5.5*sc,wb=Math.sin(now*8.2)*7.5*sc;
+    const flsh=e.fl>0;
+    ctx.globalAlpha=cast?.62:.40;ctx.drawImage(glC,-36*sc,-84*sc+hv,72*sc,72*sc);ctx.globalAlpha=1;
+    // 1. Sleek translucent DARK-FAE WINGS (tapered smoked-violet & teal-indigo veined membrane, NOT moth fuzz!)
     for(const sg of[-1,1]){
-      ctx.fillStyle='rgba(224,240,252,.84)';ctx.strokeStyle='#7a9cb0';ctx.lineWidth=1.1*sc;
-      ctx.beginPath();ctx.moveTo(sg*4*sc,-42*sc+hv);ctx.quadraticCurveTo(sg*34*sc,-74*sc+hv-wb,sg*30*sc,-38*sc+hv-wb*.4);ctx.quadraticCurveTo(sg*18*sc,-24*sc+hv,sg*4*sc,-30*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-      ctx.beginPath();ctx.moveTo(sg*4*sc,-30*sc+hv);ctx.quadraticCurveTo(sg*22*sc,-12*sc+hv+wb*.3,sg*12*sc,-8*sc+hv);ctx.quadraticCurveTo(sg*6*sc,-16*sc+hv,sg*4*sc,-22*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-      ctx.fillStyle='#ffe899';ctx.beginPath();ctx.arc(sg*19*sc,-46*sc+hv-wb*.5,3*sc,0,6.283);ctx.fill();
+      const fwG=ctx.createLinearGradient(sg*4*sc,-44*sc+hv,sg*38*sc,-62*sc+hv-wb);
+      fwG.addColorStop(0,'rgba(176,128,255,.72)');fwG.addColorStop(.48,'rgba(64,38,108,.62)');fwG.addColorStop(1,'rgba(32,96,128,.28)');
+      ctx.fillStyle=fwG;ctx.strokeStyle='rgba(202,172,255,.82)';ctx.lineWidth=1.05*sc;
+      // Upper swept razor-tip fae wing
+      ctx.beginPath();
+      ctx.moveTo(sg*4*sc,-43*sc+hv);
+      ctx.bezierCurveTo(sg*22*sc,-72*sc+hv-wb,sg*39*sc,-68*sc+hv-wb*.9,sg*40*sc,-47*sc+hv-wb*.45);
+      ctx.quadraticCurveTo(sg*26*sc,-36*sc+hv-wb*.2,sg*4*sc,-34*sc+hv);
+      ctx.closePath();ctx.fill();ctx.stroke();
+      // Lower slender trailing winglet
+      ctx.fillStyle='rgba(124,78,198,.48)';ctx.strokeStyle='rgba(162,218,255,.55)';ctx.lineWidth=.85*sc;
+      ctx.beginPath();
+      ctx.moveTo(sg*4*sc,-34*sc+hv);
+      ctx.quadraticCurveTo(sg*26*sc,-26*sc+hv+wb*.35,sg*23*sc,-12*sc+hv+wb*.5);
+      ctx.quadraticCurveTo(sg*12*sc,-16*sc+hv+wb*.15,sg*4*sc,-24*sc+hv);
+      ctx.closePath();ctx.fill();ctx.stroke();
+      // Delicate bioluminescent wing veins + tiny starlight dust
+      ctx.strokeStyle='rgba(220,204,255,.45)';ctx.lineWidth=.75*sc;
+      ctx.beginPath();ctx.moveTo(sg*5*sc,-41*sc+hv);ctx.quadraticCurveTo(sg*22*sc,-54*sc+hv-wb*.65,sg*36*sc,-49*sc+hv-wb*.45);ctx.moveTo(sg*14*sc,-45*sc+hv-wb*.25);ctx.lineTo(sg*25*sc,-60*sc+hv-wb*.7);ctx.stroke();
+      ctx.fillStyle='#e2c8ff';ctx.beginPath();ctx.arc(sg*25*sc,-50*sc+hv-wb*.48,1.5*sc,0,6.283);ctx.fill();
     }
-    const mg=ctx.createLinearGradient(-10*sc,-48*sc+hv,10*sc,-6*sc+hv);mg.addColorStop(0,'#f7f9fc');mg.addColorStop(.6,'#c8d8e6');mg.addColorStop(1,'#4d6478');
-    ctx.fillStyle=mg;ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
-    ctx.beginPath();ctx.moveTo(-8*sc,-46*sc+hv);ctx.lineTo(8*sc,-46*sc+hv);ctx.lineTo(13*sc,-10*sc+hv);ctx.lineTo(0,-3*sc+hv);ctx.lineTo(-13*sc,-10*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.arc(0,-54*sc+hv,7.5*sc,0,6.283);ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#d4a64a';ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.moveTo(-3*sc,-60*sc+hv);ctx.quadraticCurveTo(-10*sc,-72*sc+hv,-14*sc,-68*sc+hv);ctx.moveTo(3*sc,-60*sc+hv);ctx.quadraticCurveTo(10*sc,-72*sc+hv,14*sc,-68*sc+hv);ctx.stroke();
-    ctx.strokeStyle='#ffe38c';ctx.lineWidth=1.6*sc;ctx.beginPath();ctx.ellipse(0,-69*sc+hv,11*sc,2.8*sc,0,0,6.283);ctx.stroke();
+    // 2. Back layer of flowing silver-platinum dark-elf hair
+    const hSw=Math.sin(now*3.4)*4.5*sc;
+    const hrB=ctx.createLinearGradient(-10*sc,-62*sc+hv,10*sc,-16*sc+hv);
+    hrB.addColorStop(0,flsh?'#fff':'#e8edf5');hrB.addColorStop(.55,'#9da6ba');hrB.addColorStop(1,'#494f68');
+    ctx.fillStyle=hrB;ctx.strokeStyle='#181424';ctx.lineWidth=.95*sc;
+    ctx.beginPath();
+    ctx.moveTo(-7*sc,-58*sc+hv);
+    ctx.bezierCurveTo(-18*sc,-46*sc+hv,-20*sc,-28*sc+hv+hSw,-12*sc,-15*sc+hv+hSw);
+    ctx.quadraticCurveTo(0,-24*sc+hv,12*sc,-16*sc+hv-hSw*.6);
+    ctx.bezierCurveTo(18*sc,-30*sc+hv-hSw*.4,17*sc,-48*sc+hv,7*sc,-58*sc+hv);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    // 3. Slender hovering Dark-Elf legs & pointed midnight-silver boots
+    for(const [lx,ly,rot] of [[-4.5,-6,.12],[4.5,-10,-.16]]){
+      ctx.save();ctx.translate(lx*sc,-20*sc+hv);ctx.rotate(rot);
+      ctx.fillStyle=flsh?'#fff':'#332b42';ctx.fillRect(-2.4*sc,0,4.8*sc,10*sc);
+      ctx.fillStyle='#191426';ctx.strokeStyle='#b4a6d8';ctx.lineWidth=.85*sc;
+      ctx.beginPath();ctx.moveTo(-2.8*sc,8*sc);ctx.lineTo(2.8*sc,8*sc);ctx.lineTo(1.6*sc,22*sc);ctx.lineTo(-1.2*sc,22*sc);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.restore();
+    }
+    // 4. Fitted gothic Dark-Elf aerial tunic & split twilight silk ribbons
+    const tG=ctx.createLinearGradient(-10*sc,-48*sc+hv,10*sc,-12*sc+hv);
+    tG.addColorStop(0,flsh?'#fff':'#583878');tG.addColorStop(.52,flsh?'#fff':'#2a193d');tG.addColorStop(1,'#100a1a');
+    ctx.fillStyle=tG;ctx.strokeStyle='#c2a8f0';ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(-8.5*sc,-47*sc+hv);ctx.lineTo(8.5*sc,-47*sc+hv);ctx.lineTo(5.8*sc,-30*sc+hv);ctx.lineTo(14*sc,-8*sc+hv+hSw*.4);ctx.lineTo(4.5*sc,-19*sc+hv);ctx.lineTo(0,-10*sc+hv);ctx.lineTo(-4.5*sc,-19*sc+hv);ctx.lineTo(-14*sc,-8*sc+hv-hSw*.3);ctx.lineTo(-5.8*sc,-30*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    // Antique-silver filigree collar & gem brooch
+    ctx.strokeStyle='#d9d4e8';ctx.lineWidth=1.2*sc;ctx.beginPath();ctx.moveTo(-7*sc,-46*sc+hv);ctx.lineTo(0,-38*sc+hv);ctx.lineTo(7*sc,-46*sc+hv);ctx.stroke();
+    ctx.fillStyle=cast?'#fff2ff':'#c482ff';ctx.beginPath();ctx.arc(0,-39*sc+hv,2*sc,0,6.283);ctx.fill();
+    // Sleek angled silver pauldrons
+    for(const sg of[-1,1]){
+      ctx.fillStyle='#241b36';ctx.strokeStyle='#c9c0e0';ctx.lineWidth=.95*sc;
+      ctx.beginPath();ctx.moveTo(sg*5.5*sc,-47*sc+hv);ctx.lineTo(sg*13*sc,-50*sc+hv);ctx.lineTo(sg*10*sc,-42*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    // 5. Long dramatic POINTED DARK-ELF EARS w/ silver cuffs & crescent drops!
+    for(const sg of[-1,1]){
+      ctx.fillStyle=flsh?'#fff':'#4d435e';ctx.strokeStyle='#191326';ctx.lineWidth=.95*sc;
+      ctx.beginPath();ctx.moveTo(sg*5.5*sc,-56*sc+hv);ctx.lineTo(sg*19*sc,-62*sc+hv);ctx.lineTo(sg*8.5*sc,-52*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#e2ddf0';ctx.fillRect(sg*12.5*sc-(sg<0?1.8*sc:0),-58.2*sc+hv,1.8*sc,3.4*sc);
+    }
+    // 6. Dusk-slate obsidian Dark-Elf face, sharp jawline, glowing violet slanted eyes & silver crescent circlet
+    const skG=ctx.createLinearGradient(-7*sc,-62*sc+hv,7*sc,-48*sc+hv);
+    skG.addColorStop(0,flsh?'#fff':'#6e6180');skG.addColorStop(.6,flsh?'#fff':'#423852');skG.addColorStop(1,'#241d2e');
+    ctx.fillStyle=skG;ctx.strokeStyle=eInk;ctx.lineWidth=1*sc;
+    ctx.beginPath();ctx.moveTo(-6.8*sc,-58*sc+hv);ctx.quadraticCurveTo(-6.8*sc,-65*sc+hv,0,-65.5*sc+hv);ctx.quadraticCurveTo(6.8*sc,-65*sc+hv,6.8*sc,-58*sc+hv);ctx.lineTo(5.2*sc,-51*sc+hv);ctx.lineTo(0,-47.8*sc+hv);ctx.lineTo(-5.2*sc,-51*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    // Sculpted silver bangs sweeping across brow
+    ctx.fillStyle=flsh?'#fff':'#ebeef7';ctx.strokeStyle='#3d3a52';ctx.lineWidth=.8*sc;
+    ctx.beginPath();ctx.moveTo(-7.2*sc,-57*sc+hv);ctx.quadraticCurveTo(-7*sc,-68*sc+hv,0,-68*sc+hv);ctx.quadraticCurveTo(7*sc,-68*sc+hv,7.2*sc,-57*sc+hv);ctx.lineTo(3.5*sc,-61.5*sc+hv);ctx.lineTo(0,-59*sc+hv);ctx.lineTo(-3*sc,-62*sc+hv);ctx.closePath();ctx.fill();ctx.stroke();
+    // Silver brow circlet + glowing amethyst diamond
+    ctx.strokeStyle='#e2ddf0';ctx.lineWidth=1.1*sc;ctx.beginPath();ctx.moveTo(-5.8*sc,-61.5*sc+hv);ctx.quadraticCurveTo(0,-59*sc+hv,5.8*sc,-61.5*sc+hv);ctx.stroke();
+    ctx.fillStyle=cast?'#fff':'#c98cff';ctx.beginPath();ctx.arc(0,-60*sc+hv,1.7*sc,0,6.283);ctx.fill();
+    if(cs>-.15){
+      // Narrow luminous violet slanted dark-elf eyes
+      ctx.fillStyle=cast?'#fff2ff':'#d498ff';
+      ctx.beginPath();ctx.moveTo(-4.8*sc,-56*sc+hv);ctx.lineTo(-1.8*sc,-54.8*sc+hv);ctx.lineTo(-4.5*sc,-54.3*sc+hv);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(4.8*sc,-56*sc+hv);ctx.lineTo(1.8*sc,-54.8*sc+hv);ctx.lineTo(4.5*sc,-54.3*sc+hv);ctx.closePath();ctx.fill();
+    }
+    // 7. Orbiting twin SHADOW CRESCENT MOON-BLADES / spell orb!
+    for(const k of[0,1]){
+      const a=now*3.1+k*Math.PI,ox=Math.cos(a)*20*sc,oy=-36*sc+hv+Math.sin(a*1.3)*6*sc;
+      ctx.save();ctx.translate(ox,oy);ctx.rotate(a+.6);
+      ctx.fillStyle=cast?'#fff0ff':'#2a183d';ctx.strokeStyle='#cfa0ff';ctx.lineWidth=1.15*sc;
+      ctx.beginPath();ctx.arc(0,0,5.2*sc,Math.PI*.25,Math.PI*1.75);ctx.quadraticCurveTo(-1*sc,0,3.6*sc,3.6*sc);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.restore();
+    }
   }else if(e.id==='hound'){
     // Ash Hound: sculpted anatomical wolf-beast w/ arched ribcage, tapered striding legs, snarling jaw, ember spines & fiery tail!
     const lg=Math.sin(e.wp*1.9)*6.5*sc,fl=sn>=0?1:-1,br=Math.sin(now*4.5)*1.6*sc;
