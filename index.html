@@ -593,17 +593,17 @@ body:not(.in-hub) #soc-bar{display:none!important}
       <div class="pad-bot">
         <button class="cb s1" id="c-s1"><span class="kb-cap" id="cap-s1"></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L19 5M14 5h5v5M7 13l4 4"/></svg>
-          <span>SIG</span><small id="s1-s">16 MP</small>
+          <span id="s1-t">SIG</span><small id="s1-s">16 MP</small>
           <div class="cd" id="cd-s1"></div>
         </button>
         <button class="cb s2" id="c-s2"><span class="kb-cap" id="cap-s2"></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
-          <span>NOVA</span><small id="s2-s">28 MP</small>
+          <span id="s2-t">NOVA</span><small id="s2-s">28 MP</small>
           <div class="cd" id="cd-s2"></div>
         </button>
         <button class="cb cast" id="c-cast"><span class="kb-cap" id="cap-cast"></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6L9 21H3v-6L14.5 3.5z"/><path d="M12.5 5.5l6 6"/></svg>
-          <span>CAST</span><small id="ca-s">WAVE</small>
+          <span id="ca-t">CAST</span><small id="ca-s">WAVE</small>
         </button>
       </div>
     </div>
@@ -4249,14 +4249,18 @@ function syncHUD(){
   sCl('c-fl',lowHp&&P.fl>0?'cb fl low':'cb fl');
   sT('fl-c',P.fl);
   const eqS=S.eqSc?SCROLLS.find(x=>x.id===S.eqSc):null,_eqC=eqS?eqS.c:'';
-  sT('ca-s',eqS&&eqS.cast?eqS.cast:st.cl.cast);
-  if(!syncHUD._ca){syncHUD._ca=document.getElementById('c-cast');syncHUD._s1=document.getElementById('c-s1');syncHUD._s2=document.getElementById('c-s2')}
-  if(syncHUD._eqC!==_eqC){syncHUD._eqC=_eqC;if(syncHUD._ca)syncHUD._ca.style.borderColor=_eqC;if(syncHUD._s1)syncHUD._s1.style.borderColor=_eqC;if(syncHUD._s2)syncHUD._s2.style.borderColor=_eqC}
+  const _caN=eqS&&eqS.cast?eqS.cast:st.cl.cast;
+  const _s1N=eqS?eqS.n.split(' ')[0].toUpperCase():st.cl.s1;
+  const _s2N=eqS&&eqS.s2?(eqS.s2.length<=9?eqS.s2:eqS.s2.split(' ')[0]).toUpperCase():st.cl.s2;
   const s1Mp=eqS?eqS.mp:16,s1Max=P.s1Max||(eqS?eqS.cd:2.8);
   const s1No=P.mp<s1Mp,s2No=P.mp<28;
+  sT('ca-t',_caN);sT('ca-s',eqS?eqS.el.toUpperCase():st.cl.short.toUpperCase());
+  if(!syncHUD._ca){syncHUD._ca=document.getElementById('c-cast');syncHUD._s1=document.getElementById('c-s1');syncHUD._s2=document.getElementById('c-s2')}
+  if(syncHUD._eqC!==_eqC){syncHUD._eqC=_eqC;if(syncHUD._ca){syncHUD._ca.style.borderColor=_eqC;syncHUD._ca.style.color=_eqC||''}if(syncHUD._s1){syncHUD._s1.style.borderColor=_eqC;syncHUD._s1.style.color=_eqC||''}if(syncHUD._s2){syncHUD._s2.style.borderColor=_eqC;syncHUD._s2.style.color=_eqC||''}}
   sCl('c-s1',s1No?'cb s1 nop':'cb s1');
-  sT('s1-s',P.s1Cd>.05?`${P.s1Cd.toFixed(1)}s`:s1No?`${s1Mp} MP`:(eqS?eqS.n.split(' ')[0].toUpperCase():st.cl.s1));
-  sCl('c-s2',s2No?'cb s2 nop':'cb s2');sT('s2-s',P.s2Cd>.05?`${P.s2Cd.toFixed(1)}s`:s2No?'28 MP':(eqS&&eqS.s2?eqS.s2:st.cl.s2));
+  sT('s1-t',_s1N);sT('s1-s',P.s1Cd>.05?`${P.s1Cd.toFixed(1)}s`:s1No?`${s1Mp} MP`:(eqS?eqS.el.toUpperCase():'SIG'));
+  sCl('c-s2',s2No?'cb s2 nop':'cb s2');
+  sT('s2-t',_s2N);sT('s2-s',P.s2Cd>.05?`${P.s2Cd.toFixed(1)}s`:s2No?'28 MP':(eqS?'SCROLL':'NOVA'));
   sT('bl-s',P.blCd>.05?`${P.blCd.toFixed(1)}s`:(typeof getCtrlHint==='function'?getCtrlHint('bl'):'SHIFT'));
   if(typeof syncActionGlyphs==='function')syncActionGlyphs();
   const isEv=S.al<=-20,evCls=isEv?' evil':'',tag=isEv?'EVIL':'PURE';
@@ -10680,10 +10684,10 @@ function rBase(t){
     b.querySelector('#ssh').onclick=()=>{if(S.sh<2)return tst('Need 2◆');S.sh-=2;S.g+=sg;sfx.coin();save();rBase(t)};
     b.querySelectorAll('[data-bw]').forEach(x=>x.onclick=()=>{const p=+x.dataset.p;if(S.g<p)return tst('Short Gold');S.g-=p;const nr=rGearRar(0);grantGear(1,x.dataset.bw,nr);S.eqW=x.dataset.bw;pvItem={k:'w',id:x.dataset.bw,mode:'hero'};tst(`Acquired ${RAR[nr].n}!`);sfx.ch();save();rBase(t)});
     b.querySelectorAll('[data-ba]').forEach(x=>x.onclick=()=>{const p=+x.dataset.p;if(S.g<p)return tst('Short Gold');S.g-=p;const nr=rGearRar(0);grantGear(0,x.dataset.ba,nr);S.eqA=x.dataset.ba;pvItem={k:'a',id:x.dataset.ba,mode:'hero'};tst(`Acquired ${RAR[nr].n}!`);sfx.ch();save();rBase(t)});
-    b.querySelectorAll('[data-bsc]').forEach(x=>x.onclick=()=>{const p=+x.dataset.p;if(S.g<p)return tst('Short Gold');S.g-=p;grantScroll(x.dataset.bsc);S.eqSc=x.dataset.bsc;const sc=SCROLLS.find(z=>z.id===x.dataset.bsc);sfx.pr();tst(`Learned & Equipped ${sc?sc.n:'Scroll'}!`);save();rBase(t)});
+    b.querySelectorAll('[data-bsc]').forEach(x=>x.onclick=()=>{const p=+x.dataset.p;if(S.g<p)return tst('Short Gold');S.g-=p;grantScroll(x.dataset.bsc);S.eqSc=x.dataset.bsc;const sc=SCROLLS.find(z=>z.id===x.dataset.bsc);sfx.pr();tst(`Learned & Equipped ${sc?sc.n:'Scroll'}!`);save();syncHUD();rBase(t)});
     b.querySelectorAll('[data-usc]').forEach(x=>x.onclick=()=>{const g=+x.dataset.g,s=+x.dataset.s;if(S.g<g||S.sh<s)return tst('Short currency');S.g-=g;S.sh-=s;S.scLv[x.dataset.usc]=(S.scLv[x.dataset.usc]||1)+1;sfx.ch();tst(`Upgraded → Lv ${S.scLv[x.dataset.usc]}!`);save();rBase(t)});
-    b.querySelectorAll('[data-esc]').forEach(x=>x.onclick=()=>{S.eqSc=x.dataset.esc;sfx.ch();save();rBase(t)});
-    b.querySelector('#sc-clr')?.addEventListener('click',()=>{S.eqSc='';save();rBase(t)});
+    b.querySelectorAll('[data-esc]').forEach(x=>x.onclick=()=>{S.eqSc=x.dataset.esc;sfx.ch();save();syncHUD();rBase(t)});
+    b.querySelector('#sc-clr')?.addEventListener('click',()=>{S.eqSc='';save();syncHUD();rBase(t)});
   }else if(t==='saves'){
     const slots=[1,2,3].map(i=>({i,info:slotInfo(i)}));
     const stPill=_saveStatus==='ok'?`<span class="pill on">Verified ✓</span>`:_saveStatus==='idb'?`<span class="pill on" style="color:#7bc4ff;border-color:#7bc4ff">IndexedDB</span>`:`<span class="pill w">${_saveStatus==='temp'?'Session Only':'Storage Blocked'}</span>`;
