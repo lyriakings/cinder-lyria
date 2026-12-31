@@ -10,6 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <meta name="author" content="lyriakings" />
 <meta name="copyright" content="© 2026 lyriakings. All Rights Reserved." />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Cinder &amp; Lyria" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,7 +22,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120e0d'/%3E%3Cpath d='M16 4l4 10 8 2-8 2-4 10-4-10-8-2 8-2z' fill='%23d6ae5a'/%3E%3C/svg%3E" />
 <style>
 :root{--bg:#0f0c0b;--p1:#191412;--p2:#241c19;--p3:#312520;--ln:#4e3d34;--ln2:#342823;--ink:#f7ede0;--mut:#c2ae94;--gold:#dfc068;--hp:#cf4444;--mp:#458ee0;--ly:#f0ca5c;--good:#f5e09a;--evil:#e6656f;--ok:#62c788;--warn:#eba646;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#base-b,#edit-b,#ctrl-b,#chat-msgs,.ov>div{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#knob,#toast,#banner,#hp-vig{will-change:transform,opacity}
+@media(orientation:landscape) and (max-height:520px){
+  #hud{padding-left:max(8px,var(--sl));padding-right:max(8px,var(--sr))}
+  #ctrl{padding:5px max(12px,var(--sr)) max(6px,var(--sb)) max(12px,var(--sl))}
+  #stick{width:76px;height:76px}
+  .cb.cast{width:52px;height:52px}.cb.s1,.cb.s2,.cb.fl{width:46px;height:46px}
+  .cb.bl,.cb.pr{height:30px;padding:0 7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ctrl-key.cap,.loot-card.pop,.sb.pop{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
 html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .sf{font-family:Georgia,"Palatino Linotype",serif}.mn{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
 #app{position:relative;width:100%;height:100%;max-width:740px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);padding:var(--st) var(--sr) 0 var(--sl)}
@@ -915,9 +930,10 @@ body:not(.in-hub) #soc-bar{display:none!important}
         <button class="btn sm e" id="cfg-rs">Reset Slot</button>
       </div>
       <div class="g2">
+        <button class="btn sm" id="cfg-fs">Fullscreen</button>
         <button class="btn sm" id="cfg-app" style="border-color:var(--gold);color:#ffe38c">Install / Share</button>
-        <button class="btn sm" id="cfg-terms">Terms &amp; Owner</button>
       </div>
+      <button class="btn sm fw" id="cfg-terms">Terms &amp; Owner</button>
       <button class="btn p fw" id="cfg-resume">Resume Game</button>
       <div class="mut" style="font-size:9px;text-align:center;line-height:1.3">© 2026 lyriakings · All Rights Reserved · Optional audio: Kevin MacLeod (CC BY 3.0)</div>
     </div>
@@ -2324,31 +2340,203 @@ const initA=()=>{
     }else sfxErr='';
   }catch(e){acxMiss=1;sfxErr='n/a'}
 };
-const bp=(f,d,t='triangle',v=.08,sl=0)=>{if(!S.pf.sfx||!acx||acx.state!=='running')return;try{const n=acx.currentTime,o=acx.createOscillator(),g=acx.createGain();o.type=t;o.frequency.setValueAtTime(f,n);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+sl),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(acx.destination);o.start(n);o.stop(n+d)}catch(e){}};
-const _nsBurst=(dur=.08,v=.04,hi=1200)=>{if(!S.pf.sfx||!acx||acx.state!=='running')return;try{const n=Math.max(1,Math.floor((acx.sampleRate||44100)*dur)),buf=acx.createBuffer(1,n,acx.sampleRate||44100),ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=acx.createBufferSource(),f=acx.createBiquadFilter(),g=acx.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=hi;g.gain.setValueAtTime(v,acx.currentTime);g.gain.exponentialRampToValueAtTime(.001,acx.currentTime+dur);s.connect(f);f.connect(g);g.connect(acx.destination);s.start()}catch(e){}};
+// ── Realistic Layered Foley & Physical-Modeling SFX Engine (Zero Per-Hit GC, iOS-Safe) ──
+let _sfxOut=null,_sfxBusCtx=null,_sfxWet=null,_nbW=null,_nbP=null,_nbB=null,_lastHitSfx=0,_lastCastSfx=0;
+function _ensureSfxBus(){
+  if(!acx||acx.state!=='running')return false;
+  if(_sfxOut&&_sfxBusCtx===acx)return true;
+  _sfxBusCtx=acx;
+  try{
+    const sr=acx.sampleRate||44100;
+    const comp=acx.createDynamicsCompressor();
+    comp.threshold.value=-14;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.14;
+    const master=acx.createGain();master.gain.value=.92;
+    comp.connect(master);master.connect(acx.destination);
+    _sfxOut=comp;
+    // Pre-baked dark cathedral reverb IR (0.72s damped filtered noise)
+    try{
+      const irLen=Math.floor(sr*.72),ir=acx.createBuffer(1,irLen,sr),d=ir.getChannelData(0);
+      let lp=0;for(let i=0;i<irLen;i++){const e=Math.pow(1-i/irLen,2.6);lp=lp*.58+(Math.random()*2-1)*.42;d[i]=lp*e}
+      const cv=acx.createConvolver();cv.buffer=ir;
+      const wg=acx.createGain();wg.gain.value=.2;
+      cv.connect(wg);wg.connect(_sfxOut);
+      _sfxWet=cv;
+    }catch(e){_sfxWet=null}
+    // Pre-baked reusable 1.0s White, Pink & Brown noise buffers (zero GC per hit!)
+    const nLen=sr;
+    _nbW=acx.createBuffer(1,nLen,sr);const cw=_nbW.getChannelData(0);
+    _nbP=acx.createBuffer(1,nLen,sr);const cp=_nbP.getChannelData(0);
+    _nbB=acx.createBuffer(1,nLen,sr);const cb=_nbB.getChannelData(0);
+    let b0=0,b1=0,b2=0,br=0;
+    for(let i=0;i<nLen;i++){
+      const w=Math.random()*2-1;cw[i]=w;
+      b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;
+      cp[i]=Math.max(-1,Math.min(1,(b0+b1+b2+w*.1848)*.16));
+      br=(br+.04*w)/1.04;cb[i]=Math.max(-1,Math.min(1,br*2.8));
+    }
+    return true;
+  }catch(e){_sfxOut=null;return false}
+}
+const _rp=(sp=.08)=>1+(Math.random()*2-1)*sp;
+const _tone=(f0,f1,dur,type='triangle',v=.08,dly=0,atk=.004,wet=0)=>{
+  if(!S.pf.sfx||!_ensureSfxBus())return;
+  try{
+    const n=acx.currentTime+dly,o=acx.createOscillator(),g=acx.createGain();
+    o.type=type;o.frequency.setValueAtTime(Math.max(25,f0),n);
+    if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(25,f1),n+Math.max(.015,dur));
+    g.gain.setValueAtTime(.0008,n);
+    g.gain.linearRampToValueAtTime(v,n+Math.min(atk,dur*.4));
+    g.gain.exponentialRampToValueAtTime(.0008,n+dur);
+    o.connect(g);g.connect(_sfxOut);
+    if(wet>0&&_sfxWet){const sg=acx.createGain();sg.gain.value=wet;g.connect(sg);sg.connect(_sfxWet)}
+    o.start(n);o.stop(n+dur+.015);
+  }catch(e){}
+};
+const _fNoise=(buf,dur,v,type='bandpass',f0=1200,f1=0,q=1.2,dly=0,atk=.004,wet=0)=>{
+  if(!S.pf.sfx||!_ensureSfxBus()||!buf)return;
+  try{
+    const n=acx.currentTime+dly,s=acx.createBufferSource(),f=acx.createBiquadFilter(),g=acx.createGain();
+    s.buffer=buf;
+    const off=Math.random()*Math.max(.02,.96-dur);
+    f.type=type;f.Q.value=q;f.frequency.setValueAtTime(Math.max(40,f0),n);
+    if(f1&&f1!==f0)f.frequency.exponentialRampToValueAtTime(Math.max(40,f1),n+Math.max(.015,dur));
+    g.gain.setValueAtTime(.0008,n);
+    g.gain.linearRampToValueAtTime(v,n+Math.min(atk,dur*.35));
+    g.gain.exponentialRampToValueAtTime(.0008,n+dur);
+    s.connect(f);f.connect(g);g.connect(_sfxOut);
+    if(wet>0&&_sfxWet){const sg=acx.createGain();sg.gain.value=wet;g.connect(sg);sg.connect(_sfxWet)}
+    s.start(n,off,dur+.02);
+  }catch(e){}
+};
+// Authentic inharmonic metallic/bell partial ring (for blades, coins, steel armor & cathedral bells)
+const _metal=(baseF,dur,v,dly=0,wet=.35)=>{
+  const ratios=[1,2.01,2.76,4.07],amps=[1,.52,.34,.18];
+  for(let i=0;i<ratios.length;i++)_tone(baseF*ratios[i],baseF*ratios[i]*.994,dur*(1-i*.16),'sine',v*amps[i],dly,.002,wet);
+};
+// Backwards-compatible helper used by UI toggles/tests
+const bp=(f,d,t='triangle',v=.08,sl=0)=>_tone(f,sl?Math.max(40,f+sl):f,d,t,v,0,.004,.08);
+const _nsBurst=(dur=.08,v=.04,hi=1200)=>_fNoise(_nbP||_nbW,dur,v,'bandpass',hi,0,1.4,0,.003,.1);
+const _curWepType=()=>{try{return(CLASSES[S.cls]&&CLASSES[S.cls].wep)||'blade'}catch(e){return'blade'}};
 const playAtkSfx=(el='phys',heavy=0)=>{
-  const m=heavy?1.25:1;
-  if(el==='ember'||el==='blast'){bp(heavy?150:220,.14*m,'sawtooth',.065,-95);_nsBurst(.11,.045,780)}
-  else if(el==='frost'){bp(heavy?1050:1280,.09*m,'sine',.055,-420);bp(heavy?760:920,.11,'triangle',.04,-200)}
-  else if(el==='volt'){bp(920,.05,'square',.045,-520);bp(1440,.06,'sawtooth',.035,-680);_nsBurst(.06,.035,2400)}
-  else if(el==='gloom'||el==='crimson'){bp(210,.15*m,'sawtooth',.06,-110);bp(140,.18,'triangle',.05,-40)}
-  else if(el==='holy'||el==='lyria'||el==='astral'){bp(523,.22*m,'sine',.06,6);bp(1046,.18,'triangle',.04,0)}
-  else if(el==='void'){bp(165,.22*m,'sawtooth',.065,-105);bp(95,.26,'sine',.06,-30)}
-  else if(el==='briar'){bp(280,.09,'triangle',.05,110);_nsBurst(.07,.03,1400)}
-  else{bp(heavy?210:340,.07*m,'triangle',.06,-140);_nsBurst(.055,.032,1750)}
+  if(!S.pf.sfx||!_ensureSfxBus())return;
+  const nowMs=Date.now();if(!heavy&&nowMs-_lastCastSfx<45)return;_lastCastSfx=nowMs;
+  const m=heavy?1.28:1,pr=_rp(.07),wt=_curWepType();
+  if(el==='ember'||el==='blast'){
+    // Real fire burst: deep sub ignition + rolling pink flame roar + sharp crackle snaps
+    _tone(125*pr,38,.22*m,'sine',heavy?.18:.12,0,.006,.22);
+    _fNoise(_nbB,.26*m,heavy?.24:.16,'lowpass',340*pr,72,.8,0,.008,.3);
+    _fNoise(_nbP,.19*m,heavy?.15:.11,'bandpass',760*pr,240,.95,.01,.008,.28);
+    _fNoise(_nbW,.045,.075,'highpass',2800*pr,1600,1.0,.018,.002,.15);
+    if(heavy)_fNoise(_nbW,.055,.06,'highpass',3400*pr,1900,1.1,.075,.002,.18);
+  }else if(el==='frost'){
+    // Crisp crystalline ice snap & glittering shard chime
+    _fNoise(_nbW,.11*m,.11,'highpass',4600*pr,2200,1.2,0,.002,.32);
+    _tone(2150*pr,1420*pr,.12*m,'sine',.055,0,.002,.38);
+    _tone(3120*pr,2400*pr,.14*m,'triangle',.04,.014,.002,.42);
+    _tone(1180*pr,680*pr,.09*m,'sine',.05,.022,.003,.28);
+    if(heavy)_tone(180*pr,72,.14,'sine',.09,0,.004,.22);
+  }else if(el==='volt'){
+    // Sharp electric arc snap + delayed distant thunder rumble
+    _fNoise(_nbW,.055*m,.16,'highpass',2600*pr,950,1.4,0,.001,.28);
+    _tone(1480*pr,210*pr,.055,'sawtooth',.065,0,.001,.18);
+    _tone(920*pr,120,.07,'square',.04,.012,.001,.16);
+    _fNoise(_nbB,.34*m,heavy?.2:.13,'lowpass',280*pr,68,.9,.028,.012,.45);
+  }else if(el==='gloom'||el==='crimson'){
+    // Dark velvet blade tear + haunting metallic detuned scrape + visceral sub-thump
+    _fNoise(_nbP,.18*m,.15,'bandpass',980*pr,220,1.3,0,.006,.32);
+    _tone(162*pr,58,.18*m,'triangle',.12,0,.005,.25);
+    _tone(246*pr,198*pr,.2*m,'sawtooth',.045,0,.008,.36);
+    _tone(262*pr,209*pr,.2*m,'sawtooth',.035,.01,.008,.36);
+  }else if(el==='holy'||el==='lyria'||el==='astral'){
+    // Resonant struck cathedral bell + airy celestial shimmer
+    _metal((heavy?392:523)*pr,.42*m,.058,0,.55);
+    _fNoise(_nbW,.14*m,.045,'bandpass',3200*pr,5200,1.8,0,.01,.48);
+  }else if(el==='void'){
+    // Inverted gravity suction pull collapsing into deep sub-groan
+    _fNoise(_nbP,.22*m,.14,'bandpass',220*pr,1650,2.2,0,.04,.38);
+    _tone(118*pr,38,.28*m,'sine',.15,0,.015,.35);
+    _tone(182*pr,74,.24*m,'sawtooth',.05,.02,.01,.32);
+  }else if(el==='briar'){
+    // Snapping thorn whip-lash + fibrous organic crunch + venomous hiss
+    _fNoise(_nbW,.09*m,.12,'bandpass',480*pr,2950,1.7,0,.002,.18);
+    _fNoise(_nbP,.075*m,.11,'bandpass',1350*pr,580,1.2,.022,.002,.14);
+    _tone(260*pr,110,.08,'triangle',.065,0,.003,.1);
+  }else if(wt==='staff'||wt==='wand'||wt==='tome'){
+    // Arcane air flutter + warm resonant crystal chime
+    _fNoise(_nbP,.11*m,.09,'bandpass',1650*pr,640,1.4,0,.008,.32);
+    _tone((heavy?480:660)*pr,(heavy?310:420)*pr,.13*m,'sine',.055,0,.005,.36);
+  }else if(wt==='hammer'||wt==='mace'||wt==='flail'){
+    // Heavy iron air displacement + chest-thumping woody/steel heft
+    _fNoise(_nbB,.15*m,.17,'lowpass',460*pr,110,.9,0,.005,.24);
+    _tone((heavy?140:185)*pr,48,.14*m,'sine',.14,0,.004,.22);
+    _metal(285*pr,.12*m,.032,.01,.28);
+  }else{
+    // Realistic steel blade/scythe slash: airy whoosh + razor edge whistle + metallic shimmer
+    _fNoise(_nbP,.12*m,heavy?.17:.13,'bandpass',420*pr,2550*pr,1.5,0,.005,.24);
+    _fNoise(_nbW,.065*m,.085,'highpass',3400*pr,1900,1.1,.015,.002,.22);
+    _tone((heavy?168:230)*pr,62,.09*m,'triangle',.095,0,.003,.14);
+    if(heavy)_metal(580*pr,.18,.032,.01,.32);
+  }
 };
 const sfx={
   cast:()=>playAtkSfx((S.eqSc&&SCROLLS.find(x=>x.id===S.eqSc)?.el)||({pyro:'ember',frost:'frost',hex:'void',chrono:'holy',reaper:'gloom',seraph:'holy',alch:'briar'}[S.cls]||'phys'),0),
-  hit:()=>bp(170,.055,'square',.042,-75),
-  crit:()=>{bp(510,.09,'sawtooth',.075,210);bp(260,.11,'triangle',.06,-90);_nsBurst(.05,.03,2000)},
-  nova:()=>{bp(180,.28,'sawtooth',.085,-100);bp(540,.22,'sine',.065,-220);_nsBurst(.16,.05,900)},
-  coin:()=>bp(860,.06,'sine',.048,220),
-  hurt:()=>bp(115,.09,'sawtooth',.07,-45),
-  pr:()=>{bp(340,.26,'triangle',.085,260);bp(510,.3,'sine',.075,180);setTimeout(()=>bp(680,.28,'sine',.06,90),90)},
-  ch:()=>{bp(520,.09,'sine',.075,180);setTimeout(()=>bp(780,.15,'triangle',.07,130),70)},
-  bl:()=>bp(620,.085,'sine',.055,-360),
-  lvup:()=>{bp(440,.14,'triangle',.07,0);setTimeout(()=>bp(554,.14,'triangle',.07,0),85);setTimeout(()=>bp(659,.22,'sine',.08,0),170);setTimeout(()=>bp(880,.36,'sine',.08,10),260)},
-  spire:()=>{bp(110,.45,'sawtooth',.08,-18);setTimeout(()=>bp(165,.4,'triangle',.07,-25),140)},
+  hit:()=>{
+    if(!S.pf.sfx||!_ensureSfxBus())return;
+    const nowMs=Date.now();if(nowMs-_lastHitSfx<42)return;_lastHitSfx=nowMs;
+    const pr=_rp(.1);
+    // Crisp meat/armor impact thud + short grit snap + faint steel tick
+    _tone(152*pr,46,.075,'sine',.13,0,.002,.12);
+    _fNoise(_nbP,.058,.11,'bandpass',950*pr,340,1.3,0,.001,.1);
+    _tone(2400*pr,1400,.028,'triangle',.028,0,.001,.12);
+  },
+  crit:()=>{
+    if(!S.pf.sfx||!_ensureSfxBus())return;
+    const pr=_rp(.06);
+    // Heavy steel-cleave impact + punchy sub slam + high ringing harmonic!
+    _tone(165*pr,42,.15,'sine',.19,0,.002,.25);
+    _fNoise(_nbW,.095,.16,'bandpass',2200*pr,680,1.5,0,.001,.28);
+    _metal(880*pr,.28,.055,.006,.45);
+  },
+  nova:()=>{
+    if(!S.pf.sfx||!_ensureSfxBus())return;
+    // Massive shockwave eruption: brief inhale -> deep boom -> roaring blast -> chamber ring
+    _fNoise(_nbP,.1,.09,'bandpass',320,1900,1.9,0,.02,.3);
+    _tone(142,32,.42,'sine',.24,.04,.006,.4);
+    _fNoise(_nbB,.44,.28,'lowpass',420,65,.85,.04,.008,.48);
+    _fNoise(_nbW,.24,.14,'highpass',1800,520,1.1,.045,.004,.38);
+    _metal(220,.5,.05,.05,.55);
+  },
+  coin:()=>{_metal(1320*_rp(.04),.16,.042,0,.22);_metal(1975*_rp(.04),.22,.038,.055,.28)},
+  hurt:()=>{
+    const pr=_rp(.08);
+    // Heavy dull body blow + muffled low thump + brief metallic grit
+    _tone(128*pr,38,.14,'sine',.18,0,.003,.18);
+    _fNoise(_nbB,.13,.19,'lowpass',520*pr,110,1.0,0,.002,.18);
+    _fNoise(_nbP,.075,.09,'bandpass',760*pr,280,1.6,.01,.002,.14);
+  },
+  pr:()=>{
+    // Soaring cathedral Blessing resonance chord
+    _metal(329.6,.75,.065,0,.62);_metal(493.9,.75,.052,.07,.62);_metal(659.3,.85,.048,.15,.68);
+    _fNoise(_nbW,.32,.05,'bandpass',2400,4800,2.2,.04,.04,.55);
+  },
+  ch:()=>{_metal(659.3,.28,.048,0,.38);_metal(987.8,.36,.044,.075,.45)},
+  bl:()=>{
+    // Snappy cloak-whip & air displacement (no retro laser chirp!)
+    const pr=_rp(.09);
+    _fNoise(_nbP,.13,.14,'bandpass',380*pr,2100*pr,1.8,0,.004,.24);
+    _fNoise(_nbW,.075,.09,'highpass',2600*pr,980,1.2,.02,.002,.2);
+    _tone(210*pr,92,.08,'sine',.055,0,.003,.12);
+  },
+  lvup:()=>{
+    _metal(440,.42,.048,0,.45);_metal(554.4,.44,.048,.085,.48);
+    _metal(659.3,.52,.052,.17,.52);_metal(880,.78,.062,.26,.65);
+  },
+  spire:()=>{
+    // Monumental iron bell toll + deep dark horn
+    _tone(82.4,78,.72,'sawtooth',.085,0,.08,.55);
+    _tone(123.5,118,.68,'triangle',.075,.04,.06,.55);
+    _metal(196,.95,.075,.06,.7);
+  },
 };
 
 // ── 4. 3D PERSPECTIVE ENGINE, CACHED FLOOR & POOLS ──
@@ -2389,7 +2577,7 @@ const P_GHO=mk(8, ()=>({a:0,x:0,z:0,yaw:0,t:0,l:.28,c:'#7bc4ff'}));
 const P_SLH=mk(10,()=>({a:0,x:0,z:0,yaw:0,r:48,t:0,l:.22,c:'#fff',dir:1,hv:0})); // sweeping melee/cast arcs
 const P_DROP=mk(16,()=>({a:0,x:0,y:0,z:0,vy:0,k:'',v:0,r:0,c:'#ebc059',t:0})); // k: 'g'|'sh'|'hp'|'mp'|'rune'|'gear'
 const SCENERY=[];
-const DRAW_Q=[],DQ_POOL=mk(80,()=>({z:0,k:0,o:null}));let dqLen=0,frameNow=0,_vigG=null;
+const DRAW_Q=[],DQ_POOL=mk(80,()=>({z:0,k:0,o:null}));let dqLen=0,frameNow=0,_vigG=null,_lowFpsStreaks=0,_autoDprDone=false;
 const dqReset=()=>{dqLen=0;DRAW_Q.length=0};
 const dqPush=(z,k,o=null)=>{let e=DQ_POOL[dqLen];if(!e){e={z:0,k:0,o:null};DQ_POOL.push(e)}dqLen++;e.z=z;e.k=k;e.o=o;DRAW_Q.push(e)};
 
@@ -2616,10 +2804,16 @@ function drawScenery(o){
 function resize(){
   const r=$('stage').getBoundingClientRect();if(r.width<10||r.height<10)return;
   applyCamZoom(S.pf&&S.pf.zoom);
-  const dpr=Math.min(window.devicePixelRatio||1,S.pf.dpr||1.5);
-  vw=Math.round(r.width);vh=Math.round(r.height);gMid=Math.round(vh*.63);
+  vw=Math.round(r.width);vh=Math.round(r.height);
+  const isLand=vw/Math.max(1,vh)>1.35;
+  gMid=Math.round(vh*(isLand?.59:.63));
+  const rawDpr=Math.min(window.devicePixelRatio||1,S.pf.dpr||1.5);
+  const maxPix=(typeof _activePlat!=='undefined'&&(_activePlat==='pc'||_activePlat==='console'))?4200000:2600000;
+  const pixCap=Math.sqrt(maxPix/Math.max(1,vw*vh));
+  const dpr=Math.max(1,Math.min(rawDpr,pixCap));
   cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
+  try{ctx.imageSmoothingQuality=dpr<=1.1?'low':'medium'}catch(e){}
   _vigG=ctx.createLinearGradient(0,vh*.74,0,vh);_vigG.addColorStop(0,'rgba(10,7,6,0)');_vigG.addColorStop(1,'rgba(8,5,4,.48)');
   bgKey='';if(mode==='hub')bakeHubBg();else bakeBg();
 }
@@ -3965,7 +4159,7 @@ function drawHero3D(x,y,z,yaw,cfg,wp,castP,isPrime,hurt,scale=1,label=''){
 }
 
 // ── 6. LIVE GAME STATE, 3D MOVEMENT, MANA SPELLS & AI ──
-const P={x:0,z:55,yaw:Math.PI,hp:130,mp:85,ly:0,fl:2,cCd:0,s1Cd:0,s2Cd:0,blCd:0,castT:0,inv:0,hf:0,prOn:0,wp:0,dw:0,du:0,ri:0,gl:0,combo:0,hc:0,refIcd:0,slw:0,mood:'resolve',moodT:0};
+const P={x:0,z:55,yaw:Math.PI,hp:130,mp:85,ly:0,fl:2,cCd:0,s1Cd:0,s2Cd:0,blCd:0,castT:0,inv:0,hf:0,lvx:0,lvz:0,prOn:0,wp:0,dw:0,du:0,ri:0,gl:0,combo:0,hc:0,refIcd:0,slw:0,mood:'resolve',moodT:0};
 let enemies=[],props=[],wave=1,maxW=2,wDel=0,shake=0,hs=0,cleared=0,mode='cut',cutIdx=0;
 let crYaw=.5,crDrag=0,crLastX=0,crCfg={cls:'warden',pal:0,helm:'helm',oath:0};
 let stick={x:0,y:0,id:null},keys={w:0,a:0,s:0,d:0};
@@ -4064,6 +4258,7 @@ function syncHUD(){
   sT('s1-s',P.s1Cd>.05?`${P.s1Cd.toFixed(1)}s`:s1No?`${s1Mp} MP`:(eqS?eqS.n.split(' ')[0].toUpperCase():st.cl.s1));
   sCl('c-s2',s2No?'cb s2 nop':'cb s2');sT('s2-s',P.s2Cd>.05?`${P.s2Cd.toFixed(1)}s`:s2No?'28 MP':(eqS&&eqS.s2?eqS.s2:st.cl.s2));
   sT('bl-s',P.blCd>.05?`${P.blCd.toFixed(1)}s`:(typeof getCtrlHint==='function'?getCtrlHint('bl'):'SHIFT'));
+  if(typeof syncActionGlyphs==='function')syncActionGlyphs();
   const isEv=S.al<=-20,evCls=isEv?' evil':'',tag=isEv?'EVIL':'PURE';
   sT('pr-lbl','BLESS');
   const prIc=document.getElementById('pr-ic');
@@ -4964,10 +5159,15 @@ function doCast(){
   const st=stats(),yaw=aimYaw(),vx=Math.sin(yaw),vz=Math.cos(yaw),w=st.w;
   P.castT=.22;P.cCd=Math.max(.20,(st.cl.id==='warden'?.34:.38)/(st.wSpdM||1));P.combo=(P.combo%3)+1;P.hc++;
   const hvy3=P.combo===3,prc=st.wPrc||0;
-  // Physical step-in lunge momentum toward target
-  const lng=hvy3?13:6;
-  P.x=Math.max(-AW+22,Math.min(AW-22,P.x+vx*lng));
-  P.z=Math.max(-AZ+22,Math.min(AZ-22,P.z+vz*lng*.75));
+  // Smooth step-in momentum (no instant teleport!) — ranged casters stay planted; melee steps in gently unless kiting back
+  const isMelee=st.cl.id==='reaper'||st.cl.id==='warden';
+  const _inX=Math.abs(stick.x)>.1?stick.x:(Math.abs(gpMove.x)>.05?gpMove.x:(keys.d-keys.a));
+  const _inY=Math.abs(stick.y)>.1?stick.y:(Math.abs(gpMove.y)>.05?gpMove.y:(keys.s-keys.w));
+  const kiting=(_inX||_inY)&&(_inX*vx+_inY*vz)<0;
+  if(isMelee&&!kiting){
+    const imp=hvy3?78:38;
+    P.lvx=vx*imp;P.lvz=vz*imp*.75;
+  }
   sfx.cast();
   const col=P.prOn?(S.al<=-20?'#ff6473':'#ffe38c'):st.col;
   sSlh(P.x+vx*16,P.z+vz*12,yaw,hvy3?62:48,col,P.combo===2?-1:1,hvy3?1:0,hvy3?.24:.18);
@@ -5018,7 +5218,7 @@ function castScroll(sc,st){
   if(P.s1Cd>0||P.mp<sc.mp){queueInput('s1');if(P.mp<sc.mp)tst(`Need ${sc.mp} MP`);return}
   P.mp-=sc.mp;P.s1Cd=cd;P.s1Max=cd;P.castT=.30;const y=aimYaw(),vx=Math.sin(y),vz=Math.cos(y),t=nearestEnemy(P.x,P.z);
   const tx=t?t.x:P.x+vx*120,tz=t?t.z:P.z+vz*120;
-  sfx.crit();sSlh(P.x+vx*18,P.z+vz*14,y,66,sc.c,1,1,.26);
+  playAtkSfx(sc.el||'phys',1);sSlh(P.x+vx*18,P.z+vz*14,y,66,sc.c,1,1,.26);
   if(sc.id==='ember_bolt'){
     sPrj(P.x+vx*20,40,P.z+vz*20,vx*360,vz*360,st.atk*2.1*pm,0,sc.c,12,0,1);
     sPil(tx,tz,62,st.atk*1.45*pm,sc.c,0,.5);
@@ -5077,7 +5277,8 @@ function doS1(){
     for(const e of enemies)if(Math.hypot(e.x-tx,e.z-tz)<110){e.ch=4.5;e.st+=28;if(!e.boss)e.fz=1.8}
     sTxt(tx,72,tz,'STASIS!','#78f0d8',13);
   }else if(st.cl.id==='reaper'){
-    P.x=Math.max(-AW+22,Math.min(AW-22,P.x+vx*72));P.z=Math.max(-AZ+22,Math.min(AZ-22,P.z+vz*56));
+    sGho(P.x,P.z,y,'#ff6e8e');
+    P.lvx=vx*340;P.lvz=vz*260;
     sSlh(P.x,P.z,y,90,'#ff6e8e',1,1,.32);let lh=0;
     for(const e of enemies)if(e.hp>0&&Math.hypot(e.x-P.x,e.z-P.z)<112){hitE(e,st.atk*2.15,1,1);e.bl=Math.min(3,(e.bl||0)+2);e.bt=4;e.bd=st.atk*.24;lh+=Math.round(st.maxHp*.045)}
     if(lh>0){lh=Math.min(lh,Math.round(st.maxHp*.16));P.hp=Math.min(st.maxHp,P.hp+lh);sTxt(P.x,78,P.z,`+${lh} REAP`,'#ff8aa4',11)}
@@ -6239,6 +6440,11 @@ function step(dt){
     P.wp+=dt*10.5;
     if(P.castT<=0)P.yaw=Math.atan2(nx,nz);
   }else P.wp*=.86;
+  if(P.lvx||P.lvz){
+    P.x+=P.lvx*dt;P.z+=P.lvz*dt;
+    const damp=Math.exp(-12*dt);P.lvx*=damp;P.lvz*=damp;
+    if(Math.abs(P.lvx)<1.5)P.lvx=0;if(Math.abs(P.lvz)<1.5)P.lvz=0;
+  }
   P.x=Math.max(-AW+22,Math.min(AW-22,P.x));P.z=Math.max(-AZ+22,Math.min(AZ-22,P.z));
   camX+=(Math.max(-camPr.cx,Math.min(camPr.cx,P.x*camPr.ck))-camX)*Math.min(1,dt*6);
   camZOff+=(Math.max(-camPr.czm,Math.min(camPr.czm,P.z*camPr.czk))-camZOff)*Math.min(1,dt*6);
@@ -6622,7 +6828,7 @@ function step(dt){
   for(const pr of props){if(pr.o)continue;const dd=Math.hypot(pr.x-P.x,pr.z-P.z);if(dd<bd){bd=dd;np=pr}}
   if(!np&&cleared)np=stPr;
   const ib=$('ibtn'),nl=np?np.l:'';
-  const _nl=np&&(typeof fmtIntLabel==='function'?fmtIntLabel(nl):nl);if(ib._p!==np||ib.textContent!==_nl){ib._p=np;if(np){ib.textContent=_nl;ib.classList.add('show')}else ib.classList.remove('show')}
+  const _nl=np&&(typeof fmtIntLabel==='function'?fmtIntLabel(nl):nl);if(ib._p!==np||ib.textContent!==_nl){ib._p=np;ib._rawL=nl||'';if(np){ib.textContent=_nl;ib.classList.add('show')}else ib.classList.remove('show')}
   // Auto-prompt when walking up the broad central staircase to the open twin doors!
   if(stPr&&cleared&&mode==='play'){
     const onStairs=P.z<-98&&Math.abs(P.x)<64;
@@ -9479,6 +9685,7 @@ function renderHub(){
 const gpMove={x:0,y:0};
 function clearInputs(){
   hs=0;holdCast=0;stick.id=null;stick.x=0;stick.y=0;gpMove.x=0;gpMove.y=0;
+  if(typeof P!=='undefined'&&P){P.lvx=0;P.lvz=0}
   if(typeof gpHoldCast!=='undefined')gpHoldCast=0;
   const k=document.getElementById('knob');if(k)k.style.transform='translate3d(0,0,0)';
   keys.w=keys.a=keys.s=keys.d=0;
@@ -9491,7 +9698,7 @@ function loop(ts){
   else dt=Math.max(.001,Math.min(.05,dt));
   try{
     if(typeof pollGamepad==='function')pollGamepad(dt);
-    if(mode==='play'){fpsA+=dt;fpsN++;if(fpsA>=.75){fpsV=Math.round(fpsN/fpsA);fpsA=0;fpsN=0}step(dt);render()}
+    if(mode==='play'){fpsA+=dt;fpsN++;if(fpsA>=.75){fpsV=Math.round(fpsN/fpsA);fpsA=0;fpsN=0;if(S.pf.fps===60&&!_autoDprDone&&fpsV>0&&fpsV<28){_lowFpsStreaks++;if(_lowFpsStreaks>=5&&S.pf.dpr>1){_autoDprDone=true;S.pf.dpr=S.pf.dpr>=2?1.5:1;resize();tst(`Auto-tuned sharpness to ${S.pf.dpr}× for smooth FPS`)}}else _lowFpsStreaks=0}step(dt);render()}
     else if(mode==='hub'){fpsA+=dt;fpsN++;if(fpsA>=.75){fpsV=Math.round(fpsN/fpsA);fpsA=0;fpsN=0}stepHub(dt);renderHub()}
     else{if(mode==='create'&&!crDrag)crYaw+=dt*.75;render();if(mode==='cut'){const ca=$('cut-art');if(ca&&ca.style.display!=='none')drawStoryArt(ca,CUT_ART_IDS[cutIdx]||'bell_fall',Date.now()*.001)}}
   }catch(err){
@@ -10706,9 +10913,12 @@ const PAD_PRESETS=[
 const getCtrl=()=>{if(!S.pf.ctrl)S.pf.ctrl=defCtrl();return S.pf.ctrl};
 let _pcRev={},_padRev={},_pcHintCache={};
 function rebuildCtrlMaps(){
-  const c=getCtrl();_pcRev={};_padRev={};_pcHintCache={};
+  const c=getCtrl();_pcRev={};_padRev={};_pcHintCache={};_lastGlyphSig='';
   for(const k in c.pc){const code=c.pc[k];if(code)_pcRev[code]=k}
   for(const k in c.pad){const btn=c.pad[k];if(typeof btn==='number')_padRev[btn]=k}
+  if(typeof syncActionGlyphs==='function')syncActionGlyphs();
+  if(typeof syncCtrlSub==='function')syncCtrlSub();
+  const ib=$('ibtn');if(ib&&ib._p&&typeof fmtIntLabel==='function'){const rl=ib._rawL||ib._p.l;if(rl)ib.textContent=fmtIntLabel(rl)}
 }
 const KEY_NICE={Space:'SPACE',ShiftLeft:'L-SHIFT',ShiftRight:'R-SHIFT',ControlLeft:'L-CTRL',ControlRight:'R-CTRL',AltLeft:'L-ALT',AltRight:'R-ALT',MetaLeft:'META',MetaRight:'R-META',Enter:'ENTER',Tab:'TAB',Backspace:'BKSP',CapsLock:'CAPS',Escape:'ESC',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Mouse0:'LMB',Mouse1:'MMB',Mouse2:'RMB',Mouse3:'M4',Mouse4:'M5',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'};
 function fmtKeyCode(code){
@@ -10771,7 +10981,7 @@ function syncActionGlyphs(){
       el.textContent=fmtPadBtn(b,st);
       el.className='kb-cap '+padBtnCls(b,st);
     }else{
-      el.textContent=(a==='cast'&&c.pcMouse&&c.pc.cast==='KeyJ')?'LMB':fmtKeyCode(c.pc[a]);
+      el.textContent=fmtKeyCode(c.pc[a]);
       el.className='kb-cap';
     }
   }
@@ -11082,7 +11292,7 @@ function rCtrlOv(){
       const p=PC_PRESETS.find(x=>x.id===b.dataset.pcp);if(!p)return;
       c.pc={...p.pc};c.pcArrows=p.arr;c.pcSpace=p.sp;c.pcMouse=p.ms;_ctrlCap=null;rebuildCtrlMaps();save();syncHUD();rCtrlOv();tst(`Preset: ${p.n}`);
     });
-    const tBtn=(id,key,lbl)=>{const el=$(id);if(el)el.onclick=()=>{c[key]=c[key]?0:1;save();rCtrlOv();tst(`${lbl}: ${c[key]?'ON':'OFF'}`)}};
+    const tBtn=(id,key,lbl)=>{const el=$(id);if(el)el.onclick=()=>{c[key]=c[key]?0:1;_lastGlyphSig='';syncActionGlyphs();save();syncHUD();rCtrlOv();tst(`${lbl}: ${c[key]?'ON':'OFF'}`)}};
     tBtn('cp-arr','pcArrows','Arrow Keys Move');tBtn('cp-sp','pcSpace','Spacebar Attack');tBtn('cp-ms','pcMouse','Mouse Click Attack');
     body.querySelectorAll('[data-bind]').forEach(b=>b.onclick=()=>{
       const k=b.dataset.bind;_ctrlCap=(_ctrlCap&&_ctrlCap.t==='pc'&&_ctrlCap.k===k)?null:{t:'pc',k};rCtrlOv();
@@ -11118,7 +11328,7 @@ function rCtrlOv(){
     const vb=$('cp-vb');if(vb)vb.onclick=()=>{c.padVib=c.padVib?0:1;if(c.padVib)padRumble(.38,85);save();rCtrlOv()};
     const dz=$('cp-dz');if(dz)dz.oninput=()=>{c.padDead=+dz.value/100;$('cp-dz-v').textContent=`${dz.value}%`;save()};
     const sn=$('cp-sn');if(sn)sn.oninput=()=>{c.padSens=+sn.value/100;$('cp-sn-v').textContent=`${sn.value}%`;save()};
-    body.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{c.padGlyph=b.dataset.gl;save();syncHUD();syncCtrlSub();rCtrlOv()});
+    body.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{c.padGlyph=b.dataset.gl;_lastGlyphSig='';syncActionGlyphs();save();syncHUD();syncCtrlSub();rCtrlOv()});
     body.querySelectorAll('[data-pbind]').forEach(b=>b.onclick=()=>{
       const k=b.dataset.pbind;_ctrlCap=(_ctrlCap&&_ctrlCap.t==='pad'&&_ctrlCap.k===k)?null:{t:'pad',k};_gpIgnoreUntil=Date.now()+120;rCtrlOv();
     });
@@ -11535,7 +11745,7 @@ $('cfg-edit').onclick=()=>{$('cfg-ov').classList.remove('open');rEdit();$('edit-
 $('cfg-save').onclick=()=>save(true);
 $('cfg-slots').onclick=()=>{$('cfg-ov').classList.remove('open');openBase('saves')};
 $('f60').onclick=()=>{S.pf.fps=60;save();sPerf()};$('f30').onclick=()=>{S.pf.fps=30;save();sPerf()};
-$('d1').onclick=()=>{S.pf.dpr=1;resize();save();sPerf()};$('d15').onclick=()=>{S.pf.dpr=1.5;resize();save();sPerf()};$('d2').onclick=()=>{S.pf.dpr=2;resize();save();sPerf()};
+$('d1').onclick=()=>{S.pf.dpr=1;_autoDprDone=true;_lowFpsStreaks=0;resize();save();sPerf()};$('d15').onclick=()=>{S.pf.dpr=1.5;_autoDprDone=true;_lowFpsStreaks=0;resize();save();sPerf()};$('d2').onclick=()=>{S.pf.dpr=2;_autoDprDone=true;_lowFpsStreaks=0;resize();save();sPerf()};
 const setZoom=z=>{S.pf.zoom=z;applyCamZoom(z);save();sPerf();tst(`Camera: ${CAM_PRESETS[z].lbl}`)};
 $('zm-c').onclick=()=>setZoom('close');$('zm-n').onclick=()=>setZoom('norm');$('zm-w').onclick=()=>setZoom('wide');
 $('sfx-b').onclick=()=>{S.pf.sfx=!S.pf.sfx;if(S.pf.sfx){initA();setTimeout(()=>bp(523.25,.18,'sine',.09),30)}save();sPerf();syncHUD();refreshAStat()};
@@ -11567,6 +11777,28 @@ document.addEventListener('visibilitychange',()=>{
 });
 setInterval(()=>{if(!document.hidden&&S.created&&(mode==='play'||mode==='hub'))save()},15000);
 let _rt=0;window.addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(resize,120)});
+window.addEventListener('orientationchange',()=>{clearTimeout(_rt);_rt=setTimeout(()=>{resize();if(typeof applyPlatform==='function')applyPlatform(false)},220)});
+// Screen Wake Lock so phones/tablets don't dim or lock mid-fight (gracefully ignored if unsupported)
+let _wakeLk=null;
+const _reqWake=async()=>{try{if(!navigator.wakeLock||document.hidden||_wakeLk)return;_wakeLk=await navigator.wakeLock.request('screen');_wakeLk.addEventListener?.('release',()=>{_wakeLk=null})}catch(e){_wakeLk=null}};
+const _relWake=()=>{try{if(_wakeLk){_wakeLk.release().catch(()=>{});_wakeLk=null}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)_relWake();else if(mode==='play'||mode==='hub')_reqWake()});
+['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{if(!_wakeLk&&(mode==='play'||mode==='hub'))_reqWake()},{passive:true}));
+// Fullscreen toggle (PC, Android, Chromebook, Xbox Edge, Steam Deck)
+const _syncFsBtn=()=>{const b=$('cfg-fs');if(!b)return;const ok=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);if(!ok){b.style.display='none';return}const on=!!(document.fullscreenElement||document.webkitFullscreenElement);b.textContent=on?'Exit Fullscreen':'Fullscreen';b.className='btn sm '+(on?'p':'')};
+$('cfg-fs')?.addEventListener('click',()=>{try{const el=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen)?.call(document)}else{(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el)}}catch(e){tst('Fullscreen unavailable')}setTimeout(_syncFsBtn,120)});
+document.addEventListener('fullscreenchange',_syncFsBtn);document.addEventListener('webkitfullscreenchange',_syncFsBtn);_syncFsBtn();
+// PC mouse wheel camera zoom (cycles Close / Normal / Wide smoothly)
+let _whlCool=0;
+$('game')?.addEventListener('wheel',e=>{
+  if(mode!=='play'&&mode!=='hub')return;
+  if(Math.abs(e.deltaY)<12)return;
+  const n=Date.now();if(n-_whlCool<260)return;_whlCool=n;
+  e.preventDefault();
+  const order=['close','norm','wide'],cur=Math.max(0,order.indexOf(S.pf.zoom||'norm'));
+  const nxt=order[Math.max(0,Math.min(2,cur+(e.deltaY>0?1:-1)))];
+  if(nxt!==S.pf.zoom){setZoom(nxt);resize()}
+},{passive:false});
 
 // Install as an App (PWA standalone check, native Chrome/Android prompt, iPhone Safari guide & Share link)
 let _dpInstall=null;
